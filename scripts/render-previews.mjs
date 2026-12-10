@@ -14,7 +14,13 @@ const flag = (name, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 
-const templates = flag("templates", Array.from({ length: 11 }, (_, i) => `AV-${String(i + 1).padStart(2, "0")}`).join(",")).split(",").filter(Boolean);
+/** Every template directory that ships layouts, discovered (no hard-coded count). */
+const discoverTemplates = () => fs.readdirSync(path.join(ROOT, "templates"))
+  .filter(id => /^AV-\d{2}$/.test(id))
+  .filter(id => fs.existsSync(path.join(ROOT, "templates", id, "layouts")))
+  .sort();
+
+const templates = flag("templates", discoverTemplates().join(",")).split(",").filter(Boolean);
 const formats = flag("formats", "9x16,16x9").split(",").filter(Boolean);
 const scale = Number(flag("scale", "0.5"));
 const duration = Number(flag("duration", "4"));

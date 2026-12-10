@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-12 Cinematic Discipline · 9:16</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .scene { position: absolute; inset: 0;
+    background:
+      radial-gradient(90% 55% at 50% 12%, color-mix(in srgb, var(--avs-accent) 20%, transparent) 0%, transparent 62%),
+      linear-gradient(180deg, #14100c 0%, #0c0a08 58%, #151109 100%); }
+  .beam { position: absolute; left: -10%; top: -6%; width: 60%; height: 46%;
+    background: linear-gradient(140deg, color-mix(in srgb, var(--avs-accent) 26%, transparent) 0%, transparent 70%);
+    transform: rotate(-8deg); filter: blur(6px); animation: fadeIn 1.4s ease both; }
+  .figure { position: absolute; left: 50%; bottom: 22%; width: 34%; height: 40%; margin-left: -17%;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--avs-accent) 42%, #000) 0%, #0a0908 90%);
+    clip-path: polygon(38% 0, 62% 0, 74% 26%, 88% 62%, 72% 66%, 78% 100%, 58% 100%, 50% 72%, 42% 100%, 22% 100%, 28% 66%, 12% 62%, 26% 26%);
+    opacity: 0.85; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .grid { position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 9% 5%; mask-image: linear-gradient(180deg, transparent 30%, #000 100%); }
+  .title { position: absolute; left: 8%; right: 8%; top: 14%; }
+  .title .kicker { font-size: 1.4vw; }
+  .title h1 { margin: 2vh 0 0; font-weight: 800; font-size: 8.4vw; line-height: 0.98; letter-spacing: -0.01em; text-transform: uppercase; }
+  .title h1 em { font-style: normal; color: var(--avs-accent); }
+  .title p { margin: 2vh 0 0; color: var(--avs-muted); font-size: 1.6vw; letter-spacing: 0.2em; text-transform: uppercase; }
+  .meter { position: absolute; left: 8%; right: 8%; bottom: 12%; height: 3px; background: rgba(255,255,255,0.14); }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 68%; background: var(--avs-accent); animation: grow 1.6s ease both; }
+  .tc { position: absolute; right: 8%; top: 6%; font: 600 1.2vw var(--avs-mono); color: var(--avs-muted); letter-spacing: 0.12em; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6vh); } to { opacity: 0.85; transform: none; } }
+  @keyframes grow { from { width: 0; } }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-12-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="6">
+  <div class="scene anim-fade-in">
+    <div class="beam"></div>
+    <div class="grid"></div>
+    <div class="figure"></div>
+  </div>
+  <div class="tc anim-fade-in d2">AV-12 · 9:16 · 00:06</div>
+  <div class="title">
+    <div class="kicker anim-fade-in d1">discipline · process · payoff</div>
+    <h1 class="anim-mask d2">Show the<br><em>work.</em></h1>
+    <p class="anim-fade-up d3">hook · build · result</p>
+  </div>
+  <div class="meter anim-fade-up d3"><i></i></div>
+</div>
+</body>
+</html>

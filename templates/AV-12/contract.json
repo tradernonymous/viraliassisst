@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-12",
+  "modes": ["A", "B", "C"],
+  "requiredTreatments": [
+    "action-first or result-first hook within 2s",
+    "cuts on action, not arbitrary intervals",
+    "subtle motivated push-in on key beats",
+    "controlled speed ramp only on non-speech footage",
+    "match cut or whip transition between process and payoff",
+    "readable payoff hold of at least 1s",
+    "licensed cinematic/electronic BGM bed",
+    "restrained editorial type and logo"
+  ],
+  "prohibitedTreatments": [
+    "fake results, wealth or earnings claims",
+    "transition spam or repeated preset spam",
+    "random shot order",
+    "speed ramp hiding the decisive action",
+    "fabricated B-roll presented as real"
+  ],
+  "assetRoles": [
+    "hero-action",
+    "process-detail",
+    "obstacle-or-failure",
+    "payoff-result",
+    "establishing",
+    "ambient-audio",
+    "music",
+    "graphic-proof"
+  ],
+  "timingConstraints": {
+    "hookMaxSec": 2,
+    "minShotSec": 0.8,
+    "maxShotSec": 6,
+    "payoffHoldSec": 1,
+    "transitionFrames": 8,
+    "pushInFrames": 18
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render",
+    "logo used without distortion or recolor"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "PROVISIONAL: derived from public account @ezekiel_fx reference; direct playback study not completed. Label provisional until timecoded study of >=3 authorized clips. No creator media, audio, branding or voice copied."
+  }
+}

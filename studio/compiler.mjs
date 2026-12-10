@@ -4,6 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { ROOT } from "../scripts/paths.mjs";
 import { defaultValues, validateChoices } from "./options.mjs";
 import { resolveBrandLock } from "../engines/adapters/brand.mjs";
@@ -23,7 +24,31 @@ const CONTENT_TEMPLATE = {
   podcast: "AV-02", interview: "AV-02", education: "AV-03", tutorial: "AV-09",
   gaming: "AV-05", sports: "AV-05", lifestyle: "AV-06", vlog: "AV-06",
   product: "AV-08", "product-demo": "AV-09", ugc: "AV-07", marketing: "AV-07",
-  documentary: "AV-10", "talking-head": "AV-01", minimal: "AV-11", silent: "AV-05"
+  documentary: "AV-10", "talking-head": "AV-01", minimal: "AV-11", silent: "AV-05",
+  routine: "AV-12", transformation: "AV-12", reaction: "AV-13", pov: "AV-13"
+};
+
+/**
+ * Editing-director routing: content objective -> primary approach + fallback.
+ * Renderer selection is per shot where useful, not per brand (see instructions/editing.md).
+ */
+export const ROUTES = {
+  "viral-montage": { primary: "ffmpeg", fallback: "ffmpeg (extended effects); optional external Concat when installed", timing: "music" },
+  "speech-led": { primary: "ffmpeg", fallback: "ffmpeg", timing: "speech" },
+  "product-cinematic": { primary: "hyperframes", fallback: "ffmpeg product shots", timing: "action" },
+  "product-ui": { primary: "hyperframes", fallback: "ffmpeg + overlay captures", timing: "action" },
+  "education": { primary: "hybrid", fallback: "ffmpeg + HyperFrames inserts", timing: "hybrid" },
+  "silent-music": { primary: "ffmpeg", fallback: "ffmpeg", timing: "music" },
+  "repurposing": { primary: "ffmpeg", fallback: "ffmpeg with cached ASR/scenes", timing: "speech" }
+};
+
+/** Template family -> default objective when the user did not choose one. */
+const TEMPLATE_OBJECTIVE = {
+  "AV-01": "speech-led", "AV-02": "speech-led", "AV-10": "speech-led",
+  "AV-03": "education", "AV-09": "education", "AV-11": "education",
+  "AV-04": "viral-montage", "AV-05": "viral-montage", "AV-07": "viral-montage",
+  "AV-13": "viral-montage", "AV-06": "silent-music", "AV-12": "viral-montage",
+  "AV-08": "product-cinematic"
 };
 
 export function listTemplates() {
@@ -110,6 +135,11 @@ export function resolveProduction(values, ctx = {}) {
   setIfAuto("count", values.mode === "auto-clipper" ? "3" : "1", values.mode === "auto-clipper" ? "Three clips is the balanced default for a long source." : "One deliverable for editor modes.");
   setIfAuto("captions", tpl.defaults?.captions || "minimal", `Template ${tpl.id} caption default.`);
   setIfAuto("intensity", tpl.defaults?.intensity || "moderate", `Template ${tpl.id} intensity default.`);
+  setIfAuto("objective", TEMPLATE_OBJECTIVE[tpl.id] || "viral-montage",
+    `Template ${tpl.id} family maps to the "${TEMPLATE_OBJECTIVE[tpl.id] || "viral-montage"}" editing route (see instructions/editing.md). Re-route with evidence in resolved-production.json if the media disagrees.`);
+  const objective = resolved.objective || values.objective;
+  setIfAuto("timing", ROUTES[objective]?.timing || "hybrid",
+    `Objective "${objective}" cuts primarily on ${ROUTES[objective]?.timing || "hybrid"} anchors; the agent still confirms anchors from analysis instead of forcing every cut onto one grid.`);
   setIfAuto("reframing", resolved.aspect === "16x9" ? "preserve" : "subject",
     resolved.aspect === "16x9" ? "Horizontal output needs no reframing." : "Vertical output defaults to subject tracking with a stable-wide fallback.");
   setIfAuto("grading", values.brandSource !== "neutral" ? "brand" : "natural",
@@ -162,12 +192,14 @@ export function groupProduction(values, sources = []) {
     production: {
       mode: values.mode, platform: values.platform, aspect: values.aspect,
       duration: values.duration, durationCustom: values.durationCustom,
-      count: values.count, countCustom: values.countCustom
+      count: values.count, countCustom: values.countCustom,
+      objective: values.objective
     },
     template: { template: values.template, templateSource: values.templateSource, reference: values.reference || "" },
     creative: {
       freedom: values.freedom, intensity: values.intensity, captions: values.captions,
-      reframing: values.reframing, grading: values.grading, enhancements: values.enhancements
+      reframing: values.reframing, grading: values.grading, enhancements: values.enhancements,
+      timing: values.timing
     },
     brand: { brandSource: values.brandSource, brandValue: values.brandValue || "" },
     audio: { audioSource: values.audioSource, language: values.language, music: values.music, sfx: values.sfx },
@@ -175,6 +207,76 @@ export function groupProduction(values, sources = []) {
       cta: values.cta, ctaText: values.ctaText || "", instructions: values.instructions || "",
       resources: values.resources, outputDir: values.outputDir || ""
     }
+  };
+}
+
+const hasBin = (name) => {
+  try {
+    const r = spawnSync("sh", ["-c", `command -v ${name}`], { encoding: "utf8" });
+    return r.status === 0 && !!r.stdout.trim();
+  } catch { return false; }
+};
+
+/**
+ * Cheap local capability probe for the handoff. Existence checks only:
+ * no network, no paid API, no external process started beyond `command -v`.
+ * External adapters (Concat, Video Shotcraft) report unsupported with a
+ * structured reason instead of pretending to be installed.
+ */
+export function probeCapabilities() {
+  const concat = probeExternalTool("concat", process.env.AVS_CONCAT_BIN);
+  const shotcraft = probeShotcraft(process.env.AVS_SHOTCRAFT_DIR);
+  return {
+    schemaVersion: 1,
+    probedAt: new Date().toISOString(),
+    engines: {
+      ffmpeg: { available: hasBin("ffmpeg"), capability: hasBin("ffmpeg") ? "supported" : "planned" },
+      ffprobe: { available: hasBin("ffprobe"), capability: hasBin("ffprobe") ? "supported" : "planned" },
+      hyperframes: { available: hasBin("npx") && (hasBin("google-chrome") || hasBin("chromium") || hasBin("chromium-browser") || hasBin("chrome") || fs.existsSync("/usr/bin/google-chrome")), capability: "supported" }
+    },
+    analysis: {
+      venv: { available: fs.existsSync(path.join(ROOT, "analysis", ".venv", "bin", "python")), capability: "supported" },
+      uv: { available: hasBin("uv"), capability: hasBin("uv") ? "supported" : "optional" },
+      tesseract: { available: hasBin("tesseract"), capability: hasBin("tesseract") ? "supported" : "optional" }
+    },
+    external: { concat, shotcraft },
+    notes: [
+      "Capability flags: supported (usable now), optional (works when installed), planned (designed, not implemented).",
+      "No default path makes a paid or cloud call; external adapters fall back to FFmpeg when unavailable."
+    ]
+  };
+}
+
+/** External AGPL tool probe (Concat): availability only; rendering stays on FFmpeg by default. */
+export function probeExternalTool(name, explicitBin) {
+  const bin = explicitBin || name;
+  const available = hasBin(bin);
+  return {
+    name,
+    available,
+    capability: available ? "optional" : "planned",
+    license: name === "concat" ? "AGPL-3.0-or-later (external process only; never vendored)" : "unknown",
+    fallback: "ffmpeg",
+    reason: available
+      ? "Detected on PATH; enable only per project with an explicit user request."
+      : `${bin} not found on PATH. The FFmpeg compiler is the default route; install only if the user asks for the external route.`
+  };
+}
+
+/** Video Shotcraft probe: an Apache-2.0 recipe library behind an optional skill install. */
+export function probeShotcraft(dir) {
+  const candidates = [dir, path.join(ROOT, "reference-libs", "video-shotcraft"), path.join(process.env.HOME || "", ".claude", "skills", "video-shotcraft"), path.join(process.env.HOME || "", ".codex", "skills", "video-shotcraft")].filter(Boolean);
+  const found = candidates.find(c => fs.existsSync(path.join(c, "SKILL.md")) || fs.existsSync(path.join(c, "references", "shots")));
+  return {
+    name: "video-shotcraft",
+    available: !!found,
+    capability: found ? "optional" : "planned",
+    license: "Apache-2.0 (recipes); Remotion runtime has its own license terms",
+    fallback: "hyperframes/ffmpeg product shots",
+    dir: found || null,
+    reason: found
+      ? `Recipe library found at ${found}; port only compatible recipes with attribution.`
+      : "Not installed. Product shots use HyperFrames/FFmpeg recipes; set AVS_SHOTCRAFT_DIR to an installed checkout to enable probing."
   };
 }
 
@@ -256,6 +358,7 @@ export function compileHandoff(project, inputValues, ctx = {}) {
     "style-spec.md": fs.readFileSync(path.join(tpl.dir, "style-spec.md"), "utf8"),
     "brand-lock.json": canonicalJson(brandLock),
     "reference-analysis.json": canonicalJson(reference),
+    "capabilities.json": canonicalJson(probeCapabilities()),
     "acceptance.json": canonicalJson(buildAcceptance(tpl, resolved)),
     "run.json": canonicalJson({ schemaVersion: 1, runId, digest, compiler: COMPILER_VERSION, projectId: project.id }),
     "agent-prompt.md": buildPrompt(project, production, tpl, brandLock, reference)
@@ -312,12 +415,14 @@ function buildAcceptance(tpl, resolved) {
 
 function buildPrompt(project, production, tpl, brandLock, reference) {
   const r = production.resolved;
+  const route = ROUTES[r.objective] || ROUTES["viral-montage"];
   const lines = [
     `# AVS production handoff - ${project.name}`,
     "",
     `**Project** ${project.id}  `,
     `**Mode** ${r.mode} · **Template** ${tpl.id} ${tpl.name} · **Aspect** ${r.aspect} · **Duration** ${r.duration === "custom" ? r.durationCustom + "s" : r.duration + "s"}  `,
     `**Platform** ${r.platform} · **Freedom** ${r.freedom} · **Captions** ${r.captions} · **Reframing** ${r.reframing}  `,
+    `**Objective** ${r.objective} · **Timing** ${r.timing} · **Audio** ${r.audioSource}  `,
     `**Brand** ${brandLock.brandId} (lock ${String(brandLock.lockDigest).slice(0, 19)}…) · **Resources** ${r.resources}`,
     "",
     "## Read order",
@@ -326,7 +431,11 @@ function buildPrompt(project, production, tpl, brandLock, reference) {
     "3. `template-contract.json` and `style-spec.md` - this template only.",
     "4. `brand-lock.json` - approved brand tokens, fonts and assets.",
     "5. `reference-analysis.json` - only if a reference was supplied.",
-    "6. `acceptance.json` - hard checks, subjective checks and bounded repairs.",
+    "6. `capabilities.json` - local engine/adapter availability; external routes fall back to FFmpeg when unsupported.",
+    "7. `acceptance.json` - hard checks, subjective checks and bounded repairs.",
+    "",
+    "## Editing route",
+    `Objective **${r.objective}** routes primarily to **${route.primary}** with fallback: ${route.fallback}. Cut timing: **${r.timing}**. Renderer choice may differ per shot (see instructions/editing.md); record every chosen route and fallback reason in resolved-production.json.`,
     "",
     "## Your job",
     "Analyze the media, resolve every remaining `auto`, write `resolved-production.json`, author `edit.json` against `config/schemas/edit.schema.json` and the effect registry, validate, render a draft, review what you can, repair at most twice, then render final and run QA.",
@@ -337,10 +446,12 @@ function buildPrompt(project, production, tpl, brandLock, reference) {
     "- Do not claim visual inspection you cannot perform; mark those checks unchecked.",
     "- Preserve originals; all output goes to the project directory.",
     "- Do not promise virality or commercial-editor parity.",
+    "- If source audio intent is ambiguous (meaningful speech vs music-led), ask which audio to preserve or mute with timestamps instead of guessing; record the question in `resolved-production.json` under `questions`.",
+    "- Music rights are mandatory: only licensed/user-supplied BGM; never rip platform tracks.",
     "",
     "## Resolved summary",
     "```json",
-    JSON.stringify({ template: tpl.id, aspect: r.aspect, mode: r.mode, duration: r.duration, count: r.count, captions: r.captions, reframing: r.reframing, grading: r.grading }, null, 2),
+    JSON.stringify({ template: tpl.id, aspect: r.aspect, mode: r.mode, duration: r.duration, count: r.count, objective: r.objective, timing: r.timing, captions: r.captions, reframing: r.reframing, grading: r.grading, audioSource: r.audioSource }, null, 2),
     "```",
     "",
     reference.status === "none" ? "No reference video." : `Reference: ${reference.status} (${reference.sourceValue || "local file"}).`,

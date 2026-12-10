@@ -65,6 +65,12 @@ No field can carry a shell command; the renderer only builds an FFmpeg argv from
 
 The FFmpeg compiler assigns exactly one engine per effect from the registry. HyperFrames overlays are pre-rendered to clip files by `engines/hyperframes/adapter.mjs`, then composited by FFmpeg at their output frame range. If a HyperFrames render is required and fails, the render fails with exit 5 - there is no silent fallback.
 
+### Route selection and capability report
+
+The handoff compiler resolves an editing objective → route mapping (`ROUTES` in `studio/compiler.mjs`, documented in `instructions/editing.md`): FFmpeg is the default for cuts/grading/audio, HyperFrames for product/UI motion, hybrid for education, and external adapters only when installed *and* explicitly requested. Every handoff writes `handoff/capabilities.json` from `probeCapabilities()`: existence-only probes (`fs.accessSync`, no shell, no network) that mark each engine/adapter `supported` / `optional` / `planned` with a reason.
+
+External adapters (`engines/adapters/concat.mjs`, `engines/adapters/shotcraft.mjs`) are probe-only by design - see `docs/DECISION-RECORD.md` DR-2 for the license boundary.
+
 ## Rendering pipeline (FFmpeg)
 
 For each clip: input with `-ss/-t` (or `-loop` for images) → `fps` → `setsar` → optional source crop → scale-cover → crop to raster → optional keyframed crop window (nested `if(between(t*fps,…))` expressions with easing) → rotate → effect chain → speed → trim to `durationFrames` → `setpts=PTS-STARTPTS`.
@@ -80,6 +86,7 @@ Stages are separate processes with a JSON file contract, cached by `sha256(sourc
 - `ocr` - sampled frames + Tesseract TSV; bottom-band recurrence heuristic for burned-in subtitles.
 - `track` - OpenCV Haar face boxes, anonymous regions, exponential smoothing with deadband.
 - `audio` - FFmpeg silencedetect + ebur128.
+- `beats` - NumPy spectral-flux onset candidates + folded BPM estimate from licensed BGM or music-led sources; proposals only, the agent confirms which accents matter.
 - `windows` - overlapping 20-minute packets with absolute timestamps, topic segmentation and extractive summaries (no LLM).
 
 Unavailable backends return `status: unavailable` with a reason; they never fake results.

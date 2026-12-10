@@ -54,3 +54,18 @@ Scene detection, audio events and Haar tracking each complete in well under a se
 - GPU-accelerated paths (deliberately off).
 - Memory ceilings under concurrent renders.
 - HyperFrames alpha compositing on this platform.
+
+## AVS upgrade renders (measured 2026-12-10)
+
+Same machine as above. Single runs from the upgrade test suite; timings include validation, draft render, final render and QA where noted.
+
+| Case | Output | Frames | Wall time |
+|---|---|---|---|
+| AV-12/AV-13 acceptance (4 combos: 9:16 + 16:9, draft + final + QA each) | 180x320 / 320x180 | 4 × 60 | **4.1 s total** (~1.0 s per combo) |
+| AV-12 9:16 representative multi-clip output (5 hard cuts, draft + final + QA) | 180x320 | 600 (20 s) | **4.8 s total** |
+| Full `npm test` (52 unit + integration tests, includes the renders above) | - | - | **~6 s** |
+| Beat worker (4 s click track, spectral flux) | - | - | **< 1 s** |
+
+Previews for AV-12/AV-13 (`node scripts/render-previews.mjs --templates AV-12,AV-13 --force`) render 4 s at 540x960 / 960x540 in a few seconds each via headless Chrome.
+
+Not measured: peak RSS per render, concurrent renders, 20 s+ outputs at 1080p with heavy effect stacks.

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-13",
+  "modes": ["A", "B", "C"],
+  "requiredTreatments": [
+    "relatable POV hook within 2s",
+    "dead air trimmed, setup kept short",
+    "motivated jump cuts on narration beats",
+    "short punch-in on the relevant subject, smooth settle",
+    "freeze or contrast beat only when it clarifies meaning",
+    "payoff punchline with music drop or brief silence",
+    "phrase-based brand-aware captions when enabled",
+    "clean exit or honest loop point"
+  ],
+  "prohibitedTreatments": [
+    "fabricated reaction context",
+    "music at full volume over important dialogue",
+    "meme caption walls",
+    "misleading P&L or profit claims",
+    "zoom on irrelevant center of frame",
+    "unsafe behavior presented approvingly"
+  ],
+  "assetRoles": [
+    "pov-subject",
+    "reaction-insert",
+    "screen-capture",
+    "object-detail",
+    "mascot-or-hand",
+    "music",
+    "sfx",
+    "caption-style"
+  ],
+  "timingConstraints": {
+    "hookMaxSec": 2,
+    "minShotSec": 0.5,
+    "maxShotSec": 7,
+    "payoffHoldSec": 1,
+    "jumpCutMaxPer10s": 6,
+    "punchInFrames": 12
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render",
+    "logo used without distortion or recolor"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "PROVISIONAL: derived from public account @billsricci reference; direct playback study not completed. Label provisional until timecoded study of >=3 authorized clips. No creator media, audio, branding or voice copied."
+  }
+}

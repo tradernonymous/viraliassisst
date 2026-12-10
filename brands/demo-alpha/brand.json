@@ -1,0 +1,22 @@
+{
+  "assetManifest": "asset-manifest.json",
+  "fonts": [
+    {
+      "fallback": "DejaVu Sans",
+      "family": "DejaVu Sans",
+      "file": null,
+      "license": "system font"
+    }
+  ],
+  "id": "demo-alpha",
+  "motionFile": "motion.json",
+  "name": "Demo Alpha (Amber)",
+  "revision": 1,
+  "schemaVersion": 1,
+  "source": {
+    "revision": null,
+    "type": "saved",
+    "value": "demo-alpha"
+  },
+  "tokensFile": "tokens.json"
+}

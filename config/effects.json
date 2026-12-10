@@ -1,29 +1,292 @@
 {
   "schemaVersion": 1,
   "effects": [
-    { "id": "scale", "version": 1, "engine": "ffmpeg", "params": { "width": "int", "height": "int", "fit": "contain|cover|stretch" } },
-    { "id": "crop", "version": 1, "engine": "ffmpeg", "params": { "width": "int", "height": "int", "x": "int", "y": "int" } },
-    { "id": "pad", "version": 1, "engine": "ffmpeg", "params": { "width": "int", "height": "int", "x": "int", "y": "int", "color": "string" } },
-    { "id": "eq", "version": 1, "engine": "ffmpeg", "params": { "brightness": "number", "contrast": "number", "saturation": "number", "gamma": "number" } },
-    { "id": "hue", "version": 1, "engine": "ffmpeg", "params": { "h": "number", "s": "number" } },
-    { "id": "lut3d", "version": 1, "engine": "ffmpeg", "params": { "file": "path" } },
-    { "id": "fade", "version": 1, "engine": "ffmpeg", "params": { "type": "in|out", "startFrame": "int", "durationFrames": "int", "color": "string" } },
-    { "id": "speed", "version": 1, "engine": "ffmpeg", "params": { "factor": "number" } },
-    { "id": "xfade", "version": 1, "engine": "ffmpeg", "params": { "transition": "fade|wipeleft|slideup|circleopen|dissolve", "durationFrames": "int" } },
-    { "id": "zoompan", "version": 1, "engine": "ffmpeg", "params": { "keyframes": "array" } },
-    { "id": "overlay", "version": 1, "engine": "ffmpeg", "params": { "x": "int", "y": "int", "opacity": "number" } },
-    { "id": "chromakey", "version": 1, "engine": "ffmpeg", "params": { "color": "string", "similarity": "number", "blend": "number" } },
-    { "id": "mask", "version": 1, "engine": "ffmpeg", "params": { "shape": "rectangle|ellipse", "x": "int", "y": "int", "width": "int", "height": "int" } },
-    { "id": "volume", "version": 1, "engine": "ffmpeg", "params": { "gainDb": "number" } },
-    { "id": "afade", "version": 1, "engine": "ffmpeg", "params": { "type": "in|out", "startFrame": "int", "durationFrames": "int" } },
-    { "id": "atempo", "version": 1, "engine": "ffmpeg", "params": { "factor": "number" } },
-    { "id": "highpass", "version": 1, "engine": "ffmpeg", "params": { "freq": "int" } },
-    { "id": "lowpass", "version": 1, "engine": "ffmpeg", "params": { "freq": "int" } },
-    { "id": "equalizer", "version": 1, "engine": "ffmpeg", "params": { "freq": "int", "width": "number", "gainDb": "number" } },
-    { "id": "acompressor", "version": 1, "engine": "ffmpeg", "params": { "thresholdDb": "number", "ratio": "number", "attackMs": "number", "releaseMs": "number" } },
-    { "id": "loudnorm", "version": 1, "engine": "ffmpeg", "params": { "targetLufs": "number", "truePeakDb": "number" } },
-    { "id": "silenceremove", "version": 1, "engine": "ffmpeg", "params": { "thresholdDb": "number", "minSilenceSec": "number", "keepSilenceSec": "number" } },
-    { "id": "opacity", "version": 1, "engine": "hyperframes", "params": { "from": "number", "to": "number" } },
-    { "id": "gsap-timeline", "version": 1, "engine": "hyperframes", "params": { "recipe": "string", "params": "object" } }
+    {
+      "id": "scale",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "width": "int",
+        "height": "int",
+        "fit": "contain|cover|stretch"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (scale), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "crop",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "width": "int",
+        "height": "int",
+        "x": "int",
+        "y": "int"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (crop), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "pad",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "width": "int",
+        "height": "int",
+        "x": "int",
+        "y": "int",
+        "color": "string"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (pad), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "eq",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "brightness": "number",
+        "contrast": "number",
+        "saturation": "number",
+        "gamma": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (eq), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "hue",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "h": "number",
+        "s": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (hue), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "lut3d",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "file": "path"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (lut3d), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "fade",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "type": "in|out",
+        "startFrame": "int",
+        "durationFrames": "int",
+        "color": "string"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (fade), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "speed",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "factor": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (speed), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "xfade",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "transition": "fade|wipeleft|slideup|circleopen|dissolve",
+        "durationFrames": "int"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (xfade), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "zoompan",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "keyframes": "array"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (zoompan), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "overlay",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "x": "int",
+        "y": "int",
+        "opacity": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (overlay), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "chromakey",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "color": "string",
+        "similarity": "number",
+        "blend": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (chromakey), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "mask",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "shape": "rectangle|ellipse",
+        "x": "int",
+        "y": "int",
+        "width": "int",
+        "height": "int"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (mask), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "volume",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "gainDb": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (volume), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "afade",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "type": "in|out",
+        "startFrame": "int",
+        "durationFrames": "int"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (afade), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "atempo",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "factor": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (atempo), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "highpass",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "freq": "int"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (highpass), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "lowpass",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "freq": "int"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (lowpass), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "equalizer",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "freq": "int",
+        "width": "number",
+        "gainDb": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (equalizer), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "acompressor",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "thresholdDb": "number",
+        "ratio": "number",
+        "attackMs": "number",
+        "releaseMs": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (acompressor), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "loudnorm",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "targetLufs": "number",
+        "truePeakDb": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (loudnorm), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "silenceremove",
+      "version": 1,
+      "engine": "ffmpeg",
+      "params": {
+        "thresholdDb": "number",
+        "minSilenceSec": "number",
+        "keepSilenceSec": "number"
+      },
+      "capability": "supported",
+      "description": "FFmpeg clip effect (silenceremove), compiled by engines/ffmpeg/compile.mjs."
+    },
+    {
+      "id": "opacity",
+      "version": 1,
+      "engine": "hyperframes",
+      "params": {
+        "from": "number",
+        "to": "number"
+      },
+      "capability": "planned",
+      "description": "Declared for HyperFrames compositions, but clip-level application is not implemented: motion is authored directly in the overlay HTML/CSS. Do not claim this as a working clip effect."
+    },
+    {
+      "id": "gsap-timeline",
+      "version": 1,
+      "engine": "hyperframes",
+      "params": {
+        "recipe": "string",
+        "params": "object"
+      },
+      "capability": "planned",
+      "description": "Declared for HyperFrames compositions, but clip-level application is not implemented: motion is authored directly in the overlay HTML/CSS. Do not claim this as a working clip effect."
+    },
+    {
+      "id": "freeze",
+      "version": 1,
+      "engine": "ffmpeg",
+      "capability": "supported",
+      "description": "Hold one source frame (params.frame, clip-relative) for the whole clip duration; source audio continues underneath. At most one per clip.",
+      "params": {
+        "frame": "int"
+      }
+    }
   ]
 }

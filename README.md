@@ -45,7 +45,7 @@ node scripts/avs.mjs package my-project
 | FFmpeg renderer: multi-clip tracks, transitions, transforms, keyframed zoom/pan, color, captions (ASS), audio chain, ducking, speed | shipped |
 | HyperFrames overlay adapter (HTML/GSAP → clip → composite) | shipped, preview-tested |
 | Analysis: faster-whisper ASR, PySceneDetect shots, Tesseract OCR, OpenCV face boxes, audio events, overlapping window packets, content-addressed cache | shipped |
-| 11 template contracts (AV-01…AV-11), style specs, independent 9:16 + 16:9 layouts, preview renders | shipped |
+| 13 template contracts (AV-01…AV-13; AV-12/AV-13 provisional pending reference playback study), style specs, independent 9:16 + 16:9 layouts, preview renders | shipped |
 | Universal brand resolver: neutral, saved, local, DESIGN.md, tokens, GitHub, website | shipped |
 | Reference video analyzer with provenance and measured-vs-inferred separation | shipped |
 | QA gate + delivery package: captions SRT/ASS, thumbnails, OTIO subset, publish.md, receipt | shipped |
@@ -60,6 +60,7 @@ node scripts/avs.mjs package my-project
 - No Windows/macOS tuning. No cross-model handoff test recorded yet.
 - Subjective QA (pacing, style fidelity, hook) is always `unchecked` from a non-vision agent and needs a human or vision-capable reviewer.
 - No claim of parity with CapCut, Premiere or After Effects - only what is in the table above is claimed.
+- External routes (Concat, Video Shotcraft) are probe-only adapters with structured fallbacks; no external client ships, and AGPL code is never vendored.
 
 ## Templates
 
@@ -76,16 +77,18 @@ node scripts/avs.mjs package my-project
 | AV-09 | Product & UI Demonstration | A/B/C |
 | AV-10 | Documentary Storytelling | A/B/C |
 | AV-11 | Minimalist Conceptual | B/C |
+| AV-12 | Cinematic Discipline / Aspirational Energy (**provisional**) | A/B/C |
+| AV-13 | Relatable POV / High-Energy Reaction (**provisional**) | A/B/C |
 
 Every template has `template.json`, `contract.json`, `style-spec.md`, `layouts/9x16.html`, `layouts/16x9.html`, `qa.json` and rendered previews. They are editing grammars, not copied creators' work.
 
 ## Repo layout
 
-`studio/` single page + server + compiler · `config/` schemas and registries · `instructions/` production rules · `skills/` agent operations · `analysis/` Python workers · `engines/` FFmpeg, HyperFrames and adapters · `templates/` AV-01…11 · `brands/` brand bundles · `references/` reference docs · `scripts/` CLI · `tests/` · `projects/` (gitignored working data).
+`studio/` single page + server + compiler · `config/` schemas and registries · `instructions/` production rules · `skills/` agent operations · `analysis/` Python workers · `engines/` FFmpeg, HyperFrames and adapters (brand, OTIO, Concat/Shotcraft probes) · `templates/` AV-01…13 · `brands/` brand bundles · `references/` reference docs · `scripts/` CLI · `tests/` · `projects/` (gitignored working data).
 
 ## Docs
 
-- [Development plan](docs/DEVELOPMENT-PLAN.md) · [Upstream evaluation](docs/UPSTREAM-EVALUATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md)
+- [Development plan](docs/DEVELOPMENT-PLAN.md) · [Upstream evaluation](docs/UPSTREAM-EVALUATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Decision record](docs/DECISION-RECORD.md)
 - Agent entrypoint: [AGENTS.md](AGENTS.md)
 
 ## License

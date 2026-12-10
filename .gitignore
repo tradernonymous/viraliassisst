@@ -232,3 +232,5 @@ analysis/.venv/
 *.tmp
 test-results/
 playwright-report/
+# brand locks are written at resolve time, never committed
+brands/*/brand-lock.json

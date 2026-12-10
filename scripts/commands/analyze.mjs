@@ -16,6 +16,7 @@ function stageList(flags) {
   if (typeof flags.stages === "string") return flags.stages.split(",").map(s => s.trim()).filter(Boolean);
   const base = ["probe", "asr", "scenes", "audio", "track"];
   if (flags.ocr) base.push("ocr");
+  if (flags.beats) base.push("beats");
   return base;
 }
 
@@ -59,6 +60,10 @@ export async function analyzeCommand(slug, flags = {}) {
     if (stages.includes("asr")) entry.stages.asr = runStage("asr", source, dir, { model, threads, force: !!flags.force, language: flags.language || undefined });
     if (stages.includes("scenes") && mediaIsVideo) entry.stages.scenes = runStage("scenes", source, dir, { force: !!flags.force });
     if (stages.includes("audio")) entry.stages.audio = runStage("audio", source, dir, { force: !!flags.force });
+    // Beat anchors: always proposed for music sources, or on demand with --beats.
+    if (stages.includes("beats") || (source.kind === "audio" && stages.includes("audio"))) {
+      entry.stages.beats = runStage("beats", source, dir, { force: !!flags.force, sensitivity: flags.beatSensitivity || undefined });
+    }
     if (stages.includes("track") && mediaIsVideo) entry.stages.track = runStage("track", source, dir, { sampleSec: 1.5, force: !!flags.force });
     if (stages.includes("ocr") && mediaIsVideo) entry.stages.ocr = runStage("ocr", source, dir, { sampleSec: 3, maxFrames: 60, force: !!flags.force });
     if (stages.includes("asr") && fs.existsSync(path.join(dir, "asr.json"))) {

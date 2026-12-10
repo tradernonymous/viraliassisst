@@ -23,10 +23,17 @@ export function resolveBrandLock({ brandSource = "neutral", brandValue = "", pro
   let bundle;
   let brandId;
   switch (source) {
-    case "saved":
+    case "saved": {
+      // A saved brand may live in the repo (brands/) or inside the project
+      // (projects/<id>/brands/, where project-scoped imports land).
       brandId = slugify(value);
-      bundle = readExistingBundle(path.join(ROOT, "brands", brandId), brandId, source, value);
+      const repoDir = path.join(ROOT, "brands", brandId);
+      const projDir = projectDir ? path.join(projectDir, "brands", brandId) : null;
+      const dir = fs.existsSync(path.join(repoDir, "brand.json")) || !projDir ? repoDir
+        : fs.existsSync(path.join(projDir, "brand.json")) ? projDir : repoDir;
+      bundle = readExistingBundle(dir, brandId, source, value);
       break;
+    }
     case "local": {
       const dir = path.resolve(value);
       brandId = slugify(path.basename(dir));
@@ -65,7 +72,9 @@ export function resolveBrandLock({ brandSource = "neutral", brandValue = "", pro
   }
 
   const projectBrandDir = projectDir ? path.join(projectDir, "brands", brandId) : null;
-  const bundleDir = source === "saved" ? path.join(ROOT, "brands", brandId) : (projectBrandDir || path.join(ROOT, "brands", brandId));
+  const projectHasBundle = !!(projectBrandDir && fs.existsSync(path.join(projectBrandDir, "brand.json")));
+  const repoHasBundle = fs.existsSync(path.join(ROOT, "brands", brandId, "brand.json"));
+  const bundleDir = projectHasBundle ? projectBrandDir : (repoHasBundle ? path.join(ROOT, "brands", brandId) : (projectBrandDir || path.join(ROOT, "brands", brandId)));
   writeBundle(bundleDir, bundle);
   const lock = makeLock(bundle, bundleDir);
   fs.writeFileSync(path.join(bundleDir, "brand-lock.json"), canonicalJson(lock));
@@ -128,7 +137,7 @@ function fromLocalDir(dir, brandId, source = { type: "local", value: dir, revisi
   };
   walk(dir);
   return {
-    brandId,
+    brandId: brandJson.id || brandId,
     name: brandJson.name || brandId,
     source,
     tokens: normalizeTokens(tokens || {}),
@@ -249,7 +258,7 @@ function parseDesignMd(md) {
     const h = line.match(/^#{1,4}\s+(.*)/);
     if (h) { section = h[1].trim(); continue; }
     for (const m of line.matchAll(/(#(?:[0-9a-f]{3,8})\b)/gi)) {
-      const before = line.slice(0, m.index).replace(/[*`|:\-–]/g, " ").trim().split(/\s{2,}|\|/).pop().trim();
+      const before = line.slice(0, m.index).replace(/[*`|:\-â]/g, " ").trim().split(/\s{2,}|\|/).pop().trim();
       const name = slugify(before || section);
       if (name && !tokens[`${section}.${name}`]) tokens[`${section}.${name}`] = m[1];
     }
@@ -308,6 +317,31 @@ function writeBundle(dir, bundle) {
   fs.writeFileSync(path.join(dir, "tokens.json"), canonicalJson(bundle.tokens));
   fs.writeFileSync(path.join(dir, "motion.json"), canonicalJson(bundle.motion));
   fs.writeFileSync(path.join(dir, "asset-manifest.json"), canonicalJson({ schemaVersion: 1, assets: bundle.assets }));
+  copyAssets(dir, bundle, "fonts", /\.(ttf|otf|woff2?)$/i);
+  copyAssets(dir, bundle, "logos", /\.(svg|png|jpe?g|webp)$/i);
+}
+
+/** Copy the source folder's font/logo files into the bundle so rendering needs no network. */
+function copyAssets(bundleDir, bundle, sub, pattern) {
+  if (!bundle.source || typeof bundle.source.value !== "string" || !bundle.source.value) return;
+  const srcRoot = path.resolve(bundle.source.value);
+  if (!fs.existsSync(srcRoot) || !fs.statSync(srcRoot).isDirectory()) return;
+  for (const font of bundle.fonts.filter(f => f.file)) {
+    const from = path.join(srcRoot, font.file);
+    if (fs.existsSync(from)) {
+      const to = path.join(bundleDir, "fonts", path.basename(from));
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      fs.copyFileSync(from, to);
+    }
+  }
+  for (const asset of bundle.assets.filter(a => pattern.test(a.path || ""))) {
+    const from = path.join(srcRoot, asset.path);
+    if (fs.existsSync(from)) {
+      const to = path.join(bundleDir, "logos", path.basename(from));
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      fs.copyFileSync(from, to);
+    }
+  }
 }
 
 function readJsonIfExists(file) {

@@ -95,7 +95,7 @@
         "factor": "number"
       },
       "capability": "supported",
-      "description": "FFmpeg clip effect (speed), compiled by engines/ffmpeg/compile.mjs."
+      "description": "FFmpeg constant speed (clip.speed rational) and piecewise speed curves (clip.speedCurve points over output frames; per-segment average speed, frame-exact, validated against the source window), compiled by engines/ffmpeg/compile.mjs."
     },
     {
       "id": "xfade",
@@ -116,7 +116,7 @@
         "keyframes": "array"
       },
       "capability": "supported",
-      "description": "FFmpeg clip effect (zoompan), compiled by engines/ffmpeg/compile.mjs."
+      "description": "FFmpeg transform scale/x/y/rotate keyframes (zoompan-style crop+scale and per-frame rotate expressions), compiled by engines/ffmpeg/compile.mjs."
     },
     {
       "id": "overlay",
@@ -259,13 +259,12 @@
     {
       "id": "opacity",
       "version": 1,
-      "engine": "hyperframes",
+      "engine": "ffmpeg",
       "params": {
-        "from": "number",
-        "to": "number"
+        "keyframes": "prop=opacity (0..1), piecewise; compiled via geq alpha"
       },
-      "capability": "planned",
-      "description": "Declared for HyperFrames compositions, but clip-level application is not implemented: motion is authored directly in the overlay HTML/CSS. Do not claim this as a working clip effect."
+      "capability": "supported",
+      "description": "FFmpeg clip opacity keyframes via geq alpha (linear interpolation between keyframes, clamped 0..1), compiled by engines/ffmpeg/compile.mjs. Per-pixel cost; identical input renders deterministically."
     },
     {
       "id": "gsap-timeline",

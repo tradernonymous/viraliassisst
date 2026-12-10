@@ -109,6 +109,52 @@ function piecewise(tVar, keyframes, fps, fallback) {
 
 const even = (expr) => `floor((${expr})/2)*2`;
 
+/**
+ * Piecewise speed curve -> constant-speed segments (V3 §7/§20).
+ * Points pin speed at output frames; speed is linearly interpolated between
+ * points and held constant outside the point range. Each segment compiles
+ * at its average speed. Source consumption is frame-rounded per segment
+ * (cumulative) so the map hits the source window exactly; a curve that
+ * needs more source than the clip window provides is a validation error,
+ * never silent drift. Returns null when no curve is present.
+ */
+export function speedCurveSegments(clip, fps, srcDurSec) {
+  const pts = clip.speedCurve?.points;
+  if (!pts?.length) return null;
+  if ((clip.effects || []).some(e => e.id === "freeze")) {
+    throw Object.assign(new Error(`clip ${clip.id}: speedCurve cannot combine with freeze`), { code: 3 });
+  }
+  const sorted = [...pts].sort((a, b) => a.frame - b.frame);
+  const dur = clip.durationFrames;
+  const speedAt = (f) => {
+    if (f <= sorted[0].frame) return sorted[0].speed;
+    if (f >= sorted[sorted.length - 1].frame) return sorted[sorted.length - 1].speed;
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const a = sorted[i], b = sorted[i + 1];
+      if (f >= a.frame && f <= b.frame) {
+        const span = Math.max(1, b.frame - a.frame);
+        return a.speed + (b.speed - a.speed) * ((f - a.frame) / span);
+      }
+    }
+    return sorted[sorted.length - 1].speed;
+  };
+  const bounds = [...new Set([0, ...sorted.map(p => p.frame).filter(f => f > 0 && f < dur), dur])].sort((a, b) => a - b);
+  const segs = [];
+  let srcCum = 0;
+  for (let i = 0; i < bounds.length - 1; i++) {
+    const f0 = bounds[i], f1 = bounds[i + 1];
+    const speed = (speedAt(f0) + speedAt(f1)) / 2;
+    const srcFrames = Math.max(1, Math.round((f1 - f0) * speed));
+    segs.push({ outStart: f0, outFrames: f1 - f0, srcStartFrame: srcCum, srcEndFrame: srcCum + srcFrames, speed });
+    srcCum += srcFrames;
+  }
+  const windowFrames = Math.round(srcDurSec * fps);
+  if (srcCum > windowFrames + 1) {
+    throw Object.assign(new Error(`clip ${clip.id}: speedCurve needs ${srcCum} source frames but the clip window has ${windowFrames} (extend sourceOut or soften the curve)`), { code: 3 });
+  }
+  return segs;
+}
+
 /* ---------------------------------- compiler ---------------------------------- */
 
 /**
@@ -172,7 +218,13 @@ export function compileEdit(edit, opts = {}) {
       filters.push(`crop=w='${cw}':h='${ch}':x='${xExpr}':y='${yExpr}'`);
       filters.push(`scale=${W}:${H}`);
     }
-    if (clip.transform?.rotate) {
+    const rotateKfs = kfs.filter(k => k.prop === "transform.rotate");
+    if (rotateKfs.length) {
+      // Per-frame angle expression (degrees -> radians); rotate evaluates it per frame.
+      const degExpr = piecewise("t", rotateKfs, FPS, clip.transform?.rotate || 0);
+      filters.push(`rotate='(${degExpr})*PI/180':ow=rotw(iw):oh=roth(ih):fillcolor=black@0`);
+      filters.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`);
+    } else if (clip.transform?.rotate) {
       const rad = (clip.transform.rotate * Math.PI) / 180;
       filters.push(`rotate=${rad}:ow=rotw(iw):oh=roth(ih):fillcolor=black@0`);
       filters.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`);
@@ -211,10 +263,51 @@ export function compileEdit(edit, opts = {}) {
     }
     if (dropped.length) throw Object.assign(new Error(`clip ${clip.id}: registry effect(s) not compiled by FFmpeg engine: ${dropped.join(", ")}`), { code: 3 });
 
-    if (speed !== 1) filters.push(`setpts=PTS/${speed}`);
-    filters.push(`trim=end_frame=${clip.durationFrames}`, "setpts=PTS-STARTPTS", "setsar=1");
-    chains.push(`[${idx}:v]${filters.join(",")}[v${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
-    return { label: `v${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`, srcDur, speed };
+    // Opacity keyframes (V3 §20: implemented, not schema-only). geq alpha
+    // scaled by a clamped piecewise factor in geq's own expression dialect
+    // (N = frame number, clip/if/lt; linear interpolation - geq lacks the
+    // general evaluator's between/min/max and easing helpers). Correct but
+    // per-pixel cost; same-input determinism is unaffected. Applied last so
+    // grading operations run on opaque pixels first.
+    const opacityKfs = kfs.filter(k => k.prop === "opacity");
+    if (opacityKfs.length) {
+      const sorted = [...opacityKfs].sort((a, b) => a.frame - b.frame);
+      let factor = String(sorted[sorted.length - 1].value);
+      for (let i = sorted.length - 2; i >= 0; i--) {
+        const a = sorted[i], b = sorted[i + 1];
+        const span = Math.max(1, b.frame - a.frame);
+        const val = `(${a.value}+(${b.value}-${a.value})*clip((N-${a.frame})/${span},0,1))`;
+        factor = `if(lt(N,${b.frame}),${val},${factor})`;
+      }
+      // Scale RGB toward black (same semantics as the fade effect): scaling
+      // only alpha would be discarded by the yuv420p conversion below.
+      filters.push("format=rgba", `geq=r='r(X,Y)*clip(${factor},0,1)':g='g(X,Y)*clip(${factor},0,1)':b='b(X,Y)*clip(${factor},0,1)':a='255'`, "format=yuv420p");
+    }
+
+    const vLabel = `v${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+    const curveSegs = speedCurveSegments(clip, FPS, srcDur);
+    if (!curveSegs) {
+      if (speed !== 1) filters.push(`setpts=PTS/${speed}`);
+      filters.push(`trim=end_frame=${clip.durationFrames}`, "setpts=PTS-STARTPTS", "setsar=1");
+      chains.push(`[${idx}:v]${filters.join(",")}[${vLabel}]`);
+      return { label: vLabel, srcDur, speed };
+    }
+    // Piecewise speed: split the graded stream, retime each source segment
+    // at its average speed, trim to the segment's exact output frames,
+    // concat. Output frame accounting stays exact; source consumption was
+    // validated against the clip window in speedCurveSegments. The fps
+    // renormalisation per segment is load-bearing: dividing PTS by speed>1
+    // creates sub-tick timestamps that collapse to duplicates in concat
+    // (verified: 60 intended frames became 36 without it).
+    const tag = clip.id.replace(/[^a-zA-Z0-9]/g, "");
+    const base = `vb${tag}`;
+    chains.push(`[${idx}:v]${filters.join(",")}[${base}]`);
+    chains.push(`[${base}]split=${curveSegs.length}${curveSegs.map((_, i) => `[vs${tag}${i}]`).join("")}`);
+    curveSegs.forEach((seg, i) => {
+      chains.push(`[vs${tag}${i}]trim=start_frame=${seg.srcStartFrame}:end_frame=${seg.srcEndFrame},setpts=(PTS-STARTPTS)/${seg.speed.toFixed(6)},fps=${fpsArg},trim=end_frame=${seg.outFrames},setpts=PTS-STARTPTS[vseg${tag}${i}]`);
+    });
+    chains.push(`${curveSegs.map((_, i) => `[vseg${tag}${i}]`).join("")}concat=n=${curveSegs.length}:v=1:a=0,trim=end_frame=${clip.durationFrames},setpts=PTS-STARTPTS,setsar=1[${vLabel}]`);
+    return { label: vLabel, srcDur, speed };
   };
 
   // True once any real (non-silent) audio enters the graph. All-silent output
@@ -232,6 +325,40 @@ export function compileEdit(edit, opts = {}) {
       return label;
     }
     anyRealAudio = true;
+    // Piecewise speed curve (audio mirror of the video segments): split the
+    // source window, atempo each segment, concat, then the effect chain.
+    // A constant clip.speed is ignored when a curve is present (the curve
+    // is the speed map); an explicit atempo *effect* still applies after.
+    const curveSegs = speedCurveSegments(clip, FPS, clip.sourceOut ? r(clip.sourceOut) - r(clip.sourceIn) : clip.durationFrames / FPS);
+    if (curveSegs) {
+      const fx = [];
+      for (const eff of clip.effects || []) {
+        const p = eff.params || {};
+        if (eff.id === "volume") fx.push(`volume=${p.gainDb ?? 0}dB`);
+        else if (eff.id === "afade") { const st = (p.startFrame || 0) / FPS, d = Math.max(1, (p.durationFrames || Math.round(FPS / 2))) / FPS; fx.push(`afade=t=${p.type || "in"}:st=${st.toFixed(4)}:d=${d.toFixed(4)}`); }
+        else if (eff.id === "atempo") fx.push(...atempoChain(p.factor ?? 1));
+        else if (eff.id === "silenceremove") fx.push(`silenceremove=start_periods=1:start_threshold=${p.thresholdDb ?? -50}dB:start_silence=${((p.minSilenceSec ?? 0) * FPS).toFixed(0) / FPS}:stop_threshold=${p.thresholdDb ?? -50}dB:stop_silence=${((p.keepSilenceSec ?? 0.1) * FPS).toFixed(0) / FPS}`);
+        else if (eff.id === "highpass") fx.push(`highpass=f=${p.freq ?? 80}`);
+        else if (eff.id === "lowpass") fx.push(`lowpass=f=${p.freq ?? 12000}`);
+        else if (eff.id === "equalizer") fx.push(`equalizer=f=${p.freq ?? 200}:t=q:w=${p.width ?? 1}:g=${p.gainDb ?? 0}`);
+        else if (eff.id === "acompressor") fx.push(`acompressor=threshold=${p.thresholdDb ?? -18}dB:ratio=${p.ratio ?? 3}:attack=${p.attackMs ?? 10}:release=${p.releaseMs ?? 250}`);
+        else if (eff.id === "loudnorm") fx.push(`loudnorm=I=${p.targetLufs ?? -16}:TP=${p.truePeakDb ?? -1.5}:LRA=11`);
+      }
+      const tag = clip.id.replace(/[^a-zA-Z0-9]/g, "");
+      const abase = `ab${tag}`;
+      chains.push(`[${idx}:a]asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo[${abase}]`);
+      chains.push(`[${abase}]asplit=${curveSegs.length}${curveSegs.map((_, i) => `[as${tag}${i}]`).join("")}`);
+      curveSegs.forEach((seg, i) => {
+        const s0 = (seg.srcStartFrame / FPS).toFixed(4), s1 = (seg.srcEndFrame / FPS).toFixed(4);
+        const outSec = (seg.outFrames / FPS).toFixed(4);
+        chains.push(`[as${tag}${i}]atrim=start=${s0}:end=${s1},asetpts=PTS-STARTPTS,${atempoChain(seg.speed).join(",")},atrim=end=${outSec},asetpts=PTS-STARTPTS[aseg${tag}${i}]`);
+      });
+      const tail = [];
+      if (offsetFrames > 0) tail.push(`adelay=${Math.round(offsetFrames / FPS * 1000)}|${Math.round(offsetFrames / FPS * 1000)}`);
+      tail.push(...fx, `atrim=end=${clip.durationFrames / FPS}`, "asetpts=PTS-STARTPTS");
+      chains.push(`${curveSegs.map((_, i) => `[aseg${tag}${i}]`).join("")}concat=n=${curveSegs.length}:v=0:a=1,${tail.join(",")}[${label}]`);
+      return label;
+    }
     if (offsetFrames > 0) filters.push(`adelay=${Math.round(offsetFrames / FPS * 1000)}|${Math.round(offsetFrames / FPS * 1000)}`);
     if (speed !== 1) filters.push(...atempoChain(speed));
     for (const eff of clip.effects || []) {

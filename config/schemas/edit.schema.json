@@ -534,6 +534,25 @@
         "speed": {
           "$ref": "#/$defs/rational"
         },
+        "speedCurve": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["points"],
+          "description": "Piecewise speed over the clip output timeline. Points give speed at an output frame; speed is linearly interpolated between points and held outside the point range. Compiled as per-segment constant speeds (segment average), frame-exact.",
+          "properties": {
+            "points": {
+              "type": "array", "minItems": 2,
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["frame", "speed"],
+                "properties": {
+                  "frame": { "type": "integer", "minimum": 0 },
+                  "speed": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              }
+            }
+          }
+        },
         "transform": {
           "type": "object",
           "additionalProperties": false,

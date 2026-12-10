@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-03",
   "name": "Premium Motion Explainer",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "A",
     "B",
@@ -46,5 +46,42 @@
     "explainer",
     "motion-graphics",
     "education"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-footage-editor",
+    "avs-narrative-editor",
+    "avs-caption-editor",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-motion",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-product-motion",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends",
+    "avs-color-grading"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "One focal idea per beat: setup -> tension -> reveal -> proof; beats >=2.5s, text holds >=1.2s, transitions <=0.6s unless documented",
+      "Real footage/screen evidence first; overlays elucidate, never replace evidence"
+    ],
+    "text": [
+      "Thesis 9:16 x=.50 y=.20-.28; caption lane y=.76-.82; 16:9 left thesis x~.25, right proof x~.72",
+      "Two sizes per beat max; masked key-phrase reveal / true-data count / correction strike-through"
+    ],
+    "audio": [
+      "Spoken semantic anchors; only meaningful ticks/whooshes at proof moments"
+    ],
+    "acceptance": [
+      "Test: data provenance per overlay, label readability, no slide decks replacing proof"
+    ]
+  }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-06",
   "name": "Cinematic Lifestyle",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "A",
     "B",
@@ -45,5 +45,42 @@
     "lifestyle",
     "travel",
     "vlog"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-footage-editor",
+    "avs-cinematography",
+    "avs-color-grading",
+    "avs-beat-sync",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-transitions",
+    "avs-velocity",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "Arrival -> immersion -> detail -> departure in native chronology; wide/medium/detail/macro mix",
+      "Establish 1.5-3s, details 0.7-2s (match music/source); action matches, no random whip/zoom"
+    ],
+    "text": [
+      "Restrained: one family, <=2 weights, title >=2s; 9:16 x=.5 y=.25 or .62 per shot; 16:9 lower-left x=.08 y=.78 left-anchored",
+      "Small cap height ~.025-.035 frame width; no karaoke; sparse opening/closing copy only"
+    ],
+    "audio": [
+      "Natural ambience under licensed BGM; smooth action/beat timing"
+    ],
+    "acceptance": [
+      "Test: grade across day/night, highlight/black-crush checks, authentic continuity (no filler shots)"
+    ]
+  }
 }

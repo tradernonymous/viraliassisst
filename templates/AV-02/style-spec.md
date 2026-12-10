@@ -38,3 +38,26 @@ Arbitrary speaker cuts, cutting a question from its answer, invented identities,
 ## QA focus
 
 Speaker labels grounded or absent, turn completeness, A/V sync across cameras, caption accuracy.
+
+## V3 Director Specification (proposed starting preset)
+
+Provenance: current AVS editorial grammar updated per ViralAssist V3 handoff §17. These are proposed defaults for template mode, not measured creator studies. Reference mode overrides text style/positions with the measured reference fingerprint.
+
+### Shot plan
+- Self-contained exchange: question/answer and meaningful reactions preserved; reaction cuts <=24/min, none <1.2s except deliberate beats
+- Multi-camera/external-mic sync offsets aligned; wide/crosstalk fallback on low speaker confidence
+- 9:16 stacked or split only when both subjects contribute
+
+### Type
+- Anchor 9:16 x=.50 y=.76-.83 (dedicated lane for stacked); 16:9 x=.50 y=.86
+- Clean karaoke/phrase captions; speaker colors only when requested and grounded; subtle active-word fill
+
+### Sound
+- Dialogue intelligibility first, per-mic levels matched; no unnecessary BGM; no music-driven cuts in speech
+
+### Skills
+- required: avs-handoff, avs-master-editor, avs-media-analysis, avs-semantic-selection, avs-caption-editor, avs-reframing, avs-audio-editor, avs-editor, avs-anti-slop, avs-qa
+- conditional: avs-motion, avs-brand, avs-brand-memory, avs-bookends, avs-color-grading
+
+### Acceptance
+- Test: overlap handling, wrong-speaker avoidance, no fake reactions or invented identities

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-10",
   "name": "Documentary Storytelling",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "A",
     "B",
@@ -46,5 +46,41 @@
     "documentary",
     "explainer",
     "narrative"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-narrative-editor",
+    "avs-footage-editor",
+    "avs-color-grading",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-motion",
+    "avs-caption-editor",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "Question -> evidence -> complication -> synthesis; establishing + evidence holds; deliberate J/L cuts",
+      "Separate authentic evidence from illustration/reconstruction (label); parallax on stills only if it supports narrative"
+    ],
+    "text": [
+      "Restrained editorial serif/sans; portrait proof central + caption lane y=.76-.82; source line in readable region; 16:9 separate lanes",
+      "Fades/masked reveal, not forced kinetic type"
+    ],
+    "audio": [
+      "Music/ambience supports narrative, never masks speech; natural speech preserved"
+    ],
+    "acceptance": [
+      "Test: factual source ledger + rights per visual, evidence hold durations, archival integrity preserved"
+    ]
+  }
 }

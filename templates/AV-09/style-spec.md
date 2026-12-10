@@ -34,3 +34,24 @@ Unreadable UI after zoom, invented features, annotation drift, exposing credenti
 ## QA focus
 
 UI text legible, annotations track, no invented features, no secrets on screen.
+
+## V3 Director Specification (proposed starting preset)
+
+Provenance: current AVS editorial grammar updated per ViralAssist V3 handoff §17. These are proposed defaults for template mode, not measured creator studies. Reference mode overrides text style/positions with the measured reference fingerprint.
+
+### Shot plan
+- Task -> real authorized UI -> interaction -> visible result; capture at source resolution with cursor
+- Zoom to functional region without hiding labels; redact sensitive data; annotation hold >=1.5s, cursor lead ~0.4s
+
+### Type
+- Annotation anchored near target ROI, never overlapping it; caption lane y=.76-.83 if needed; 16:9 side callout
+
+### Sound
+- Real voice + interaction sounds; optional ducked music; grade footage separately (never grade UI to false colors)
+
+### Skills
+- required: avs-handoff, avs-master-editor, avs-media-analysis, avs-product-motion, avs-reframing, avs-audio-editor, avs-editor, avs-anti-slop, avs-qa
+- conditional: avs-motion, avs-caption-editor, avs-brand, avs-brand-memory
+
+### Acceptance
+- Test: click->result match, annotation tracking, sensitive-data masking, proof legibility at delivery size

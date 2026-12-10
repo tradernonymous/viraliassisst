@@ -1,24 +1,28 @@
 {
   "schemaVersion": 1,
   "templateId": "AV-13",
-  "modes": ["A", "B", "C"],
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
   "requiredTreatments": [
-    "relatable POV hook within 2s",
-    "dead air trimmed, setup kept short",
-    "motivated jump cuts on narration beats",
-    "short punch-in on the relevant subject, smooth settle",
-    "freeze or contrast beat only when it clarifies meaning",
-    "payoff punchline with music drop or brief silence",
-    "phrase-based brand-aware captions when enabled",
-    "clean exit or honest loop point"
+    "select one measured recipe (setup-reaction-proof | lifestyle-montage | event-mini-documentary) from recipes.json",
+    "real user footage and human expression lead; never recreated people or AI-generated generic luxury B-roll",
+    "reference text exactly as recipe specifies (hook upper-center / payoff lower / serif center / speech captions lower)",
+    "proof inserts only from actual supplied screenshots/recordings; mask identifiers only as requested",
+    "context held long enough for payoff to be intelligible (never force the 73s documentary into 15s)",
+    "per-source color correction retaining true evidence colors; saved brand grade on footage only",
+    "source speech preserved per audio policy; licensed music or cue sheet + music-free master",
+    "no intro unless requested; approved brand outro by default when a design system is attached"
   ],
   "prohibitedTreatments": [
-    "fabricated reaction context",
-    "music at full volume over important dialogue",
-    "meme caption walls",
-    "misleading P&L or profit claims",
-    "zoom on irrelevant center of frame",
-    "unsafe behavior presented approvingly"
+    "preview/reference footage or creator media used as production footage",
+    "fabricated proof, earnings, reaction context or statements",
+    "brand typography substituted into reference/template signature text",
+    "generic generated B-roll replacing real footage moments",
+    "transition/effect spam; cuts detached from action, phrase or beat evidence",
+    "240px+ unreadable or oversized text where the recipe calls for small text"
   ],
   "assetRoles": [
     "pov-subject",
@@ -31,12 +35,13 @@
     "caption-style"
   ],
   "timingConstraints": {
-    "hookMaxSec": 2,
+    "hookMaxSec": 4.0,
     "minShotSec": 0.5,
-    "maxShotSec": 7,
-    "payoffHoldSec": 1,
-    "jumpCutMaxPer10s": 6,
-    "punchInFrames": 12
+    "maxShotSec": 7.17,
+    "payoffHoldSec": 0.9,
+    "transitionFrames": 0,
+    "pushInFrames": 0,
+    "note": "Per-recipe ranges in recipes.json (montage establish 2-3s, ending 0.7-1.6s; documentary 45-75s default)."
   },
   "brandConstraints": [
     "semantic brand roles are mandatory; do not hardcode a brand palette",
@@ -44,7 +49,9 @@
     "logo used without distortion or recolor"
   ],
   "references": {
-    "styleEvidence": [],
-    "note": "PROVISIONAL: derived from public account @billsricci reference; direct playback study not completed. Label provisional until timecoded study of >=3 authorized clips. No creator media, audio, branding or voice copied."
+    "styleEvidence": [
+      "recipes.json"
+    ],
+    "note": "SAMPLE-STUDIED from 3 uploads (@munahrashid): AV13-01 setup-reaction-proof, AV13-02 lifestyle-montage, AV13-03 event-mini-documentary. This replaces the former provisional POV/Billsricci direction entirely. Exact fonts/LUTs/music unverified. No creator media copied."
   }
 }

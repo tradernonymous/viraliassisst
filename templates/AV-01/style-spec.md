@@ -45,3 +45,30 @@ Perpetual zooms, an effect on every word, captions over the face, fabricated B-r
 ## QA focus
 
 Caption-to-word mapping, no double captions over burned-in subtitles, face not occluded, hook present in the first 2 s, dead-air cuts do not damage words.
+
+## V3 Director Specification (proposed starting preset)
+
+Provenance: current AVS editorial grammar updated per ViralAssist V3 handoff §17. These are proposed defaults for template mode, not measured creator studies. Reference mode overrides text style/positions with the measured reference fingerprint.
+
+### Shot plan
+- Strongest complete spoken sentence as hook (0-2s genuine hook, no generic greeting/intro)
+- 2-8s context, then claim/proof beats and payoff; retain natural breaths
+- Trim retakes/repeated fillers with a reviewed deletion ledger
+- Punch-ins 1.04-1.12 only on meaningful claim change; real cutaway/screen capture to substantiate
+
+### Type
+- Anchor 9:16 x=.50 y=.72-.79 (adjustable); 16:9 bottom-centered y~.86
+- Cap height ~.033-.047 frame width, 2-5 words/phrase, max 2 lines, <=20 chars/sec
+- Bold condensed/semibold, semantic keyword accent only, 80-140ms ease-out pop where appropriate
+- Burned-in captions present -> keep/crop/rebuild decision, never double burn
+
+### Sound
+- Voice master, speech at 1.0x, optional ducked bed
+- J/L cuts + room-tone continuity; align cuts to words/thought boundaries
+
+### Skills
+- required: avs-handoff, avs-master-editor, avs-media-analysis, avs-semantic-selection, avs-hook-editor, avs-footage-editor, avs-caption-editor, avs-reframing, avs-audio-editor, avs-editor, avs-anti-slop, avs-qa
+- conditional: avs-motion, avs-brand, avs-brand-memory, avs-bookends, avs-color-grading
+
+### Acceptance
+- Test: retake removal, caption alignment, face crop, no-caption speech preservation

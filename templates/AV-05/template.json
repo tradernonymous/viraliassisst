@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-05",
   "name": "Gameplay & Event Highlights",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "A",
     "B",
@@ -45,5 +45,38 @@
     "gaming",
     "sports",
     "live"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-semantic-selection",
+    "avs-reframing",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-motion",
+    "avs-beat-sync",
+    "avs-caption-editor",
+    "avs-brand-memory"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "~2s context baseline -> decisive moment -> reaction; optional labeled replay (normally <=1.5s slow-mo only if source supports)",
+      "Never crop scoreboard/minimap/HUD to fill portrait; tracked reaction inset or full-width letterbox when required"
+    ],
+    "text": [
+      "Sparse true event label near free upper region x=.5 y=.12-.20 only if factual; captions in lower lane adjusted for HUD"
+    ],
+    "audio": [
+      "Preserve original action/event audio; music optional; no fake crowd/scores"
+    ],
+    "acceptance": [
+      "Test: VFR gameplay timing, HUD geometry preserved, silent-source flagged uncertain"
+    ]
+  }
 }

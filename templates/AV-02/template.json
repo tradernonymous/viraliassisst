@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-02",
   "name": "Premium Podcast",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "A",
     "B",
@@ -45,5 +45,42 @@
     "podcast",
     "interview",
     "multi-camera"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-semantic-selection",
+    "avs-caption-editor",
+    "avs-reframing",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-motion",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends",
+    "avs-color-grading"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "Self-contained exchange: question/answer and meaningful reactions preserved; reaction cuts <=24/min, none <1.2s except deliberate beats",
+      "Multi-camera/external-mic sync offsets aligned; wide/crosstalk fallback on low speaker confidence",
+      "9:16 stacked or split only when both subjects contribute"
+    ],
+    "text": [
+      "Anchor 9:16 x=.50 y=.76-.83 (dedicated lane for stacked); 16:9 x=.50 y=.86",
+      "Clean karaoke/phrase captions; speaker colors only when requested and grounded; subtle active-word fill"
+    ],
+    "audio": [
+      "Dialogue intelligibility first, per-mic levels matched; no unnecessary BGM; no music-driven cuts in speech"
+    ],
+    "acceptance": [
+      "Test: overlap handling, wrong-speaker avoidance, no fake reactions or invented identities"
+    ]
+  }
 }

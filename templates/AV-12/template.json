@@ -1,14 +1,30 @@
 {
   "schemaVersion": 1,
   "id": "AV-12",
-  "name": "Cinematic Discipline / Aspirational Energy",
-  "revision": 1,
-  "modes": ["A", "B", "C"],
+  "name": "Cinematic Discipline / Perseverance (Ezekiel FX)",
+  "revision": 2,
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
   "formats": [
-    { "id": "9x16", "tested": true },
-    { "id": "16x9", "tested": true },
-    { "id": "1x1", "tested": false },
-    { "id": "4x5", "tested": false }
+    {
+      "id": "9x16",
+      "tested": true
+    },
+    {
+      "id": "16x9",
+      "tested": true
+    },
+    {
+      "id": "1x1",
+      "tested": false
+    },
+    {
+      "id": "4x5",
+      "tested": false
+    }
   ],
   "capabilities": {
     "captions": true,
@@ -19,11 +35,68 @@
   "defaults": {
     "mode": "A",
     "format": "9x16",
-    "durationSec": 27,
+    "durationSec": 12,
     "captions": "minimal",
     "intensity": "cinematic",
     "freedom": "balanced"
   },
   "primaryFormat": "9x16",
-  "tags": ["cinematic", "discipline", "aspirational", "routine", "transformation"]
+  "tags": [
+    "cinematic",
+    "discipline",
+    "perseverance",
+    "ezekiel-fx",
+    "sample-studied"
+  ],
+  "recipes": [
+    "rapid-contrast",
+    "lyric-perseverance",
+    "before-after-proof"
+  ],
+  "creator": "@ezekiel_fx",
+  "researchStatus": {
+    "research": "sample_studied",
+    "audioIdentity": "partial",
+    "implementation": "not_tested",
+    "styleApproval": "pending"
+  },
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-reference",
+    "avs-reference-forensics",
+    "avs-text-fidelity",
+    "avs-beat-sync",
+    "avs-footage-editor",
+    "avs-color-grading",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-clipper",
+    "avs-semantic-selection",
+    "avs-shot-matching",
+    "avs-cinematography",
+    "avs-reframing",
+    "avs-velocity",
+    "avs-transitions",
+    "avs-caption-editor",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends",
+    "avs-motion",
+    "avs-product-motion"
+  ],
+  "director": {
+    "provenance": "sample-studied (see recipes.json)",
+    "recipeIds": [
+      "rapid-contrast",
+      "lyric-perseverance",
+      "before-after-proof"
+    ],
+    "rule": "select a recipe; apply its measured shot map, text geometry and grade/music notes. Footage is always the user’s own authorized media."
+  }
 }

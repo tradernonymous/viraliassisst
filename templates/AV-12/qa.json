@@ -2,12 +2,13 @@
   "schemaVersion": 1,
   "templateId": "AV-12",
   "hardChecks": [
-    "hook visible within first 2s",
-    "cuts land on action beats",
-    "payoff hold readable >= 1s",
-    "grade consistent across shots",
-    "BGM licensed and not clipped",
-    "no fabricated results or earnings claims"
+    "selected recipe shot map applied (montage 0.25-0.42s / lyric 1-2s holds / proof pivot ~3.25s)",
+    "text matches recipe geometry (upper-center, small, outline) within tolerance",
+    "before-after proof strip truthful and user-supplied only",
+    "cuts land on action/phrase/strong accents (measured on export)",
+    "per-shot rebalance then approved brand grade; no crushed blacks",
+    "music licensed or music-free master + cue sheet present",
+    "no intro unless requested; brand outro only when design system attached"
   ],
   "forbiddenTreatments": [
     "fake results, wealth or earnings claims",

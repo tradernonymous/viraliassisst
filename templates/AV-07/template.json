@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-07",
   "name": "Viral UGC & Direct Response",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "A",
     "B",
@@ -45,5 +45,41 @@
     "ugc",
     "marketing",
     "product"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-semantic-selection",
+    "avs-hook-editor",
+    "avs-caption-editor",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-product-motion",
+    "avs-motion",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "Real creator-style hook <=3s -> problem -> actual demo -> proof -> approved CTA only",
+      "Source-led montage; proof held long enough to read; disclosures kept visible"
+    ],
+    "text": [
+      "Kinetic phrase captions 9:16 x=.5 y=.74-.80; product callouts in free space; 16:9 speaker/product split",
+      "Brand-compatible bold/clean type; exact approved CTA wording only"
+    ],
+    "audio": [
+      "Natural speech master; subtle licensed bed or none; keep product sound"
+    ],
+    "acceptance": [
+      "Test: claim/source map for every assertion, no fabricated testimonial/results/urgency"
+    ]
+  }
 }

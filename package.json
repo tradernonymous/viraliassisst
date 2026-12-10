@@ -1,0 +1,25 @@
+{
+  "name": "viraliassisst",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AVS - local-first agentic video studio: clipping, professional editing and motion graphics driven by a canonical edit specification.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "start": "node scripts/avs.mjs studio",
+    "studio": "node scripts/avs.mjs studio",
+    "preflight": "node scripts/avs.mjs preflight",
+    "test": "node --test $(find tests -name '*.test.mjs' | sort)",
+    "test:ui": "playwright test tests/ui",
+    "fixtures": "node tests/fixtures/generate.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

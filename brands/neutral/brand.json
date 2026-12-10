@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "neutral",
+  "name": "AVS Neutral",
+  "source": { "type": "neutral", "value": "", "revision": null, "fetchedAt": null },
+  "revision": 1,
+  "tokensFile": "tokens.json",
+  "motionFile": "motion.json",
+  "assetManifest": "asset-manifest.json",
+  "fonts": [
+    { "family": "Inter", "file": null, "license": "not bundled - system fallback", "fallback": "DejaVu Sans" }
+  ],
+  "rights": {
+    "note": "Neutral brand ships no logo or media assets. Font is referenced, not bundled; libass falls back to a system font."
+  },
+  "fallbacks": { "sans": "DejaVu Sans", "mono": "DejaVu Sans Mono" }
+}

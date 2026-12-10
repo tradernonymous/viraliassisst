@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "effects": [
+    { "id": "scale", "version": 1, "engine": "ffmpeg", "params": { "width": "int", "height": "int", "fit": "contain|cover|stretch" } },
+    { "id": "crop", "version": 1, "engine": "ffmpeg", "params": { "width": "int", "height": "int", "x": "int", "y": "int" } },
+    { "id": "pad", "version": 1, "engine": "ffmpeg", "params": { "width": "int", "height": "int", "x": "int", "y": "int", "color": "string" } },
+    { "id": "eq", "version": 1, "engine": "ffmpeg", "params": { "brightness": "number", "contrast": "number", "saturation": "number", "gamma": "number" } },
+    { "id": "hue", "version": 1, "engine": "ffmpeg", "params": { "h": "number", "s": "number" } },
+    { "id": "lut3d", "version": 1, "engine": "ffmpeg", "params": { "file": "path" } },
+    { "id": "fade", "version": 1, "engine": "ffmpeg", "params": { "type": "in|out", "startFrame": "int", "durationFrames": "int", "color": "string" } },
+    { "id": "speed", "version": 1, "engine": "ffmpeg", "params": { "factor": "number" } },
+    { "id": "xfade", "version": 1, "engine": "ffmpeg", "params": { "transition": "fade|wipeleft|slideup|circleopen|dissolve", "durationFrames": "int" } },
+    { "id": "zoompan", "version": 1, "engine": "ffmpeg", "params": { "keyframes": "array" } },
+    { "id": "overlay", "version": 1, "engine": "ffmpeg", "params": { "x": "int", "y": "int", "opacity": "number" } },
+    { "id": "chromakey", "version": 1, "engine": "ffmpeg", "params": { "color": "string", "similarity": "number", "blend": "number" } },
+    { "id": "mask", "version": 1, "engine": "ffmpeg", "params": { "shape": "rectangle|ellipse", "x": "int", "y": "int", "width": "int", "height": "int" } },
+    { "id": "volume", "version": 1, "engine": "ffmpeg", "params": { "gainDb": "number" } },
+    { "id": "afade", "version": 1, "engine": "ffmpeg", "params": { "type": "in|out", "startFrame": "int", "durationFrames": "int" } },
+    { "id": "atempo", "version": 1, "engine": "ffmpeg", "params": { "factor": "number" } },
+    { "id": "highpass", "version": 1, "engine": "ffmpeg", "params": { "freq": "int" } },
+    { "id": "lowpass", "version": 1, "engine": "ffmpeg", "params": { "freq": "int" } },
+    { "id": "equalizer", "version": 1, "engine": "ffmpeg", "params": { "freq": "int", "width": "number", "gainDb": "number" } },
+    { "id": "acompressor", "version": 1, "engine": "ffmpeg", "params": { "thresholdDb": "number", "ratio": "number", "attackMs": "number", "releaseMs": "number" } },
+    { "id": "loudnorm", "version": 1, "engine": "ffmpeg", "params": { "targetLufs": "number", "truePeakDb": "number" } },
+    { "id": "silenceremove", "version": 1, "engine": "ffmpeg", "params": { "thresholdDb": "number", "minSilenceSec": "number", "keepSilenceSec": "number" } },
+    { "id": "opacity", "version": 1, "engine": "hyperframes", "params": { "from": "number", "to": "number" } },
+    { "id": "gsap-timeline", "version": 1, "engine": "hyperframes", "params": { "recipe": "string", "params": "object" } }
+  ]
+}

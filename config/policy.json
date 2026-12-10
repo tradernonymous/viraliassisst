@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "server": { "host": "127.0.0.1", "port": 4317, "maxBodyBytes": 1048576 },
+  "paths": {
+    "allowedRoots": ["projects", "/mnt/hdd/storage/projects", "/tmp/opencode"],
+    "writableRoots": ["projects", "/tmp/opencode"],
+    "mediaExtensions": ["mp4", "mov", "mkv", "webm", "avi", "m4v", "mp3", "wav", "m4a", "flac", "ogg", "aac", "png", "jpg", "jpeg", "webp"],
+    "denyGlobs": ["**/.env", "**/*.key", "**/*.pem", "**/id_rsa*", "**/.git/**"]
+  },
+  "recovery": { "maxTargetedRepairs": 2 },
+  "resource": {
+    "presets": {
+      "lightweight": { "analysisProxy": 360, "asrModel": "base", "parallelism": 1, "draft": 540 },
+      "standard": { "analysisProxy": 540, "asrModel": "small", "parallelism": 4, "draft": 720 },
+      "advanced": { "analysisProxy": 720, "asrModel": "small", "parallelism": 6, "draft": 720 }
+    },
+    "cacheQuotaGb": 25,
+    "memoryBudgetMb": 6144
+  },
+  "handoff": {
+    "schemaVersion": 1,
+    "delegation": "auto choices are resolved by the agent from evidence; explicit choices are never substituted"
+  },
+  "rights": {
+    "urlIntake": "authorized media only; the user is responsible for the right to download",
+    "referenceUse": "style evidence only; never copy footage, logos, music or assets"
+  }
+}

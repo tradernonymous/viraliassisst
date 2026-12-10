@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AVS working data (media, caches, renders, handoffs)
+projects/
+node_modules/
+analysis/.venv/
+.uv-cache/
+*.tmp
+test-results/
+playwright-report/

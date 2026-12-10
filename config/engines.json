@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "engines": [
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "kind": "render",
+      "status": "in-use",
+      "pin": ">=6.1",
+      "entry": "ffmpeg / ffprobe on PATH",
+      "docs": "https://ffmpeg.org/documentation.html",
+      "notes": "Footage, audio, filters, captions (libass) and encoding. External binary only; the Ubuntu build on this PC is GPL-enabled - see THIRD_PARTY.md."
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames CLI",
+      "kind": "render",
+      "status": "in-use",
+      "pin": "0.10.29",
+      "entry": "npx --yes hyperframes@0.10.29",
+      "docs": "https://github.com/heygen-com/hyperframes",
+      "notes": "Timed HTML/CSS/GSAP overlays and compositing. Requires Node >= 22.19 and a Chrome binary. Pin is the tested version; change only after a smoke render."
+    },
+    {
+      "id": "faster-whisper",
+      "name": "faster-whisper",
+      "kind": "analysis",
+      "status": "in-use",
+      "pin": "1.2.1",
+      "entry": "analysis/.venv/bin/python -m avs_analysis",
+      "docs": "https://github.com/SYSTRAN/faster-whisper",
+      "notes": "CPU INT8 word-timed ASR. Model id recorded per run (default small)."
+    },
+    {
+      "id": "scenedetect",
+      "name": "PySceneDetect",
+      "kind": "analysis",
+      "status": "in-use",
+      "pin": "0.7.4",
+      "entry": "python -m avs_analysis.scenes",
+      "docs": "https://github.com/Breakthrough/PySceneDetect"
+    },
+    {
+      "id": "tesseract",
+      "name": "Tesseract OCR",
+      "kind": "analysis",
+      "status": "in-use",
+      "pin": "system",
+      "entry": "tesseract on PATH",
+      "docs": "https://github.com/tesseract-ocr/tesseract",
+      "notes": "OCR is not visual understanding; text and regions only."
+    },
+    {
+      "id": "mediapipe",
+      "name": "MediaPipe",
+      "kind": "analysis",
+      "status": "candidate",
+      "pin": "1.3.0",
+      "entry": "python -c 'import mediapipe'",
+      "docs": "https://github.com/google-ai-edge/mediapipe",
+      "notes": "Face/pose detection for reframing. Must pass the runtime smoke test before being trusted; fallback is stable wide framing."
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "kind": "intake",
+      "status": "in-use",
+      "pin": "system",
+      "entry": "yt-dlp on PATH",
+      "docs": "https://github.com/yt-dlp/yt-dlp",
+      "notes": "Authorized media only. The user is responsible for the right to download."
+    }
+  ]
+}

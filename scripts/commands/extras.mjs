@@ -10,6 +10,7 @@ import { cliError, readJson, writeJson } from "../lib.mjs";
 import { loadProject, projectDir, createProject, projectExists } from "../../studio/project.mjs";
 import { validateAgainstSchema } from "../../studio/validate.mjs";
 import { resolveBrandLock } from "../../engines/adapters/brand.mjs";
+import { findBrandBundleDir, loadBrandMemory, saveBrandMemory, resolveBrandMemoryLock } from "../../studio/brand-memory.mjs";
 import { probeMedia } from "../../engines/ffmpeg/probe.mjs";
 
 const cmdOk = (cmd, args = ["--version"]) => spawnSync(cmd, args, { encoding: "utf8" }).status === 0;
@@ -70,6 +71,26 @@ export function templateCommand(action, id) {
 export function brandCommand(args, flags = {}) {
   const [action, kind, ...rest] = args;
   const value = rest.join(" ");
+  if (action === "memory") {
+    // avs brand memory show|save|propose <brandId> [--from file] [--project slug]
+    const sub = kind;
+    const brandId = rest.join(" ").trim();
+    if (!["show", "save", "propose"].includes(sub) || !brandId) {
+      throw cliError("usage: avs brand memory <show|save|propose> <brandId> [--from <file>] [--project <slug>]", 2);
+    }
+    const pDir = flags.project && projectExists(flags.project) ? projectDir(flags.project) : null;
+    const bundleDir = findBrandBundleDir(brandId, { projectDir: pDir });
+    if (sub === "show") {
+      const record = loadBrandMemory(bundleDir);
+      return { ok: true, brandId, bundleDir: path.relative(ROOT, bundleDir), record, lock: resolveBrandMemoryLock(bundleDir) };
+    }
+    const from = flags.from;
+    if (!from) throw cliError(`brand memory ${sub} needs --from <record.json>`, 2);
+    const record = readJson(path.resolve(from));
+    if (record.brandId !== brandId) throw cliError(`record brandId "${record.brandId}" != "${brandId}"`, 3);
+    const saved = saveBrandMemory(bundleDir, record, { propose: sub === "propose" });
+    return { ok: true, brandId, revision: saved.revision, approved: saved.approved, bundleDir: path.relative(ROOT, bundleDir) };
+  }
   if (action !== "import" || !kind || !["neutral", "saved", "local", "design-md", "tokens", "github", "website"].includes(kind)) {
     throw cliError("usage: avs brand import <neutral|saved|local|design-md|tokens|github|website> <value> --project <slug>", 2);
   }

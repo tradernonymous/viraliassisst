@@ -3,8 +3,7 @@
 Reference creator: **@munahrashid**. Three **sample-studied** recipes
 (machine-readable maps in `recipes.json`): `setup-reaction-proof`,
 `lifestyle-montage`, `event-mini-documentary`. This replaces the former
-provisional POV/Billsricci direction entirely — there is no Billsricci and
-no AV-14. Real user footage leads; never recreate people or generate
+provisional POV direction entirely. There is no AV-14. Real user footage leads; never recreate people or generate
 generic luxury B-roll.
 
 **Status:** `research=sample_studied`, `audio_identity=partial`,

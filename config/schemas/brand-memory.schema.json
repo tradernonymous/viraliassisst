@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "avs.brand-edit-memory/1",
+  "title": "AVS persistent brand editing memory",
+  "description": "Versioned per-design-system record: approved grade, assets and bookends remembered across sessions. Reference typography is never part of brand memory (referenceTextPolicy is fixed). Chat overrides stay project-only unless saved here explicitly.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "brandId", "revision", "approved", "referenceTextPolicy"],
+  "properties": {
+    "schema": { "const": "avs.brand-edit-memory/1" },
+    "brandId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-_]*$" },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string" },
+        "canonicalIdentity": { "type": "string" },
+        "revision": { "type": ["string", "null"] }
+      }
+    },
+    "revision": { "type": "integer", "minimum": 1 },
+    "approved": { "type": "boolean" },
+    "grade": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "creativeLut": {
+          "type": ["object", "null"],
+          "properties": {
+            "path": { "type": "string" },
+            "sha256": { "type": "string" },
+            "inputSpace": { "type": "string" },
+            "outputSpace": { "type": "string" }
+          },
+          "required": ["path", "sha256"]
+        },
+        "strength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fallback": {
+          "type": "object",
+          "properties": {
+            "contrast": { "type": "number" },
+            "saturation": { "type": "number" },
+            "brightness": { "type": "number" },
+            "gamma": { "type": "number" }
+          }
+        },
+        "protect": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "bookends": {
+      "type": "object",
+      "properties": {
+        "intro": {
+          "type": "object",
+          "properties": { "enabled": { "type": "boolean" } }
+        },
+        "outro": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "assetId": { "type": ["string", "null"] },
+            "source": { "type": "string" },
+            "durationFrames": { "type": "integer", "minimum": 0 },
+            "fps": {
+              "type": "object",
+              "properties": { "n": { "type": "integer" }, "d": { "type": "integer" } },
+              "required": ["n", "d"]
+            },
+            "layouts": { "type": "array", "items": { "type": "string" } },
+            "audioPolicy": { "type": "string" }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "manifestHash": { "type": ["string", "null"] },
+        "preferredRoles": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "referenceTextPolicy": { "const": "preserve-reference" },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "source": { "type": "string" },
+        "projectId": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "avs.handoff/1",
+  "title": "AVS handoff production record",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schemaVersion", "projectId", "requested", "resolved", "auto", "reasons", "policy", "digest"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "projectId": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "requested": { "type": "object" },
+    "resolved": { "type": "object" },
+    "auto": { "type": "array", "items": { "type": "string" } },
+    "reasons": { "type": "object", "additionalProperties": { "type": "string" } },
+    "policy": {
+      "type": "object",
+      "required": ["delegation"],
+      "properties": { "delegation": { "type": "string" } }
+    },
+    "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "compiler": { "type": "object" }
+  }
+}

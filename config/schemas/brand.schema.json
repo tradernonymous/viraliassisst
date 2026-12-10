@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "avs.brand/1",
+  "title": "AVS brand descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "source", "revision"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["neutral", "saved", "github", "website", "local", "design-md", "tokens"] },
+        "value": { "type": "string" },
+        "revision": { "type": ["string", "null"] },
+        "fetchedAt": { "type": ["string", "null"] }
+      }
+    },
+    "revision": { "type": "integer", "minimum": 1 },
+    "tokensFile": { "type": "string" },
+    "motionFile": { "type": "string" },
+    "assetManifest": { "type": "string" },
+    "rights": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "license": { "type": "string" },
+          "source": { "type": "string" },
+          "approved": { "type": "boolean" }
+        }
+      }
+    },
+    "fallbacks": { "type": "object", "additionalProperties": { "type": "string" } }
+  }
+}

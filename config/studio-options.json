@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {
+      "id": "media",
+      "label": "Media",
+      "pickers": [
+        { "id": "sources", "type": "media-list", "label": "Sources", "default": [], "roles": ["primary", "supplemental-audio", "supplemental-image", "broll"], "accepts": "files, folders, local paths, supported URLs" },
+        { "id": "transcript", "type": "file", "label": "Existing transcript (optional)", "default": null, "accepts": "srt, vtt, json, txt" },
+        { "id": "markers", "type": "file", "label": "Event markers (optional)", "default": null, "accepts": "json, csv" }
+      ]
+    },
+    {
+      "id": "production",
+      "label": "Production",
+      "pickers": [
+        { "id": "mode", "type": "select", "label": "Mode", "default": "auto-clipper", "options": [
+          { "id": "auto-clipper", "label": "Auto Clipper", "hint": "Find and polish the strongest moments" },
+          { "id": "auto-editor", "label": "Auto Editor", "hint": "Assemble and polish footage" },
+          { "id": "advanced-creative", "label": "Advanced Creative Edit", "hint": "Editing plus compositing, motion graphics, selective 3D" }
+        ]},
+        { "id": "platform", "type": "select", "label": "Platform", "default": "tiktok", "options": [
+          { "id": "tiktok", "label": "TikTok" }, { "id": "reels", "label": "Instagram Reels" },
+          { "id": "shorts", "label": "YouTube Shorts" }, { "id": "youtube", "label": "YouTube" },
+          { "id": "facebook", "label": "Facebook" }, { "id": "instagram", "label": "Instagram" },
+          { "id": "telegram", "label": "Telegram" }, { "id": "other", "label": "Other" }
+        ]},
+        { "id": "aspect", "type": "select", "label": "Aspect", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "9x16", "label": "9:16" }, { "id": "16x9", "label": "16:9" },
+          { "id": "1x1", "label": "1:1" }, { "id": "4x5", "label": "4:5" }
+        ]},
+        { "id": "duration", "type": "select", "label": "Target duration", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "custom", "label": "Custom…", "shows": "durationCustom" },
+          { "id": "15", "label": "15 s" }, { "id": "30", "label": "30 s" }, { "id": "45", "label": "45 s" },
+          { "id": "60", "label": "60 s" }, { "id": "90", "label": "90 s" }
+        ]},
+        { "id": "durationCustom", "type": "number", "label": "Custom duration (s)", "default": 30, "min": 3, "max": 3600, "when": { "duration": ["custom"] } },
+        { "id": "count", "type": "select", "label": "Clip count", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "1", "label": "1" }, { "id": "3", "label": "3" },
+          { "id": "5", "label": "5" }, { "id": "10", "label": "10" }, { "id": "custom", "label": "Custom…", "shows": "countCustom" }
+        ], "when": { "mode": ["auto-clipper"] } },
+        { "id": "countCustom", "type": "number", "label": "Custom count", "default": 3, "min": 1, "max": 50, "when": { "count": ["custom"], "mode": ["auto-clipper"] } }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "Template",
+      "pickers": [
+        { "id": "template", "type": "select", "label": "Template", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" },
+          { "id": "AV-01", "label": "AV-01 High-Retention Talking Head" },
+          { "id": "AV-02", "label": "AV-02 Premium Podcast" },
+          { "id": "AV-03", "label": "AV-03 Premium Motion Explainer" },
+          { "id": "AV-04", "label": "AV-04 High-Energy Entertainment" },
+          { "id": "AV-05", "label": "AV-05 Gameplay & Event Highlights" },
+          { "id": "AV-06", "label": "AV-06 Cinematic Lifestyle" },
+          { "id": "AV-07", "label": "AV-07 Viral UGC & Direct Response" },
+          { "id": "AV-08", "label": "AV-08 Premium Product Cinematic" },
+          { "id": "AV-09", "label": "AV-09 Product & UI Demonstration" },
+          { "id": "AV-10", "label": "AV-10 Documentary Storytelling" },
+          { "id": "AV-11", "label": "AV-11 Minimalist Conceptual" }
+        ]},
+        { "id": "templateSource", "type": "select", "label": "Template source", "default": "builtin", "options": [
+          { "id": "builtin", "label": "Built-in" },
+          { "id": "template-reference", "label": "Template + reference" },
+          { "id": "reference-first", "label": "Reference-first" }
+        ]},
+        { "id": "reference", "type": "text", "label": "Reference video (URL or path)", "default": "", "when": { "templateSource": ["template-reference", "reference-first"] } }
+      ]
+    },
+    {
+      "id": "creative",
+      "label": "Creative",
+      "pickers": [
+        { "id": "freedom", "type": "select", "label": "Freedom", "default": "balanced", "options": [
+          { "id": "balanced", "label": "Balanced" }, { "id": "strict", "label": "Strict" }, { "id": "experimental", "label": "Experimental" }
+        ]},
+        { "id": "intensity", "type": "select", "label": "Intensity", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "minimal", "label": "Minimal" }, { "id": "moderate", "label": "Moderate" },
+          { "id": "high", "label": "High" }, { "id": "cinematic", "label": "Cinematic" }
+        ]},
+        { "id": "captions", "type": "select", "label": "Captions", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "kinetic", "label": "Kinetic" }, { "id": "karaoke", "label": "Karaoke" },
+          { "id": "minimal", "label": "Minimal" }, { "id": "editorial", "label": "Editorial" }, { "id": "none", "label": "None" }
+        ]},
+        { "id": "reframing", "type": "select", "label": "Reframing", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "active-speaker", "label": "Active speaker" }, { "id": "subject", "label": "Subject" },
+          { "id": "split", "label": "Split screen" }, { "id": "preserve", "label": "Preserve frame" }
+        ]},
+        { "id": "grading", "type": "select", "label": "Grading", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "natural", "label": "Natural" }, { "id": "cinematic", "label": "Cinematic" },
+          { "id": "brand", "label": "Brand" }, { "id": "preserve", "label": "Preserve" }
+        ]},
+        { "id": "enhancements", "type": "select", "label": "Enhancements", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "footage", "label": "Footage only" },
+          { "id": "2d", "label": "2D motion graphics" }, { "id": "2.5d-3d", "label": "2.5D / 3D" }
+        ]}
+      ]
+    },
+    {
+      "id": "brand",
+      "label": "Brand",
+      "pickers": [
+        { "id": "brandSource", "type": "select", "label": "Brand source", "default": "neutral", "options": [
+          { "id": "neutral", "label": "Neutral" }, { "id": "saved", "label": "Saved brand" },
+          { "id": "github", "label": "GitHub repository" }, { "id": "website", "label": "Website URL" },
+          { "id": "local", "label": "Local path" }, { "id": "design-md", "label": "DESIGN.md" }, { "id": "tokens", "label": "Token file" }
+        ]},
+        { "id": "brandValue", "type": "text", "label": "Brand location", "default": "", "when": { "brandSource": ["saved", "github", "website", "local", "design-md", "tokens"] } }
+      ]
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "pickers": [
+        { "id": "audioSource", "type": "select", "label": "Audio", "default": "preserve", "options": [
+          { "id": "preserve", "label": "Preserve original" }, { "id": "voiceover", "label": "Supplied voiceover" }, { "id": "silent", "label": "Silent" }
+        ]},
+        { "id": "language", "type": "select", "label": "Language", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "en", "label": "English" }, { "id": "ms", "label": "Malay" },
+          { "id": "manglish", "label": "Manglish" }, { "id": "other", "label": "Other" }
+        ]},
+        { "id": "music", "type": "select", "label": "Music", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto (licensed only)" }, { "id": "preserve", "label": "Preserve original" }, { "id": "none", "label": "None" }
+        ]},
+        { "id": "sfx", "type": "select", "label": "SFX", "default": "auto", "options": [
+          { "id": "auto", "label": "Auto" }, { "id": "minimal", "label": "Minimal" }, { "id": "enhanced", "label": "Enhanced" }, { "id": "none", "label": "None" }
+        ]}
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "pickers": [
+        { "id": "cta", "type": "select", "label": "CTA", "default": "none", "options": [
+          { "id": "none", "label": "None" }, { "id": "custom", "label": "Custom", "shows": "ctaText" }, { "id": "propose", "label": "Propose for approval" }
+        ]},
+        { "id": "ctaText", "type": "text", "label": "CTA text", "default": "", "when": { "cta": ["custom"] } },
+        { "id": "instructions", "type": "textarea", "label": "Instructions", "default": "" },
+        { "id": "resources", "type": "select", "label": "Resource preset", "default": "standard", "options": [
+          { "id": "lightweight", "label": "Lightweight" }, { "id": "standard", "label": "Standard" }, { "id": "advanced", "label": "Advanced" }
+        ]},
+        { "id": "outputDir", "type": "path", "label": "Output directory", "default": "" }
+      ]
+    }
+  ],
+  "actions": ["generate-prompt", "export-handoff", "save-preset", "restore-last", "reset"]
+}

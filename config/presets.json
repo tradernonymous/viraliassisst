@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "presets": [
+    {
+      "id": "podcast-clips",
+      "label": "Podcast clips (9:16)",
+      "values": {
+        "mode": "auto-clipper", "platform": "reels", "aspect": "9x16", "duration": "45", "count": "5",
+        "template": "AV-02", "captions": "karaoke", "reframing": "active-speaker", "freedom": "balanced"
+      }
+    },
+    {
+      "id": "talking-head-shorts",
+      "label": "Talking head shorts",
+      "values": {
+        "mode": "auto-clipper", "platform": "shorts", "aspect": "9x16", "duration": "30", "count": "3",
+        "template": "AV-01", "captions": "kinetic", "reframing": "subject", "freedom": "balanced"
+      }
+    },
+    {
+      "id": "product-demo",
+      "label": "Product demo (16:9)",
+      "values": {
+        "mode": "auto-editor", "platform": "youtube", "aspect": "16x9", "template": "AV-09",
+        "captions": "minimal", "grading": "natural", "enhancements": "2d", "freedom": "balanced"
+      }
+    }
+  ]
+}

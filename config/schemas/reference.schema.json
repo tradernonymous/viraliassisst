@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "avs.reference/1",
+  "title": "AVS reference style record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "source", "provenance", "measured", "inferred"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "source": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["url", "file"] },
+        "value": { "type": "string" },
+        "fingerprint": { "type": ["string", "null"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["accessedAt", "usage"],
+      "properties": {
+        "creator": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] },
+        "accessedAt": { "type": "string" },
+        "usage": { "type": "string" },
+        "segments": { "type": "array", "items": { "type": "string" } },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "measured": {
+      "type": "object",
+      "properties": {
+        "durationSec": { "type": "number" },
+        "shotCount": { "type": "integer" },
+        "avgShotSec": { "type": "number" },
+        "cuts": { "type": "array", "items": { "type": "number" } },
+        "colors": { "type": "array", "items": { "type": "string" } },
+        "captionRegions": { "type": "array", "items": { "type": "object" } },
+        "aspect": { "type": "string" }
+      }
+    },
+    "inferred": {
+      "type": "object",
+      "properties": {
+        "styleLabels": { "type": "array", "items": { "type": "string" } },
+        "pacing": { "type": ["string", "null"] },
+        "typography": { "type": ["string", "null"] },
+        "motion": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "brand": { "type": ["object", "null"] }
+  }
+}

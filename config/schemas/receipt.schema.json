@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "avs.receipt/1",
+  "title": "AVS run receipt",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schemaVersion", "runId", "operation", "status", "startedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": { "type": "string" },
+    "operation": { "type": "string" },
+    "projectId": { "type": ["string", "null"] },
+    "status": { "enum": ["ok", "failed", "partial", "skipped", "dry-run"] },
+    "exitCode": { "type": "integer" },
+    "startedAt": { "type": "string" },
+    "finishedAt": { "type": ["string", "null"] },
+    "engines": { "type": "object" },
+    "inputs": { "type": "object" },
+    "outputs": { "type": "array", "items": { "type": "string" } },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "enum": ["pass", "fail", "unchecked", "intentional"] },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "error": { "type": ["object", "null"] },
+    "metrics": { "type": "object" }
+  }
+}

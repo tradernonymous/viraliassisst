@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "avs.production/1",
+  "title": "AVS production request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "media", "production", "template", "creative", "brand", "audio", "delivery"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "role"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "role": { "enum": ["primary", "supplemental-audio", "supplemental-image", "broll"] },
+              "kind": { "enum": ["video", "audio", "image"] }
+            }
+          }
+        },
+        "transcript": { "type": ["string", "null"] },
+        "markers": { "type": ["string", "null"] }
+      }
+    },
+    "production": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "platform", "aspect", "duration"],
+      "properties": {
+        "mode": { "type": "string" },
+        "platform": { "type": "string" },
+        "aspect": { "type": "string" },
+        "duration": { "type": "string" },
+        "durationCustom": { "type": "number" },
+        "count": { "type": "string" },
+        "countCustom": { "type": "number" }
+      }
+    },
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template", "templateSource"],
+      "properties": {
+        "template": { "type": "string" },
+        "templateSource": { "type": "string" },
+        "reference": { "type": "string" }
+      }
+    },
+    "creative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["freedom", "intensity", "captions", "reframing", "grading", "enhancements"],
+      "properties": {
+        "freedom": { "type": "string" },
+        "intensity": { "type": "string" },
+        "captions": { "type": "string" },
+        "reframing": { "type": "string" },
+        "grading": { "type": "string" },
+        "enhancements": { "type": "string" }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["brandSource"],
+      "properties": {
+        "brandSource": { "type": "string" },
+        "brandValue": { "type": "string" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audioSource", "language", "music", "sfx"],
+      "properties": {
+        "audioSource": { "type": "string" },
+        "language": { "type": "string" },
+        "music": { "type": "string" },
+        "sfx": { "type": "string" }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cta", "instructions", "resources"],
+      "properties": {
+        "cta": { "type": "string" },
+        "ctaText": { "type": "string" },
+        "instructions": { "type": "string", "maxLength": 4000 },
+        "resources": { "type": "string" },
+        "outputDir": { "type": "string" }
+      }
+    }
+  }
+}

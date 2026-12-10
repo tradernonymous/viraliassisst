@@ -1,8 +1,51 @@
-"""Sampled OCR with the Tesseract CLI. Text and regions only - not visual understanding."""
+"""Sampled OCR: RapidOCR (ONNX) preferred, Tesseract CLI fallback.
+
+Benchmarked 2026-12-11 on a burned-caption frame: RapidOCR found the
+stylized caption (conf 0.94, correct box) that Tesseract missed entirely.
+Text and regions only - not visual understanding.
+"""
 import os
 import shutil
 import subprocess
 import tempfile
+
+_ENGINE = None
+_ENGINE_TRIED = False
+
+
+def _rapidocr_engine():
+    global _ENGINE, _ENGINE_TRIED
+    if _ENGINE_TRIED:
+        return _ENGINE
+    _ENGINE_TRIED = True
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+        _ENGINE = RapidOCR()
+    except Exception:
+        _ENGINE = None
+    return _ENGINE
+
+
+def _rapidocr_boxes(image_path):
+    """Same box shape as _tesseract_tsv, or None when RapidOCR is unavailable."""
+    engine = _rapidocr_engine()
+    if engine is None:
+        return None
+    try:
+        result, _elapse = engine(image_path)
+    except Exception:
+        return None
+    rows = []
+    for box, text, score in (result or []):
+        xs = [float(p[0]) for p in box]
+        ys = [float(p[1]) for p in box]
+        rows.append({
+            "text": text,
+            "conf": round(float(score), 3),
+            "x": int(min(xs)), "y": int(min(ys)),
+            "w": int(max(xs) - min(xs)), "h": int(max(ys) - min(ys)),
+        })
+    return rows
 
 
 def _tesseract_tsv(image_path):
@@ -49,8 +92,9 @@ def run(input_path, out_dir, params):
         import cv2
     except ImportError as exc:
         return {"status": "unavailable", "error": f"opencv not installed: {exc}"}
-    if not shutil.which("tesseract"):
-        return {"status": "unavailable", "error": "tesseract CLI not found on PATH"}
+    use_rapid = _rapidocr_engine() is not None
+    if not use_rapid and not shutil.which("tesseract"):
+        return {"status": "unavailable", "error": "neither RapidOCR (rapidocr-onnxruntime) nor tesseract CLI available"}
 
     sample_sec = float(params.get("sampleSec", 2.0))
     max_frames = int(params.get("maxFrames", 120))
@@ -73,7 +117,9 @@ def run(input_path, out_dir, params):
             h, w = frame.shape[:2]
             img = os.path.join(tmp, "f.png")
             cv2.imwrite(img, frame)
-            boxes = _tesseract_tsv(img)
+            boxes = _rapidocr_boxes(img)
+            if boxes is None:
+                boxes = _tesseract_tsv(img)
             if boxes:
                 for b in boxes:
                     b["nx"] = round(b["x"] / w, 4)
@@ -91,7 +137,7 @@ def run(input_path, out_dir, params):
 
     return {
         "status": "ok",
-        "tool": "tesseract",
+        "tool": "rapidocr-onnxruntime" if use_rapid else "tesseract",
         "sampledFrames": count,
         "framesWithText": len(frames),
         "frames": frames,

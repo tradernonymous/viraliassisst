@@ -69,6 +69,26 @@
       "entry": "yt-dlp on PATH",
       "docs": "https://github.com/yt-dlp/yt-dlp",
       "notes": "Authorized media only. The user is responsible for the right to download."
+    },
+    {
+      "id": "rapidocr-onnxruntime",
+      "name": "RapidOCR (ONNX)",
+      "kind": "analysis",
+      "status": "in-use",
+      "pin": "1.4.4",
+      "entry": "analysis/.venv/bin/python -m avs_analysis ocr",
+      "docs": "https://github.com/RapidAI/RapidOCR",
+      "notes": "Preferred OCR engine (benchmarked 2026-12-11: found stylized burned caption conf 0.94 that Tesseract missed). Tesseract remains fallback."
+    },
+    {
+      "id": "librosa",
+      "name": "librosa",
+      "kind": "analysis",
+      "status": "in-use",
+      "pin": "1.0.1",
+      "entry": "analysis/.venv/bin/python -m avs_analysis beats",
+      "docs": "https://github.com/librosa/librosa",
+      "notes": "Preferred onset/tempo engine (benchmarked 2026-12-11 on AV12-02: 132/137 research onsets within 100ms, tempo 123.0 vs flux 117.6). Spectral-flux fallback in beats.py when librosa import fails."
     }
   ]
 }

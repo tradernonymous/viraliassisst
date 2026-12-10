@@ -459,9 +459,25 @@ export function compileEdit(edit, opts = {}) {
   chains.push(`[${baseV}]${vTail.join(",")}[vout]`);
 
   const filter = chains.join(";\n");
+  // Bounded parallelism for modest hardware: every clip opens its own input,
+  // so N clips would otherwise start N full-width decoders plus an unbounded
+  // filter thread pool (a 14-clip 4K edit OOM-kills a 15 GB machine).
+  // Caps default on; set the env var to 0 to restore FFmpeg's auto sizing.
+  const inputThreads = Number(process.env.AVS_FFMPEG_INPUT_THREADS ?? 2);
+  const filterThreads = Number(process.env.AVS_FFMPEG_FILTER_THREADS ?? 1);
+  const inputArgs = inputs.flatMap(i => {
+    const args = [...i.args];
+    const at = args.indexOf("-i");
+    if (inputThreads > 0 && at >= 0) args.splice(at, 0, "-threads", String(inputThreads));
+    return args;
+  });
+  const threadArgs = filterThreads > 0
+    ? ["-filter_threads", String(filterThreads), "-filter_complex_threads", String(filterThreads)]
+    : [];
   const argv = [
     "-hide_banner", "-y", "-loglevel", "error", "-stats",
-    ...inputs.flatMap(i => i.args),
+    ...inputArgs,
+    ...threadArgs,
     "-filter_complex", filter,
     "-map", "[vout]",
     ...(omitAudio ? [] : ["-map", "[aout]"]),

@@ -23,9 +23,9 @@ export function hyperframesAvailable() {
  * Render a single HTML composition to MP4.
  * @returns {string} output file
  */
-export function renderComposition({ html, htmlDir, outFile, workDir, timeoutMs = 900000 }) {
+export function renderComposition({ html, htmlDir, outFile, workDir, format, timeoutMs = 900000 }) {
   const pin = hyperframesPin();
-  const compDir = path.join(workDir, "hf-" + path.basename(outFile, ".mp4"));
+  const compDir = path.join(workDir, "hf-" + path.basename(outFile, ".mp4").replace(/\.mov$/, ""));
   fs.rmSync(compDir, { recursive: true, force: true });
   fs.mkdirSync(compDir, { recursive: true });
   fs.writeFileSync(path.join(compDir, "index.html"), html);
@@ -39,7 +39,9 @@ export function renderComposition({ html, htmlDir, outFile, workDir, timeoutMs =
     }
   }
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  const r = spawnSync("npx", ["--yes", `hyperframes@${pin}`, "render", compDir, "--output", outFile], {
+  const args = ["render", compDir, "--output", outFile];
+  if (format) args.push("--format", format);
+  const r = spawnSync("npx", ["--yes", `hyperframes@${pin}`, ...args], {
     encoding: "utf8",
     cwd: compDir,
     timeout: timeoutMs,
@@ -75,12 +77,16 @@ export async function prerenderOverlays(edit, { workDir, projectSlug } = {}) {
     if (!fs.existsSync(htmlPath)) {
       throw Object.assign(new Error(`overlay ${clip.id}: HTML not found: ${htmlPath}`), { code: 3 });
     }
-    const target = path.join(workDir, "overlays", `${clip.id}.mp4`);
+    // `alpha` overlays render to ProRes 4444 .mov so the FFmpeg compositor
+    // keeps the transparent background; opaque overlays stay on mp4.
+    const wantsAlpha = clip.alpha === true;
+    const target = path.join(workDir, "overlays", `${clip.id}.${wantsAlpha ? "mov" : "mp4"}`);
     renderComposition({
       html: fs.readFileSync(htmlPath, "utf8"),
       htmlDir: path.dirname(htmlPath),
       outFile: target,
-      workDir
+      workDir,
+      format: wantsAlpha ? "mov" : undefined
     });
     out[clip.id] = target;
     void fps;

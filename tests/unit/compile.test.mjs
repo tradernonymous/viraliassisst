@@ -67,6 +67,26 @@ test("semantic validation rejects unknown effects and bad transitions", () => {
   assert.ok(errors.some(e => e.includes("shorter than both clips")));
 });
 
+test("compile throws on registry effect with no FFmpeg branch instead of dropping silently", () => {
+  const edit = baseEdit(media);
+  edit.tracks[0].clips[0].effects = [{ id: "overlay", version: 1, params: { x: 0, y: 0 } }];
+  assert.throws(() => compileEdit(edit, { workDir: "/tmp/opencode/avs-compile" }), /not compiled by FFmpeg engine/);
+});
+
+test("atempo compiles without error", () => {
+  const edit = baseEdit(media);
+  edit.tracks[0].clips[0].effects = [{ id: "atempo", version: 1, params: { factor: 1.5 } }];
+  const { filter } = compileEdit(edit, { workDir: "/tmp/opencode/avs-compile" });
+  assert.match(filter, /atempo=/);
+});
+
+test("silenceremove compiles without error", () => {
+  const edit = baseEdit(media);
+  edit.tracks[0].clips[0].effects = [{ id: "silenceremove", version: 1, params: { thresholdDb: -45, minSilenceSec: 0.5, keepSilenceSec: 0.2 } }];
+  const { filter } = compileEdit(edit, { workDir: "/tmp/opencode/avs-compile" });
+  assert.match(filter, /silenceremove=/);
+});
+
 test("validation rejects missing media", () => {
   const edit = baseEdit("/nonexistent/clip.mp4");
   const errors = validateEdit(edit, { effects, mediaExists: (p) => p === "/nonexistent/clip.mp4" });

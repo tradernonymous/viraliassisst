@@ -157,8 +157,12 @@ export function compileEdit(edit, opts = {}) {
       filters.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`);
     }
 
+    const handledElsewhere = new Set(["speed", "xfade", "zoompan"]); // speed/setpts, transition xfade, zoompan via transform keyframes
+    const audioOnly = new Set(["volume", "afade", "atempo", "silenceremove", "highpass", "lowpass", "equalizer", "acompressor", "loudnorm"]);
+    const dropped = [];
     for (const eff of clip.effects || []) {
       const p = eff.params || {};
+      if (handledElsewhere.has(eff.id) || audioOnly.has(eff.id)) continue;
       switch (eff.id) {
         case "eq": filters.push(`eq=brightness=${p.brightness ?? 0}:contrast=${p.contrast ?? 1}:saturation=${p.saturation ?? 1}:gamma=${p.gamma ?? 1}`); break;
         case "hue": filters.push(`hue=h=${p.h ?? 0}:s=${p.s ?? 1}`); break;
@@ -181,9 +185,10 @@ export function compileEdit(edit, opts = {}) {
         case "scale": filters.push(`scale=${p.width}:${p.height}`); break;
         case "crop": filters.push(`crop=w=${p.width}:h=${p.height}:x=${p.x}:y=${p.y}`); break;
         case "pad": filters.push(`pad=${p.width}:${p.height}:${p.x}:${p.y}:color=${p.color || "black"}`); break;
-        default: break; // registry-validated effects that need no standalone filter here
+        default: dropped.push(eff.id); break;
       }
     }
+    if (dropped.length) throw Object.assign(new Error(`clip ${clip.id}: registry effect(s) not compiled by FFmpeg engine: ${dropped.join(", ")}`), { code: 3 });
 
     if (speed !== 1) filters.push(`setpts=PTS/${speed}`);
     filters.push(`trim=end_frame=${clip.durationFrames}`, "setpts=PTS-STARTPTS", "setsar=1");
@@ -207,6 +212,13 @@ export function compileEdit(edit, opts = {}) {
         const st = (p.startFrame || 0) / FPS, d = Math.max(1, (p.durationFrames || Math.round(FPS / 2))) / FPS;
         filters.push(`afade=t=${p.type || "in"}:st=${st.toFixed(4)}:d=${d.toFixed(4)}`);
       }
+      if (eff.id === "atempo") filters.push(...atempoChain(p.factor ?? 1));
+      if (eff.id === "silenceremove") filters.push(`silenceremove=start_periods=1:start_threshold=${p.thresholdDb ?? -50}dB:start_silence=${((p.minSilenceSec ?? 0) * FPS).toFixed(0) / FPS}:stop_threshold=${p.thresholdDb ?? -50}dB:stop_silence=${((p.keepSilenceSec ?? 0.1) * FPS).toFixed(0) / FPS}`);
+      if (eff.id === "highpass") filters.push(`highpass=f=${p.freq ?? 80}`);
+      if (eff.id === "lowpass") filters.push(`lowpass=f=${p.freq ?? 12000}`);
+      if (eff.id === "equalizer") filters.push(`equalizer=f=${p.freq ?? 200}:t=q:w=${p.width ?? 1}:g=${p.gainDb ?? 0}`);
+      if (eff.id === "acompressor") filters.push(`acompressor=threshold=${p.thresholdDb ?? -18}dB:ratio=${p.ratio ?? 3}:attack=${p.attackMs ?? 10}:release=${p.releaseMs ?? 250}`);
+      if (eff.id === "loudnorm") filters.push(`loudnorm=I=${p.targetLufs ?? -16}:TP=${p.truePeakDb ?? -1.5}:LRA=11`);
     }
     filters.push(`atrim=end=${clip.durationFrames / FPS}`, "asetpts=PTS-STARTPTS");
     chains.push(`[${idx}:a]${filters.join(",")}[${label}]`);
@@ -345,6 +357,13 @@ export function compileEdit(edit, opts = {}) {
         if (eff.id === "lowpass") filters.push(`lowpass=f=${p.freq ?? 12000}`);
         if (eff.id === "equalizer") filters.push(`equalizer=f=${p.freq ?? 200}:t=q:w=${p.width ?? 1}:g=${p.gainDb ?? 0}`);
         if (eff.id === "acompressor") filters.push(`acompressor=threshold=${p.thresholdDb ?? -18}dB:ratio=${p.ratio ?? 3}:attack=${p.attackMs ?? 10}:release=${p.releaseMs ?? 250}`);
+        if (eff.id === "atempo") filters.push(...atempoChain(p.factor ?? 1));
+        if (eff.id === "afade") {
+          const st = (p.startFrame || 0) / FPS, d = Math.max(1, (p.durationFrames || Math.round(FPS / 2))) / FPS;
+          filters.push(`afade=t=${p.type || "in"}:st=${st.toFixed(4)}:d=${d.toFixed(4)}`);
+        }
+        if (eff.id === "silenceremove") filters.push(`silenceremove=start_periods=1:start_threshold=${p.thresholdDb ?? -50}dB:start_silence=${((p.minSilenceSec ?? 0) * FPS).toFixed(0) / FPS}:stop_threshold=${p.thresholdDb ?? -50}dB:stop_silence=${((p.keepSilenceSec ?? 0.1) * FPS).toFixed(0) / FPS}`);
+        if (eff.id === "loudnorm") filters.push(`loudnorm=I=${p.targetLufs ?? -16}:TP=${p.truePeakDb ?? -1.5}:LRA=11`);
       }
       chains.push(`[${idx}:a]${filters.join(",")}[${label}]`);
       musicLabels.push(label);

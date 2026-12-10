@@ -29,6 +29,8 @@ AVS itself is MIT. It uses the following external software; their licenses apply
 | PySceneDetect | BSD-3-Clause | Shot detection |
 | OpenCV | Apache-2.0 | Frame sampling, boxes, OCR pre-processing |
 | NumPy | BSD-3-Clause | Numerics |
+| RapidOCR (rapidocr-onnxruntime) | Apache-2.0 | Preferred sampled OCR (ONNX, CPU); Tesseract remains fallback. Benchmarked 2026-12-11. |
+| librosa | ISC | Preferred onset/tempo analysis for the beats worker; spectral-flux fallback retained. Benchmarked 2026-12-11. |
 | PyAV (transitive) | BSD-3-Clause | Media bindings (only used by faster-whisper; AVS decodes via FFmpeg) |
 
 Optional: MediaPipe (Apache-2.0) for tracking experiments, Playwright (Apache-2.0) for Studio tests.

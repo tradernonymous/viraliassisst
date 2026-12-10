@@ -12,7 +12,7 @@ unverified. No row is marked shipped from documentation alone.
 |---|---|---|
 | Generic editor in `viraliassisst` only, no EzyMap writes | shipped | all changes in this repo; brand isolation tests (demo-alpha/beta + brand-memory unit tests) |
 | CapCut/Premiere-like editing, Concat or equivalent | shipped (Concat path smoke-proven) | native trims/speed curves (incl. piecewise `speedCurve`), keyframed scale/x/y/**rotate/opacity**, transitions, J/L dedicated-input audio — render-proven in `tests/unit/engine-v3.test.mjs`. **Concat 0.2.13 verified on this PC 2026-12-11**: `concat --smoke` pass, MCP headless `initialize` + `tools/list` (50 tools), and a full loop project_create → media_import → clip_add → project_save → export_start → export_wait → done (320x180, 8.0s, ffprobe-verified, isolated project at `/home/jack/concat-smoke/`). AVS keeps `edit.json` canonical; Concat is an external executor option (AGPL, never vendored) |
-| Shotcraft product route AV-08/09, hybrid AV-03/10/11 | partial | director specs + `avs-product-motion` skill define the route into canonical `edit.json`; Shotcraft checkout verified present (`~/.claude/skills/video-shotcraft`, Apache-2.0 LICENSE, `references/` recipes; AVS probe reports available) but no Remotion render smoke yet (no remotion bin in its node_modules/.bin), HyperFrames/native fallback documented |
+| Shotcraft product route AV-08/09, hybrid AV-03/10/11 | partial | director specs + `avs-product-motion` skill define the route into canonical `edit.json`; Shotcraft checkout verified present (`~/.claude/skills/video-shotcraft`, Apache-2.0 LICENSE, `references/` recipes; AVS probe reports available) and **Remotion render proven 2026-12-11**: `npx remotion still` in its `template/` rendered real Ink Press content (frames 0 and 120 inspected). AVS does not vendor it; recipes map into canonical `edit.json` per project. A full AV-08 production through Shotcraft remains untested |
 | Maximize relevant design-system elements | shipped (policy+specs) | per-template director blocks require shot-motivated assets; anti-slop skill rejects blanket overlays |
 | Reference follows text/visual style exactly | shipped (mechanism) | precedence fix (DR-8); `text-style` schema; AV-12/13 measured text geometry in recipes; reference typography invariance is a tested policy (brand-memory `referenceTextPolicy` const) |
 | Same brand remembers LUT/assets/outro across sessions | shipped | `studio/brand-memory.mjs` + schema + CLI (`avs brand memory show/save/propose`); tests: persistence, isolation, project-only override, LUT mismatch→fallback, source-changed. **Approved 2026-12-11 by user** for sambanggold (local store `projects/sam-remember/brands/sambanggold/memory/`, revision 2, status locked; grade fallback eq 1.08/0.90, outro enabled 36f @30fps, assetId still null — outro asset creation pending user assets/approval) |
@@ -51,6 +51,30 @@ noted). The automated QA report keeps subjective rows `unchecked` by
 design; this human review is recorded here alongside it. No BGM exists in
 the previews to review.
 
+## Tool benchmarks (2026-12-11, this PC)
+
+- **RapidOCR 1.4.4 vs Tesseract** (burned-caption frame from AV12-01):
+  RapidOCR found `: i'm tired.` conf 0.94 with correct box (normalized
+  center y≈0.24, cross-validating the AV-12A text anchor); Tesseract found
+  0 words. Detection 0.38s (+model load). **RapidOCR adopted** as preferred
+  OCR engine in `analysis/avs_analysis/ocr.py` (Tesseract fallback);
+  worker CLI proven end-to-end (3/3 sampled frames with text).
+- **librosa 1.0.1 vs spectral flux** (AV12-02 audio, 29.3s): librosa
+  164 onsets, 132/137 research onsets within 100ms (96%), tempo 123.0 BPM
+  (research candidate 125.3); flux 102 onsets, 116/137 (85%), 117.6 BPM.
+  librosa 2.1s vs flux 0.33s (cached once per source). **librosa adopted**
+  as preferred beats engine (`avs-beats/0.2`, flux fallback preserved);
+  analysis `TOOL_VERSION` bumped 0.1.0 → 0.2.0 to invalidate old caches.
+- **Shotcraft/Remotion**: `npx remotion still` in the installed template
+  rendered frames 0/120 with real content (inspected). AGPL note: Concat
+  stays an external process; Shotcraft recipes are Apache-2.0, Remotion
+  runtime under its own license (check before commercial rendering).
+- **Chromaprint**: blocked on interactive sudo (`sudo apt install
+  chromaprint`); not installed by the agent.
+
+Pins added: `config/engines.json` (rapidocr-onnxruntime 1.4.4, librosa
+1.0.1), `analysis/pyproject.toml` + `uv.lock` via `uv add`.
+
 ## Tests (actual counts)
 
 - `npm test`: **72/72 pass** (53 baseline + 19 new: brand-memory 8,
@@ -82,8 +106,10 @@ the previews to review.
   no Remotion bin found — grammar available, render route unverified;
   native FFmpeg/HyperFrames paths are the proven baseline. (Concat MCP is
   smoke-proven — see traceability row above.)
-- RapidOCR/Chromaprint/librosa/YuNet upgrades: evaluated, not installed in
-  V3 (existing faster-whisper/Tesseract/spectral-flux pins unchanged).
+- Chromaprint (`fpcalc`): not installed — `sudo apt install chromaprint`
+  needs your password (agent sudo is passwordless-denied, verified
+  2026-12-11); run it yourself then fingerprint locally. RapidOCR +
+  librosa ARE installed/pinned (below).
 - Long-source (5 min/multi-hour) benchmarks not run; analysis cache design
   unchanged (ASR once per content hash).
 - Semantic/silent-footage selection limits unchanged: silent footage needs
@@ -101,5 +127,7 @@ the previews to review.
    request targeted repairs.
 3. Choose licensed BGM per production (or accept music-free/platform-sound
    masters); provide exact TikTok sound pages if you want identity verification.
-4. If Concat/Shotcraft routes are wanted, install Concat (external binary)
-   and/or verify Remotion licensing, then run the MCP/described smoke tests.
+4. ~~Install Concat / verify Shotcraft~~ **Done 2026-12-11**: Concat 0.2.13 MCP
+   edit+export loop proven; Shotcraft Remotion still-render proven. Remaining:
+   run one full AV-08 production through Shotcraft recipes when needed;
+   optionally `sudo apt install chromaprint` for local fingerprinting.

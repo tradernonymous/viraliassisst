@@ -9,7 +9,7 @@ import { buildAss, escapeFilterPath } from "./captions.mjs";
 export const SUPPORTED_EFFECTS = new Set([
   "scale", "crop", "pad", "eq", "hue", "lut3d", "fade", "speed", "xfade", "zoompan",
   "overlay", "chromakey", "mask", "volume", "afade", "atempo", "highpass", "lowpass",
-  "equalizer", "acompressor", "loudnorm", "silenceremove"
+  "equalizer", "acompressor", "loudnorm", "silenceremove", "freeze"
 ]);
 
 const r = (x) => (x && typeof x === "object" && "n" in x) ? x.n / x.d : Number(x);
@@ -48,6 +48,15 @@ export function validateEdit(edit, { effects = new Map(), mediaExists = () => tr
         if (!SUPPORTED_EFFECTS.has(eff.id)) errors.push(`clip ${clip.id}: effect "${eff.id}" is not implemented by the FFmpeg engine yet`);
       }
       if (clip.sourceIn && clip.sourceOut && r(clip.sourceOut) <= r(clip.sourceIn)) errors.push(`clip ${clip.id}: sourceOut must be greater than sourceIn`);
+      const freezes = (clip.effects || []).filter(e => e.id === "freeze");
+      if (freezes.length > 1) errors.push(`clip ${clip.id}: at most one freeze effect per clip`);
+      if (typeof clip.audioOffsetFrames === "number" && clip.audioOffsetFrames < 0 && clip.sourceIn) {
+        const lead = r(clip.sourceIn) + clip.audioOffsetFrames / fps;
+        if (lead < 0) errors.push(`clip ${clip.id}: audioOffsetFrames ${clip.audioOffsetFrames} would read audio before the start of the source`);
+      }
+      if (clip.audioPolicy && !["keep", "mute"].includes(clip.audioPolicy)) {
+        errors.push(`clip ${clip.id}: audioPolicy must be keep or mute`);
+      }
     }
     if (track.type === "video") {
       const clips = [...(track.clips || [])].sort((a, b) => a.outputStartFrame - b.outputStartFrame);
@@ -135,6 +144,18 @@ export function compileEdit(edit, opts = {}) {
     filters.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`);
     filters.push(`crop=${W}:${H}`);
 
+    // Freeze/hold: collapse the clip to one source frame and clone it for the
+    // clip duration. Source audio continues underneath (intentional hold).
+    const freeze = (clip.effects || []).find(e => e.id === "freeze");
+    if (freeze) {
+      const f = Math.max(0, Math.round(freeze.params?.frame ?? 0));
+      filters.push(
+        `trim=start_frame=${f}:end_frame=${f + 1}`,
+        "setpts=PTS-STARTPTS",
+        `tpad=stop_mode=clone:stop_duration=${((clip.durationFrames / FPS) + 0.5).toFixed(3)}`
+      );
+    }
+
     const kfs = clip.keyframes || [];
     const scaleKfs = kfs.filter(k => k.prop === "transform.scale");
     const xKfs = kfs.filter(k => k.prop === "transform.x");
@@ -157,7 +178,7 @@ export function compileEdit(edit, opts = {}) {
       filters.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`);
     }
 
-    const handledElsewhere = new Set(["speed", "xfade", "zoompan"]); // speed/setpts, transition xfade, zoompan via transform keyframes
+    const handledElsewhere = new Set(["speed", "xfade", "zoompan", "freeze"]); // speed/setpts, transition xfade, zoompan via transform keyframes, freeze via trim+tpad
     const audioOnly = new Set(["volume", "afade", "atempo", "silenceremove", "highpass", "lowpass", "equalizer", "acompressor", "loudnorm"]);
     const dropped = [];
     for (const eff of clip.effects || []) {
@@ -196,14 +217,22 @@ export function compileEdit(edit, opts = {}) {
     return { label: `v${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`, srcDur, speed };
   };
 
-  const clipAudioChain = (clip, media, idx) => {
+  // True once any real (non-silent) audio enters the graph. All-silent output
+  // must skip loudnorm: on digital silence loudnorm emits NaN and the AAC
+  // encoder rejects the stream.
+  let anyRealAudio = false;
+
+  const clipAudioChain = (clip, media, idx, offsetFrames = 0) => {
     const label = `a${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
     const speed = clip.speed ? r(clip.speed) : 1;
     const filters = ["asetpts=PTS-STARTPTS", "aformat=sample_rates=48000:channel_layouts=stereo"];
-    if (!hasAudio(media)) {
-      chains.push(`anullsrc=r=48000:cl=stereo,atrim=end=${clip.durationFrames / FPS},${filters.join(",")}[${label}]`);
+    if (clip.audioPolicy === "mute" || !hasAudio(media)) {
+      // Per-clip mute and missing audio both resolve to aligned silence.
+      chains.push(`anullsrc=r=48000:cl=stereo,atrim=end=${clip.durationFrames / FPS}[${label}]`);
       return label;
     }
+    anyRealAudio = true;
+    if (offsetFrames > 0) filters.push(`adelay=${Math.round(offsetFrames / FPS * 1000)}|${Math.round(offsetFrames / FPS * 1000)}`);
     if (speed !== 1) filters.push(...atempoChain(speed));
     for (const eff of clip.effects || []) {
       const p = eff.params || {};
@@ -252,7 +281,16 @@ export function compileEdit(edit, opts = {}) {
       ? addInput(["-loop", "1", "-t", String(clip.durationFrames / FPS), "-i", media.path])
       : addInput(["-ss", String(r(clip.sourceIn)), "-t", String(durSec), "-i", media.path]);
     const v = clipVideoChain(clip, media, idx);
-    const a = audioMode === "silent" ? null : clipAudioChain(clip, media, idx);
+    // J/L-cut primitive: a non-zero audio offset seeks a dedicated audio input
+    // so audio can lead (negative) or lag (positive) the video inside the clip.
+    const audioOffset = clip.audioOffsetFrames || 0;
+    let audioIdx = idx;
+    if (audioOffset < 0 && audioMode !== "silent" && clip.audioPolicy !== "mute" && hasAudio(media) && !isImage(media)) {
+      // Audio leads: read the audio from earlier in the source on a dedicated input.
+      const seek = Math.max(0, r(clip.sourceIn) + audioOffset / FPS);
+      audioIdx = addInput(["-ss", String(seek), "-t", String(durSec), "-i", media.path]);
+    }
+    const a = audioMode === "silent" ? null : clipAudioChain(clip, media, audioIdx, audioOffset);
     const trans = clip.transitionIn?.durationFrames || 0;
     if (baseV === null) {
       baseV = v.label; baseA = a; baseDur = clip.durationFrames;
@@ -367,6 +405,7 @@ export function compileEdit(edit, opts = {}) {
       }
       chains.push(`[${idx}:a]${filters.join(",")}[${label}]`);
       musicLabels.push(label);
+      anyRealAudio = true;
     }
   }
 
@@ -390,19 +429,29 @@ export function compileEdit(edit, opts = {}) {
     }
   }
   const totalSec = totalFrames / FPS;
-  if (!master) {
-    chains.push(`anullsrc=r=48000:cl=stereo,atrim=end=${totalSec.toFixed(4)}[asilence]`);
-    master = "asilence";
-  }
+  // Explicit `audioSource: "silent"` with no music/voiceover emits no audio
+  // stream at all (and no audio graph); a muted-but-preserved source keeps a
+  // silent stream. loudnorm on digital silence would emit NaN, so it is
+  // skipped whenever the graph is silence only.
+  const audioIsSilent = !anyRealAudio;
+  const omitAudio = audioIsSilent && audioMode === "silent";
   const masterChain = [];
-  for (const id of edit.audio?.master?.chain || []) {
-    if (id === "denoise") masterChain.push("highpass=f=80", "afftdn=nf=-25");
-    else if (id === "eq") masterChain.push("equalizer=f=180:t=q:w=1:g=2");
-    else if (id === "compress") masterChain.push("acompressor=threshold=-18dB:ratio=3:attack=10:release=250");
-    else if (id === "loudnorm") masterChain.push(`loudnorm=I=${edit.output.loudness?.targetLufs ?? -16}:TP=${edit.output.loudness?.truePeakDb ?? -1.5}:LRA=11`);
+  if (!omitAudio) {
+    if (!master) {
+      chains.push(`anullsrc=r=48000:cl=stereo,atrim=end=${totalSec.toFixed(4)}[asilence]`);
+      master = "asilence";
+    }
+    for (const id of edit.audio?.master?.chain || []) {
+      if (id === "denoise") masterChain.push("highpass=f=80", "afftdn=nf=-25");
+      else if (id === "eq") masterChain.push("equalizer=f=180:t=q:w=1:g=2");
+      else if (id === "compress") masterChain.push("acompressor=threshold=-18dB:ratio=3:attack=10:release=250");
+      else if (id === "loudnorm") {
+        if (!audioIsSilent) masterChain.push(`loudnorm=I=${edit.output.loudness?.targetLufs ?? -16}:TP=${edit.output.loudness?.truePeakDb ?? -1.5}:LRA=11`);
+      }
+    }
+    masterChain.push(`atrim=end=${totalSec.toFixed(4)}`, "asetpts=PTS-STARTPTS");
+    chains.push(`[${master}]${masterChain.join(",")}[aout]`);
   }
-  masterChain.push(`atrim=end=${totalSec.toFixed(4)}`, "asetpts=PTS-STARTPTS");
-  chains.push(`[${master}]${masterChain.join(",")}[aout]`);
 
   // ---- final video trim / draft scale ----
   const vTail = [`trim=end_frame=${totalFrames}`, "setpts=PTS-STARTPTS"];
@@ -414,15 +463,16 @@ export function compileEdit(edit, opts = {}) {
     "-hide_banner", "-y", "-loglevel", "error", "-stats",
     ...inputs.flatMap(i => i.args),
     "-filter_complex", filter,
-    "-map", "[vout]", "-map", "[aout]",
+    "-map", "[vout]",
+    ...(omitAudio ? [] : ["-map", "[aout]"]),
     "-r", fpsArg,
     "-c:v", "libx264",
     "-preset", draft ? "veryfast" : "medium",
     "-crf", draft ? "23" : "18",
     "-pix_fmt", "yuv420p",
-    "-c:a", "aac", "-b:a", draft ? "128k" : "192k", "-ar", "48000",
+    ...(omitAudio ? ["-an"] : ["-c:a", "aac", "-b:a", draft ? "128k" : "192k", "-ar", "48000"]),
     "-t", totalSec.toFixed(4),
     "-movflags", "+faststart"
   ];
-  return { argv, filter, durationFrames: totalFrames, ass };
+  return { argv, filter, durationFrames: totalFrames, ass, audioIsSilent, audioOmitted: omitAudio };
 }

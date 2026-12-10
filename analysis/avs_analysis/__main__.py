@@ -17,7 +17,7 @@ TOOL_VERSION = "0.1.0"
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="avs_analysis")
-    parser.add_argument("stage", choices=["asr", "scenes", "ocr", "track", "audio", "windows"])
+    parser.add_argument("stage", choices=["asr", "scenes", "ocr", "track", "audio", "windows", "beats"])
     parser.add_argument("--input", required=False, default="")
     parser.add_argument("--out", required=True)
     parser.add_argument("--fingerprint", default="")
@@ -38,6 +38,8 @@ def main(argv=None):
             from .track import run
         elif args.stage == "audio":
             from .audio_events import run
+        elif args.stage == "beats":
+            from .beats import run
         else:
             from .windows import run
 

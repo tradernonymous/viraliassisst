@@ -1,0 +1,18 @@
+{
+  "durations": {
+    "quick": 0.2,
+    "slow": 0.8,
+    "standard": 0.4
+  },
+  "easing": {
+    "enter": "easeOut",
+    "exit": "easeIn",
+    "standard": "easeOutCubic"
+  },
+  "rules": [
+    "Motion must be motivated: reveal, emphasis, or spatial continuity.",
+    "No perpetual zooms or every-word effects.",
+    "All timelines are paused and seeked by absolute frame; no wall-clock animation."
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-13",
+  "hardChecks": [
+    "hook visible within first 2s",
+    "jump cuts land on narration beats",
+    "payoff punchline readable >= 1s",
+    "music not louder than important dialogue",
+    "no fabricated reaction or profit claims"
+  ],
+  "forbiddenTreatments": [
+    "fabricated reaction context",
+    "music at full volume over important dialogue",
+    "meme caption walls",
+    "misleading P&L or profit claims",
+    "zoom on irrelevant center of frame"
+  ],
+  "subjectiveChecks": [
+    "pacing",
+    "visual hierarchy",
+    "hook and payoff",
+    "style fidelity"
+  ],
+  "previews": {
+    "required": ["9x16", "16x9"],
+    "optional": ["1x1", "4x5"]
+  }
+}

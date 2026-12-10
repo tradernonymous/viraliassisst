@@ -35,9 +35,9 @@ There is no timeline, storyboard, scene, canvas or keyframe editor anywhere in t
 | `analysis/` | Python + uv analysis workers (probe, ASR, scenes, OCR, tracking, windows) |
 | `engines/ffmpeg/` | Edit-to-filtergraph compiler and renderer |
 | `engines/hyperframes/` | Motion/overlay adapter and recipes |
-| `engines/adapters/` | OTIO, brand, reference adapters |
-| `templates/AV-01` … `AV-11` | Template contracts, style specs, layouts, previews |
-| `brands/` | Normalized brand bundles (only `neutral/` is built in) |
+| `engines/adapters/` | OTIO, brand, reference adapters, optional Concat/Shotcraft probes |
+| `templates/AV-01` … `AV-13` | Template contracts, style specs, layouts, previews (AV-12/AV-13 provisional) |
+| `brands/` | Normalized brand bundles (`neutral/` plus two generic demo brands used by the isolation tests) |
 | `references/` | Reference analysis schema and documentation |
 | `scripts/` | CLI entrypoints (`avs.mjs`), preflight, install, qa, package |
 | `tests/` | Unit, integration, regression, UI tests and generated fixtures |
@@ -65,9 +65,9 @@ Operations are typed, validated, idempotent by run id, support `--dry-run`, and 
 
 `inspect -> analyze -> plan -> resolve defaults -> validate -> edit -> draft render -> review -> targeted correction -> final render -> verify -> deliver`
 
-1. Read the handoff package (`handoff/agent-prompt.md` first, then `production.json`, `media-manifest.json`, `template-contract.json`, `style-spec.md`, `brand-lock.json`, `reference-analysis.json`, `acceptance.json`).
+1. Read the handoff package (`handoff/agent-prompt.md` first, then `production.json`, `media-manifest.json`, `template-contract.json`, `style-spec.md`, `brand-lock.json`, `reference-analysis.json`, `capabilities.json`, `acceptance.json`).
 2. Never silently replace an explicit user choice. `auto` choices are yours to resolve; write `resolved-production.json` with reasons before editing.
-3. Read only the selected template's spec. Do not load all eleven.
+3. Read only the selected template's spec. Do not load all thirteen.
 4. Author `edit.json` against the schema and the effect registry. Validate before rendering.
 5. Render a draft, inspect what you can, repair within bounds (default 2 targeted repairs), then render final.
 6. Run QA and package. Report pass/fail/unchecked honestly.
@@ -76,6 +76,7 @@ Operations are typed, validated, idempotent by run id, support `--dry-run`, and 
 
 - Every template supports independent 9:16 and 16:9 layouts; 1:1/4:5 only when `template.json` says tested.
 - A template is editing grammar, not identical shots. The agent composes inside the grammar.
+- AV-12 and AV-13 are **provisional**: authored from public reference descriptions without a playback study. Do not claim measured reference fidelity; keep them gated on review before treating them as proven.
 - Template files: `template.json`, `contract.json`, `style-spec.md`, `layouts/`, `previews/`, `qa.json`.
 - Brand precedence: user explicit instructions > approved brand requirements > template grammar > reference treatments > agent decisions; safety/licensing/technical constraints always win.
 - Brands are isolated per project. No cross-brand asset leakage.

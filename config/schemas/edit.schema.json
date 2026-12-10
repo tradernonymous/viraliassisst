@@ -5,37 +5,100 @@
   "description": "Times are integer output frames or rational seconds {n,d}. Source in/out are rational seconds in the source timebase after VFR normalization. The output timeline is integer frames at output.fps. Audio is routed in samples at output.audioRate.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "project", "output", "media", "tracks", "render"],
+  "required": [
+    "schemaVersion",
+    "project",
+    "output",
+    "media",
+    "tracks",
+    "render"
+  ],
   "properties": {
-    "schemaVersion": { "const": "avs.edit/1" },
+    "schemaVersion": {
+      "const": "avs.edit/1"
+    },
     "project": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "revision"],
+      "required": [
+        "id",
+        "revision"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-        "name": { "type": "string" },
-        "revision": { "type": "integer", "minimum": 1 },
-        "createdAt": { "type": "string" }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "createdAt": {
+          "type": "string"
+        }
       }
     },
     "output": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["width", "height", "fps", "videoCodec", "audioCodec", "audioRate"],
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "videoCodec",
+        "audioCodec",
+        "audioRate"
+      ],
       "properties": {
-        "width": { "type": "integer", "minimum": 16, "maximum": 7680 },
-        "height": { "type": "integer", "minimum": 16, "maximum": 7680 },
-        "fps": { "$ref": "#/$defs/rational" },
-        "videoCodec": { "enum": ["h264", "h265", "vp9"] },
-        "audioCodec": { "enum": ["aac", "opus"] },
-        "audioRate": { "enum": [44100, 48000] },
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 7680
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 7680
+        },
+        "fps": {
+          "$ref": "#/$defs/rational"
+        },
+        "videoCodec": {
+          "enum": [
+            "h264",
+            "h265",
+            "vp9"
+          ]
+        },
+        "audioCodec": {
+          "enum": [
+            "aac",
+            "opus"
+          ]
+        },
+        "audioRate": {
+          "enum": [
+            44100,
+            48000
+          ]
+        },
         "loudness": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "targetLufs": { "type": "number", "minimum": -40, "maximum": -5 },
-            "truePeakDb": { "type": "number", "minimum": -6, "maximum": 0 }
+            "targetLufs": {
+              "type": "number",
+              "minimum": -40,
+              "maximum": -5
+            },
+            "truePeakDb": {
+              "type": "number",
+              "minimum": -6,
+              "maximum": 0
+            }
           }
         }
       }
@@ -44,17 +107,33 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string" },
-        "lockDigest": { "type": "string" }
+        "id": {
+          "type": "string"
+        },
+        "lockDigest": {
+          "type": "string"
+        }
       }
     },
     "template": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^AV-[0-9]{2}$" },
-        "revision": { "type": "integer", "minimum": 1 },
-        "mode": { "enum": ["auto-clipper", "auto-editor", "advanced-creative"] }
+        "id": {
+          "type": "string",
+          "pattern": "^AV-[0-9]{2}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mode": {
+          "enum": [
+            "auto-clipper",
+            "auto-editor",
+            "advanced-creative"
+          ]
+        }
       }
     },
     "media": {
@@ -62,14 +141,40 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "path", "kind"],
+        "required": [
+          "id",
+          "path",
+          "kind"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^m[0-9]+$" },
-          "path": { "type": "string", "minLength": 1 },
-          "kind": { "enum": ["video", "audio", "image"] },
-          "fingerprint": { "type": "string" },
-          "durationSec": { "type": "number", "minimum": 0 },
-          "streams": { "type": "array", "items": { "type": "object" } }
+          "id": {
+            "type": "string",
+            "pattern": "^m[0-9]+$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "video",
+              "audio",
+              "image"
+            ]
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "durationSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "streams": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       }
     },
@@ -77,34 +182,75 @@
       "type": "array",
       "minItems": 1,
       "items": {
-        "oneOf": [{ "$ref": "#/$defs/videoTrack" }, { "$ref": "#/$defs/overlayTrack" }, { "$ref": "#/$defs/audioTrack" }]
+        "oneOf": [
+          {
+            "$ref": "#/$defs/videoTrack"
+          },
+          {
+            "$ref": "#/$defs/overlayTrack"
+          },
+          {
+            "$ref": "#/$defs/audioTrack"
+          }
+        ]
       }
     },
     "captions": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "style": { "enum": ["kinetic", "karaoke", "minimal", "editorial", "none"] },
+        "style": {
+          "enum": [
+            "kinetic",
+            "karaoke",
+            "minimal",
+            "editorial",
+            "none"
+          ]
+        },
         "cues": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["startFrame", "endFrame"],
+            "required": [
+              "startFrame",
+              "endFrame"
+            ],
             "properties": {
-              "startFrame": { "type": "integer", "minimum": 0 },
-              "endFrame": { "type": "integer", "minimum": 1 },
-              "text": { "type": "string" },
+              "startFrame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "endFrame": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string"
+              },
               "words": {
                 "type": "array",
                 "items": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["text", "start", "end"],
+                  "required": [
+                    "text",
+                    "start",
+                    "end"
+                  ],
                   "properties": {
-                    "text": { "type": "string" },
-                    "start": { "type": "integer", "minimum": 0 },
-                    "end": { "type": "integer", "minimum": 0 }
+                    "text": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
                   }
                 }
               }
@@ -120,30 +266,121 @@
         "master": {
           "type": "object",
           "additionalProperties": false,
-          "properties": { "chain": { "type": "array", "items": { "type": "string" } } }
+          "properties": {
+            "chain": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         },
         "music": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["mediaId"],
+            "required": [
+              "mediaId"
+            ],
             "properties": {
-              "mediaId": { "type": "string" },
-              "gainDb": { "type": "number" },
-              "duck": { "type": "boolean" }
+              "mediaId": {
+                "type": "string"
+              },
+              "gainDb": {
+                "type": "number"
+              },
+              "duck": {
+                "type": "boolean"
+              }
             }
           }
         }
       }
     },
+    "audioSource": {
+      "type": "string",
+      "enum": [
+        "preserve",
+        "silent"
+      ],
+      "description": "Source-audio policy for the main track: preserve source audio, or silent (no source audio; add voiceover/music on audio tracks)."
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "objective": {
+          "type": "string",
+          "enum": [
+            "viral-montage",
+            "speech-led",
+            "product-cinematic",
+            "product-ui",
+            "education",
+            "silent-music",
+            "repurposing"
+          ]
+        },
+        "timing": {
+          "type": "string",
+          "enum": [
+            "speech",
+            "music",
+            "action",
+            "hybrid"
+          ]
+        },
+        "captionMode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "sidecar",
+            "burned",
+            "both"
+          ]
+        },
+        "audioMode": {
+          "type": "string",
+          "enum": [
+            "silent",
+            "music",
+            "speech",
+            "hybrid"
+          ]
+        },
+        "route": {
+          "type": "string",
+          "enum": [
+            "ffmpeg",
+            "hybrid",
+            "hyperframes",
+            "concat-external"
+          ]
+        }
+      },
+      "description": "Recorded editing intent: which route the agent chose and why. Informational for QA and receipts; does not change compilation."
+    },
     "render": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["engine"],
+      "required": [
+        "engine"
+      ],
       "properties": {
-        "engine": { "enum": ["ffmpeg", "hyperframes", "hybrid"] },
-        "effectVersions": { "type": "object", "additionalProperties": { "type": "integer" } }
+        "engine": {
+          "enum": [
+            "ffmpeg",
+            "hyperframes",
+            "hybrid"
+          ]
+        },
+        "effectVersions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
       }
     }
   },
@@ -151,116 +388,305 @@
     "rational": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["n", "d"],
+      "required": [
+        "n",
+        "d"
+      ],
       "properties": {
-        "n": { "type": "integer", "minimum": 0 },
-        "d": { "type": "integer", "minimum": 1 }
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "d": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     },
     "keyframe": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["frame", "prop", "value"],
+      "required": [
+        "frame",
+        "prop",
+        "value"
+      ],
       "properties": {
-        "frame": { "type": "integer", "minimum": 0 },
-        "prop": { "enum": ["transform.scale", "transform.x", "transform.y", "transform.rotate", "opacity"] },
-        "value": { "type": "number" },
-        "easing": { "enum": ["linear", "easeIn", "easeOut", "easeInOut", "easeOutCubic"] }
+        "frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "prop": {
+          "enum": [
+            "transform.scale",
+            "transform.x",
+            "transform.y",
+            "transform.rotate",
+            "opacity"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "easeIn",
+            "easeOut",
+            "easeInOut",
+            "easeOutCubic"
+          ]
+        }
       }
     },
     "effect": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "version"],
+      "required": [
+        "id",
+        "version"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "version": { "type": "integer", "minimum": 1 },
-        "params": { "type": "object" }
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "params": {
+          "type": "object"
+        }
       }
     },
     "transition": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "version", "durationFrames"],
+      "required": [
+        "id",
+        "version",
+        "durationFrames"
+      ],
       "properties": {
-        "id": { "enum": ["xfade"] },
-        "version": { "type": "integer", "minimum": 1 },
-        "durationFrames": { "type": "integer", "minimum": 1 },
+        "id": {
+          "enum": [
+            "xfade"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "durationFrames": {
+          "type": "integer",
+          "minimum": 1
+        },
         "params": {
           "type": "object",
           "additionalProperties": false,
-          "properties": { "transition": { "enum": ["fade", "wipeleft", "slideup", "circleopen", "dissolve"] } }
+          "properties": {
+            "transition": {
+              "enum": [
+                "fade",
+                "wipeleft",
+                "slideup",
+                "circleopen",
+                "dissolve"
+              ]
+            }
+          }
         }
       }
     },
     "videoClip": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "mediaId", "sourceIn", "sourceOut", "outputStartFrame", "durationFrames"],
+      "required": [
+        "id",
+        "mediaId",
+        "sourceIn",
+        "sourceOut",
+        "outputStartFrame",
+        "durationFrames"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "mediaId": { "type": "string" },
-        "sourceIn": { "$ref": "#/$defs/rational" },
-        "sourceOut": { "$ref": "#/$defs/rational" },
-        "outputStartFrame": { "type": "integer", "minimum": 0 },
-        "durationFrames": { "type": "integer", "minimum": 1 },
-        "speed": { "$ref": "#/$defs/rational" },
+        "id": {
+          "type": "string"
+        },
+        "mediaId": {
+          "type": "string"
+        },
+        "sourceIn": {
+          "$ref": "#/$defs/rational"
+        },
+        "sourceOut": {
+          "$ref": "#/$defs/rational"
+        },
+        "outputStartFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "durationFrames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "speed": {
+          "$ref": "#/$defs/rational"
+        },
         "transform": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "scale": { "type": "number", "exclusiveMinimum": 0 },
-            "x": { "type": "number" },
-            "y": { "type": "number" },
-            "rotate": { "type": "number" },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "rotate": {
+              "type": "number"
+            },
             "crop": {
-              "type": ["object", "null"],
+              "type": [
+                "object",
+                "null"
+              ],
               "additionalProperties": false,
-              "required": ["width", "height", "x", "y"],
+              "required": [
+                "width",
+                "height",
+                "x",
+                "y"
+              ],
               "properties": {
-                "width": { "type": "integer", "minimum": 2 },
-                "height": { "type": "integer", "minimum": 2 },
-                "x": { "type": "integer", "minimum": 0 },
-                "y": { "type": "integer", "minimum": 0 }
+                "width": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "x": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             }
           }
         },
-        "keyframes": { "type": "array", "items": { "$ref": "#/$defs/keyframe" } },
-        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
-        "transitionIn": { "$ref": "#/$defs/transition" }
+        "keyframes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/keyframe"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "transitionIn": {
+          "$ref": "#/$defs/transition"
+        },
+        "audioPolicy": {
+          "type": "string",
+          "enum": [
+            "keep",
+            "mute"
+          ],
+          "description": "keep: clip audio passes through (default). mute: clip audio is replaced with silence (ambient and speech dropped for this clip only)."
+        },
+        "audioOffsetFrames": {
+          "type": "integer",
+          "description": "Shift clip audio relative to clip video, in output frames. Positive delays audio (audio starts later); negative leads audio (audio starts earlier, requires sourceIn + offset/fps >= 0). J/L-cut primitive; cross-clip J/L uses a separate audio track."
+        }
       }
     },
     "videoTrack": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "type", "clips"],
+      "required": [
+        "id",
+        "type",
+        "clips"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "type": { "const": "video" },
-        "clips": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/videoClip" } }
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "video"
+        },
+        "clips": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/videoClip"
+          }
+        }
       }
     },
     "overlayTrack": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "type", "clips"],
+      "required": [
+        "id",
+        "type",
+        "clips"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "type": { "const": "overlay" },
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "overlay"
+        },
         "clips": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "outputStartFrame", "durationFrames", "engine"],
+            "required": [
+              "id",
+              "outputStartFrame",
+              "durationFrames",
+              "engine"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "html": { "type": "string" },
-              "mediaId": { "type": "string" },
-              "outputStartFrame": { "type": "integer", "minimum": 0 },
-              "durationFrames": { "type": "integer", "minimum": 1 },
-              "engine": { "enum": ["hyperframes", "ffmpeg"] }
+              "id": {
+                "type": "string"
+              },
+              "html": {
+                "type": "string"
+              },
+              "mediaId": {
+                "type": "string"
+              },
+              "outputStartFrame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "durationFrames": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "engine": {
+                "enum": [
+                  "hyperframes",
+                  "ffmpeg"
+                ]
+              }
             }
           }
         }
@@ -269,25 +695,61 @@
     "audioTrack": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "type", "clips"],
+      "required": [
+        "id",
+        "type",
+        "clips"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "type": { "const": "audio" },
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "audio"
+        },
         "clips": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "mediaId", "sourceIn", "sourceOut", "outputStartFrame", "durationFrames"],
+            "required": [
+              "id",
+              "mediaId",
+              "sourceIn",
+              "sourceOut",
+              "outputStartFrame",
+              "durationFrames"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "mediaId": { "type": "string" },
-              "sourceIn": { "$ref": "#/$defs/rational" },
-              "sourceOut": { "$ref": "#/$defs/rational" },
-              "outputStartFrame": { "type": "integer", "minimum": 0 },
-              "durationFrames": { "type": "integer", "minimum": 1 },
-              "gainDb": { "type": "number" },
-              "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } }
+              "id": {
+                "type": "string"
+              },
+              "mediaId": {
+                "type": "string"
+              },
+              "sourceIn": {
+                "$ref": "#/$defs/rational"
+              },
+              "sourceOut": {
+                "$ref": "#/$defs/rational"
+              },
+              "outputStartFrame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "durationFrames": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "gainDb": {
+                "type": "number"
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/effect"
+                }
+              }
             }
           }
         }

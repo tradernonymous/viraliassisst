@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-13 Relatable POV · 9:16</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .scene { position: absolute; inset: 0;
+    background:
+      radial-gradient(85% 45% at 50% 18%, color-mix(in srgb, var(--avs-accent) 22%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, #10131a 0%, #0b0d12 60%, #131017 100%); }
+  .burst { position: absolute; left: 50%; top: 40%; width: 74%; aspect-ratio: 1; margin-left: -37%;
+    background: conic-gradient(from 0deg, color-mix(in srgb, var(--avs-accent) 30%, transparent) 0 8%, transparent 8% 16%,
+      color-mix(in srgb, var(--avs-accent) 30%, transparent) 16% 24%, transparent 24% 32%,
+      color-mix(in srgb, var(--avs-accent) 30%, transparent) 32% 40%, transparent 40% 48%,
+      color-mix(in srgb, var(--avs-accent) 30%, transparent) 48% 56%, transparent 56% 64%,
+      color-mix(in srgb, var(--avs-accent) 30%, transparent) 64% 72%, transparent 72% 80%,
+      color-mix(in srgb, var(--avs-accent) 30%, transparent) 80% 88%, transparent 88% 100%);
+    border-radius: 50%; opacity: 0.5; animation: spin 24s linear infinite; }
+  .phone { position: absolute; left: 50%; top: 30%; width: 42%; height: 40%; margin-left: -21%;
+    border: 3px solid rgba(255,255,255,0.75); border-radius: 6% / 4%; background: rgba(0,0,0,0.45);
+    box-shadow: 0 2vh 6vh rgba(0,0,0,0.5); animation: pop 0.9s cubic-bezier(.2,1.2,.3,1) both; }
+  .phone::after { content: ""; position: absolute; left: 34%; right: 34%; top: 3%; height: 2.5%;
+    background: rgba(255,255,255,0.7); border-radius: 999px; }
+  .phone i { position: absolute; left: 12%; right: 12%; top: 26%; height: 8%;
+    background: color-mix(in srgb, var(--avs-accent) 70%, #fff); border-radius: 4px; animation: grow 1.4s 0.5s ease both; }
+  .phone i:nth-child(2) { top: 44%; width: 52%; right: auto; background: rgba(255,255,255,0.85); }
+  .phone i:nth-child(3) { top: 60%; width: 36%; right: auto; background: rgba(255,255,255,0.5); }
+  .title { position: absolute; left: 7%; right: 7%; bottom: 14%; text-align: center; }
+  .title .kicker { font-size: 1.4vw; }
+  .title h1 { margin: 1.5vh 0 0; font-weight: 800; font-size: 7.6vw; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; }
+  .title h1 em { font-style: normal; color: var(--avs-accent); }
+  .title p { margin: 1.5vh 0 0; color: var(--avs-muted); font-size: 1.5vw; letter-spacing: 0.16em; text-transform: uppercase; }
+  .tc { position: absolute; right: 7%; top: 5%; font: 600 1.2vw var(--avs-mono); color: var(--avs-muted); letter-spacing: 0.12em; }
+  @keyframes pop { from { opacity: 0; transform: scale(0.7) rotate(-4deg); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes grow { from { width: 0; } }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-13-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="6">
+  <div class="scene anim-fade-in">
+    <div class="burst"></div>
+    <div class="phone">
+      <i></i><i></i><i></i>
+    </div>
+  </div>
+  <div class="tc anim-fade-in d2">AV-13 · 9:16 · 00:06</div>
+  <div class="title">
+    <div class="kicker anim-fade-in d1">pov · reaction · punchline</div>
+    <h1 class="anim-mask d2">Wait for<br>the <em>drop.</em></h1>
+    <p class="anim-fade-up d3">setup · contrast · payoff</p>
+  </div>
+</div>
+</body>
+</html>

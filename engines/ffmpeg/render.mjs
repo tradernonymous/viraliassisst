@@ -32,6 +32,7 @@ export function renderEdit(edit, { outFile, workDir, brandTokens = {}, draft = f
     argv: compiled.argv,
     elapsedMs,
     captionsRendered: !!compiled.ass,
+    audioSilent: !!compiled.audioIsSilent,
     engine: "ffmpeg"
   };
 }

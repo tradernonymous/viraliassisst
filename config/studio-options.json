@@ -189,7 +189,7 @@
             },
             {
               "id": "custom",
-              "label": "Custom…",
+              "label": "Custom\u2026",
               "shows": "durationCustom"
             },
             {
@@ -255,7 +255,7 @@
             },
             {
               "id": "custom",
-              "label": "Custom…",
+              "label": "Custom\u2026",
               "shows": "countCustom"
             }
           ],
@@ -280,6 +280,99 @@
               "auto-clipper"
             ]
           }
+        },
+        {
+          "id": "operation",
+          "type": "select",
+          "label": "Operation",
+          "default": "auto",
+          "options": [
+            {
+              "id": "auto",
+              "label": "Auto",
+              "hint": "Derived from Mode: Auto Clipper = clip, editors = edit"
+            },
+            {
+              "id": "clip",
+              "label": "Clip",
+              "hint": "Find the best moments in selected media"
+            },
+            {
+              "id": "edit",
+              "label": "Edit",
+              "hint": "Edit the selected media into a finished piece"
+            }
+          ]
+        },
+        {
+          "id": "treatment",
+          "type": "select",
+          "label": "Treatment",
+          "default": "auto",
+          "options": [
+            {
+              "id": "auto",
+              "label": "Auto",
+              "hint": "Derived from Template source"
+            },
+            {
+              "id": "template",
+              "label": "Template",
+              "hint": "Selected template grammar + relevant approved brand assets"
+            },
+            {
+              "id": "reference",
+              "label": "Reference",
+              "hint": "Match the measured reference style exactly; reference typography is protected from brand overrides"
+            },
+            {
+              "id": "neutral",
+              "label": "Neutral",
+              "hint": "No template/reference styling - explicit request only"
+            }
+          ]
+        },
+        {
+          "id": "recipe",
+          "type": "select",
+          "label": "Recipe (AV-12/AV-13)",
+          "default": "auto",
+          "when": {
+            "template": [
+              "AV-12",
+              "AV-13"
+            ]
+          },
+          "options": [
+            {
+              "id": "auto",
+              "label": "Auto (template default recipe)"
+            },
+            {
+              "id": "rapid-contrast",
+              "label": "AV-12 Rapid Contrast"
+            },
+            {
+              "id": "lyric-perseverance",
+              "label": "AV-12 Lyric Perseverance"
+            },
+            {
+              "id": "before-after-proof",
+              "label": "AV-12 Before/After Proof"
+            },
+            {
+              "id": "setup-reaction-proof",
+              "label": "AV-13 Setup/Reaction/Proof"
+            },
+            {
+              "id": "lifestyle-montage",
+              "label": "AV-13 Lifestyle Montage"
+            },
+            {
+              "id": "event-mini-documentary",
+              "label": "AV-13 Event Mini-Documentary"
+            }
+          ]
         }
       ]
     },
@@ -343,11 +436,11 @@
             },
             {
               "id": "AV-12",
-              "label": "AV-12 Cinematic Discipline / Aspirational Energy"
+              "label": "AV-12 Cinematic Discipline / Perseverance (Ezekiel FX)"
             },
             {
               "id": "AV-13",
-              "label": "AV-13 Relatable POV / High-Energy Reaction"
+              "label": "AV-13 Cinematic Lifestyle / Reaction / Event Documentary (Munah Rashid)"
             }
           ]
         },

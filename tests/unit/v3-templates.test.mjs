@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "../../scripts/paths.mjs";
 import { validateAgainstSchema } from "../../studio/validate.mjs";
+import { normalizeProduction, resolveProduction, validateProduction, groupProduction } from "../../studio/compiler.mjs";
 
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
 
@@ -63,6 +64,30 @@ test("no active AV-14 or Billsricci production references remain", () => {
     if (badAv14Line) offenders.push(f);
   }
   assert.deepEqual(offenders.map(f => path.relative(ROOT, f)), []);
+});
+
+test("Studio intake resolves operation/treatment/recipe with reasons", () => {
+  const clip = resolveProduction(normalizeProduction({ template: "AV-06", mode: "auto-clipper" }));
+  assert.equal(clip.resolved.operation, "clip");
+  assert.equal(clip.resolved.treatment, "template");
+  assert.equal(clip.resolved.recipe, "none");
+  assert.ok(clip.auto.includes("operation") && clip.auto.includes("treatment"));
+
+  const av12 = resolveProduction(normalizeProduction({ template: "AV-12", mode: "auto-editor" }));
+  assert.equal(av12.resolved.operation, "edit");
+  assert.equal(av12.resolved.recipe, "rapid-contrast");
+
+  const explicit = resolveProduction(normalizeProduction({ template: "AV-13", mode: "auto-editor", recipe: "lifestyle-montage", operation: "edit", treatment: "template" }));
+  assert.equal(explicit.resolved.recipe, "lifestyle-montage");
+  assert.ok(!explicit.auto.includes("recipe"));
+
+  assert.throws(() => resolveProduction(normalizeProduction({ template: "AV-12", mode: "auto-editor", recipe: "lifestyle-montage" })), /does not belong/);
+  assert.ok(validateProduction(normalizeProduction({ template: "AV-12", mode: "auto-editor", recipe: "lifestyle-montage" })).some(e => e.field === "recipe"));
+  assert.ok(validateProduction(normalizeProduction({ template: "AV-06", treatment: "reference" })).some(e => e.field === "reference"));
+
+  const grouped = groupProduction(normalizeProduction({ template: "AV-12", mode: "auto-clipper" }), [{ path: "/tmp/x.mp4", role: "primary", kind: "video" }]);
+  assert.equal(grouped.production.operation, "auto");
+  assert.deepEqual(validateAgainstSchema("production.schema.json", grouped), []);
 });
 
 test("V3 schemas validate well-formed records and reject bad ones", () => {

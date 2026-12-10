@@ -15,7 +15,7 @@ unverified. No row is marked shipped from documentation alone.
 | Shotcraft product route AV-08/09, hybrid AV-03/10/11 | partial | director specs + `avs-product-motion` skill define the route into canonical `edit.json`; Shotcraft/Remotion runtime still probe-only (license unverified locally), HyperFrames/native fallback documented |
 | Maximize relevant design-system elements | shipped (policy+specs) | per-template director blocks require shot-motivated assets; anti-slop skill rejects blanket overlays |
 | Reference follows text/visual style exactly | shipped (mechanism) | precedence fix (DR-8); `text-style` schema; AV-12/13 measured text geometry in recipes; reference typography invariance is a tested policy (brand-memory `referenceTextPolicy` const) |
-| Same brand remembers LUT/assets/outro across sessions | shipped | `studio/brand-memory.mjs` + schema + CLI (`avs brand memory show/save/propose`); tests: persistence, isolation, project-only override, LUT mismatch→fallback, source-changed. No approved memory record exists yet for a real brand (**pending-user**: approve a first-use profile) |
+| Same brand remembers LUT/assets/outro across sessions | shipped | `studio/brand-memory.mjs` + schema + CLI (`avs brand memory show/save/propose`); tests: persistence, isolation, project-only override, LUT mismatch→fallback, source-changed. **Approved 2026-12-11 by user** for sambanggold (local store `projects/sam-remember/brands/sambanggold/memory/`, revision 2, status locked; grade fallback eq 1.08/0.90, outro enabled 36f @30fps, assetId still null — outro asset creation pending user assets/approval) |
 | Branded outro by default; no intro unless requested | shipped (policy+memory) | runbook/AGENTS/bookends skill; memory `bookends.outro` locked per project |
 | Smart audio: independent audio/caption policies, ask on ambiguity | shipped (policy+schema) | `audioPolicy` keep/mute, music-cue-sheet schema with per-clip decisions incl. `ask`; caption-off ≠ mute preserved in compiler paths |
 | Focus right shot, proper zoom, smooth transitions | shipped | ROI/tracking keyframes (zoompan), rotate/opacity keyframes, transition handles; render tests prove pixel changes |
@@ -85,8 +85,11 @@ Subjective QA items remain `unchecked` accordingly.
 
 ## Necessary user-side actions
 
-1. Approve (or edit) a first brand-memory profile for a real design system
-   (`avs brand memory propose/save`) — until then memory status is `missing`.
+1. ~~Approve a first brand-memory profile~~ **Done 2026-12-11** for sambanggold
+   (rev 2 locked, eq fallback grade). Still pending: approving an actual LUT
+   `.cube` (replaces fallback when provided) and creating/approving the
+   branded outro asset (`assetId` is null; outro renders only once an
+   approved outro composition exists).
 2. Review the six recipe previews; approve `style_approval` per recipe or
    request targeted repairs.
 3. Choose licensed BGM per production (or accept music-free/platform-sound

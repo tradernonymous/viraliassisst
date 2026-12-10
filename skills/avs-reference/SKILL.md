@@ -20,5 +20,5 @@ description: Analyze a reference video or local file into a provenance-recorded 
 ## Rules
 
 - Inaccessible URL → ask for a local file. Never bypass access controls.
-- Brand overrides reference palette/typography unless the owner authorizes otherwise.
+- Reference typography is protected: brand memory never replaces measured reference font/size/position/animation. Brand applies only its authorized fields (grade on footage, compatible assets, approved outro). Only an explicit current-chat instruction changes reference typography.
 - A reference-first contract is temporary until the owner approves a permanent template.

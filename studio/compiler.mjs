@@ -312,7 +312,7 @@ export function compileHandoff(project, inputValues, ctx = {}) {
     reasons,
     policy: {
       delegation: "auto choices are resolved by the agent from evidence; explicit choices are never substituted",
-      precedence: "user explicit > brand > template grammar > reference > agent"
+      precedence: "explicit chat > approved project choices > mode policy (template: signature grammar + relevant brand assets; reference: measured reference typography/style) > saved brand memory (grade/assets/outro only, never reference typography) > recipe defaults > agent decisions; safety/licensing/technical constraints always win"
     },
     compiler: { name: "avs-handoff", version: COMPILER_VERSION },
     digest: null
@@ -426,6 +426,7 @@ function buildPrompt(project, production, tpl, brandLock, reference) {
     `**Brand** ${brandLock.brandId} (lock ${String(brandLock.lockDigest).slice(0, 19)}…) · **Resources** ${r.resources}`,
     "",
     "## Read order",
+    "0. `skills/avs-master-editor/SKILL.md` - canonical stage routing (read first, then only the stage skills your plan needs).",
     "1. `production.json` - requested vs resolved values, `auto` delegation and reasons.",
     "2. `media-manifest.json` - source paths and fingerprints; never modify these files.",
     "3. `template-contract.json` and `style-spec.md` - this template only.",
@@ -448,6 +449,9 @@ function buildPrompt(project, production, tpl, brandLock, reference) {
     "- Do not promise virality or commercial-editor parity.",
     "- If source audio intent is ambiguous (meaningful speech vs music-led), ask which audio to preserve or mute with timestamps instead of guessing; record the question in `resolved-production.json` under `questions`.",
     "- Music rights are mandatory: only licensed/user-supplied BGM; never rip platform tracks.",
+    "- Reference typography is protected: match the measured reference text style exactly; brand memory applies only grade/assets/outro, never reference fonts.",
+    "- Preview/reference media is never production footage. Footage comes only from the project's own authorized sources.",
+    "- No brand intro unless requested; approved brand outro by default when a design system is attached; reference mode without a brand adds no bookends.",
     "",
     "## Resolved summary",
     "```json",

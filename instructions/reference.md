@@ -32,7 +32,19 @@ A reference video is style evidence, never an asset to reuse.
 
 ## Precedence
 
-Brand rules override reference palette, fonts and assets unless the owner explicitly authorizes otherwise. Reference treatments never override template grammar or safety.
+Reference typography/style is protected: in reference treatment, the measured
+reference fingerprint (font match, size, position, animation, color, spacing,
+stroke, grouping, timing) wins and is never replaced by brand fonts or brand
+memory. Brand memory applies only in its authorized fields — saved grade on
+footage, approved assets where compatible/requested, and the persistent
+approved outro. Safety, licensing and technical constraints always win.
+Explicit current-chat instruction may change a font; nothing else does.
+
+Operator precedence: explicit current chat > approved project choices >
+mode-specific policy (template: signature grammar + relevant approved brand
+assets; reference: measured reference style) > saved brand memory
+(authorized fields only) > template/reference recipe defaults > agent
+decisions.
 
 ## Storage
 

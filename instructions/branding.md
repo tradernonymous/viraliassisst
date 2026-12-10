@@ -35,7 +35,20 @@ Preserve semantic meaning: never impose another project's palette. If a source p
 
 ## Precedence and conflicts
 
-User explicit instructions > approved brand requirements > template grammar > reference treatments > agent decisions. Safety, licensing and technical constraints always win. A conflict with core brand identity is flagged for an override, never silently "fixed".
+Explicit current chat > approved project choices > mode-specific policy >
+saved brand memory (authorized fields) > template/reference recipe defaults >
+agent decisions. Safety, licensing, factual fidelity and technical
+constraints always win.
+
+- **Template treatment:** signature editing grammar + relevant approved brand
+  assets; brand font where it does not break signature styling.
+- **Reference treatment:** measured reference typography/style is protected.
+  Brand memory applies only grade (footage only), compatible/requested
+  assets, and the persistent approved outro — never reference text.
+- A conflict with core brand identity is flagged for an override, never
+  silently "fixed". Persistent profile changes require explicit approval
+  (see `skills/avs-brand-memory/SKILL.md`); one-off chat overrides are
+  project-only by default.
 
 ## QA
 

@@ -45,7 +45,7 @@ node scripts/avs.mjs package my-project
 | FFmpeg renderer: multi-clip tracks, transitions, transforms, keyframed zoom/pan, color, captions (ASS), audio chain, ducking, speed | shipped |
 | HyperFrames overlay adapter (HTML/GSAP → clip → composite) | shipped, preview-tested |
 | Analysis: faster-whisper ASR, PySceneDetect shots, Tesseract OCR, OpenCV face boxes, audio events, overlapping window packets, content-addressed cache | shipped |
-| 13 template contracts (AV-01…AV-13; AV-12/AV-13 provisional pending reference playback study), style specs, independent 9:16 + 16:9 layouts, preview renders | shipped |
+| 13 template contracts (AV-01…AV-13; AV-12 @ezekiel_fx and AV-13 @munahrashid are sample-studied with 3 measured recipes each in `recipes.json`), style specs, independent 9:16 + 16:9 layouts, preview renders | shipped |
 | Universal brand resolver: neutral, saved, local, DESIGN.md, tokens, GitHub, website | shipped |
 | Reference video analyzer with provenance and measured-vs-inferred separation | shipped |
 | QA gate + delivery package: captions SRT/ASS, thumbnails, OTIO subset, publish.md, receipt | shipped |
@@ -77,8 +77,8 @@ node scripts/avs.mjs package my-project
 | AV-09 | Product & UI Demonstration | A/B/C |
 | AV-10 | Documentary Storytelling | A/B/C |
 | AV-11 | Minimalist Conceptual | B/C |
-| AV-12 | Cinematic Discipline / Aspirational Energy (**provisional**) | A/B/C |
-| AV-13 | Relatable POV / High-Energy Reaction (**provisional**) | A/B/C |
+| AV-12 | Cinematic Discipline / Perseverance — Ezekiel FX (sample-studied; recipes: rapid-contrast, lyric-perseverance, before-after-proof) | A/B/C |
+| AV-13 | Cinematic Lifestyle / Reaction / Event Documentary — Munah Rashid (sample-studied; recipes: setup-reaction-proof, lifestyle-montage, event-mini-documentary) | A/B/C |
 
 Every template has `template.json`, `contract.json`, `style-spec.md`, `layouts/9x16.html`, `layouts/16x9.html`, `qa.json` and rendered previews. They are editing grammars, not copied creators' work.
 

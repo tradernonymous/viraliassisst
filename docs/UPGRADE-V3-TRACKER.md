@@ -1,0 +1,95 @@
+# AVS V3 Upgrade Tracker
+
+Traceability for `ViralAssist-V3-FULL-MASTER-AGENT-HANDOFF.md` (2026-12-11).
+Master handoff supersedes earlier plans. Status key: **shipped** = implemented
++ tested/rendered this session; **partial** = implemented with named gaps;
+**pending-user** = needs user approval/input; **not-claimed** = explicitly
+unverified. No row is marked shipped from documentation alone.
+
+## Requirement traceability (§16)
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Generic editor in `viraliassisst` only, no EzyMap writes | shipped | all changes in this repo; brand isolation tests (demo-alpha/beta + brand-memory unit tests) |
+| CapCut/Premiere-like editing, Concat or equivalent | partial | native trims/speed curves (incl. piecewise `speedCurve`), keyframed scale/x/y/**rotate/opacity**, transitions, J/L dedicated-input audio — render-proven in `tests/unit/engine-v3.test.mjs`. Concat remains probe-only (no verified binary on this PC); fallback parity = native path is the baseline |
+| Shotcraft product route AV-08/09, hybrid AV-03/10/11 | partial | director specs + `avs-product-motion` skill define the route into canonical `edit.json`; Shotcraft/Remotion runtime still probe-only (license unverified locally), HyperFrames/native fallback documented |
+| Maximize relevant design-system elements | shipped (policy+specs) | per-template director blocks require shot-motivated assets; anti-slop skill rejects blanket overlays |
+| Reference follows text/visual style exactly | shipped (mechanism) | precedence fix (DR-8); `text-style` schema; AV-12/13 measured text geometry in recipes; reference typography invariance is a tested policy (brand-memory `referenceTextPolicy` const) |
+| Same brand remembers LUT/assets/outro across sessions | shipped | `studio/brand-memory.mjs` + schema + CLI (`avs brand memory show/save/propose`); tests: persistence, isolation, project-only override, LUT mismatch→fallback, source-changed. No approved memory record exists yet for a real brand (**pending-user**: approve a first-use profile) |
+| Branded outro by default; no intro unless requested | shipped (policy+memory) | runbook/AGENTS/bookends skill; memory `bookends.outro` locked per project |
+| Smart audio: independent audio/caption policies, ask on ambiguity | shipped (policy+schema) | `audioPolicy` keep/mute, music-cue-sheet schema with per-clip decisions incl. `ask`; caption-off ≠ mute preserved in compiler paths |
+| Focus right shot, proper zoom, smooth transitions | shipped | ROI/tracking keyframes (zoompan), rotate/opacity keyframes, transition handles; render tests prove pixel changes |
+| AV-12 Ezekiel FX + AV-13 Munah Rashid only, six recipes | shipped (specs+previews) | `templates/AV-12/recipes.json` (26/18/4 candidate shots), `templates/AV-13/recipes.json` (12/16/55); 12 draft recipe renders inspected; 1 final render QA-passed (see Shipped renders) |
+| BGM/TikTok sound/beat/speed | partial | onset/tempo candidates imported per recipe; Waka Waka = composition match only (exact sound ID/remix/offset unverified); `music-cue-sheet` schema shipped; **no track identities invented**. Speed: constant + piecewise curves implemented/tested. **pending-user/licensing**: licensed BGM selection per production |
+| All templates + AGENTS/runbook/skills control production | shipped | 13 director specs (AV-01–11 proposed-default, AV-12/13 sample-studied); `docs/PRODUCTION-RUNBOOK.md`; `avs-master-editor` + 20 stage skills; AGENTS.md §10 |
+| No AI slop, footage-first, compelling clips | shipped (policy+previews) | `avs-anti-slop`; previews use only user footage; preview-source guard is policy + recipe rules (ingest hash rejection of preview media is **partial**: previews live in gitignored `projects/`, production media must come from project sources) |
+| Free tools/MCP on modest Linux PC | shipped (baseline) | preflight all-pass; thread caps; no new installs in V3; Concat/Shotcraft honest probe-only |
+| Consistent workflow across agents | partial | canonical runbook/AGENTS/skills; cross-agent check: OpenCode (this session) + Antigravity `agy` (read §10/master-editor, ran `template check AV-12/13` → pass, correct recipes). Claude/Codex/Cursor CLIs exist but were not separately driven in V3 |
+
+## Shipped renders (actual files, gitignored projects)
+
+Recipe previews (user's own sam footage, draft renders, visually inspected
+via extracted frames; music-free — no licensed BGM on this machine):
+
+- `projects/v3-previews/renders/previews/{rapid-contrast,lyric-perseverance,before-after-proof,setup-reaction-proof,lifestyle-montage,event-mini-documentary}-9x16.mp4`
+- same six in `-16x9.mp4` (1280x720 draft; independent recompositions)
+- `projects/v3-previews/renders/previews/before-after-proof-9x16-FINAL.mp4` — final render 1080x1920, 7.5s; QA 10 PASS / 0 FAIL / 9 UNCHECKED (`projects/v3-previews/output/qa-report.md` after `avs qa v3-previews`)
+- contact sheets: `projects/v3-previews/review/sheet-*.jpg`
+- template preview mp4s updated: `templates/AV-12/previews/` (rapid-contrast), `templates/AV-13/previews/` (lifestyle-montage), both aspects
+
+Template-format smokes (render-path proof, synthetic source, not editorial
+fidelity): `projects/v3-smoke/renders/smokes/AV-01..13-{9x16,16x9}.mp4` —
+26/26 rendered, exact 2.000s durations, correct aspects.
+
+Reviews performed by the agent on extracted frames (setup/pivot/montage,
+proof strip changes, serif center text, payoff lower text, speech-shot
+framing repair). Audio was **not** listened to by a human/audio-capable
+reviewer in this session; loudness/streams measured programmatically only.
+Subjective QA items remain `unchecked` accordingly.
+
+## Tests (actual counts)
+
+- `npm test`: **72/72 pass** (53 baseline + 19 new: brand-memory 8,
+  v3-templates 5, engine-v3 6)
+- `npm run test:ui`: **3/3 pass**
+- Analysis: no python test suite ships in `analysis/`; all worker modules
+  import OK under `uv run python` (smoke). Pre-existing gap, not a V3 regression.
+- `node scripts/avs.mjs template check` pass for AV-12/AV-13 (also via agy)
+
+## Commits (feature branch `feat/v3-master-handoff`)
+
+1. `92d30c4` templates — AV-12/13 measured recipes + all-13 director specs
+2. `cc16967` director — precedence fix, runbook, master-editor skill routing
+3. `0248be0` brand — persistent brand memory + V3 schemas
+4. `1b87d90` engine — piecewise speed curves + rotate/opacity keyframes
+5. `96ed125` studio — operation/treatment/recipe intake
+6. this docs commit — tracker, benchmarks, decisions, upstream, preview mp4s
+
+## Remaining limitations (not-claimed / partial)
+
+- AV-12/13 `implementation=not_tested`, `styleApproval=pending`: rendered
+  draft previews + 1 final were inspected by the agent, but creator-style
+  fidelity approval is the user's. Exact fonts, LUTs, native-fps cut points
+  (candidates are ~83ms sampled estimates) and source retiming unverified.
+- Music identities: only the Waka Waka composition match (unverified remix/
+  sound ID/offset). Other five tracks unknown. No BGM shipped in previews.
+- Concat MCP + Shotcraft/Remotion: probe-only on this PC (no verified binary/
+  license check); native FFmpeg/HyperFrames paths are the proven baseline.
+- RapidOCR/Chromaprint/librosa/YuNet upgrades: evaluated, not installed in
+  V3 (existing faster-whisper/Tesseract/spectral-flux pins unchanged).
+- Long-source (5 min/multi-hour) benchmarks not run; analysis cache design
+  unchanged (ASR once per content hash).
+- Semantic/silent-footage selection limits unchanged: silent footage needs
+  a vision-capable reviewer or user markers; agent did not claim otherwise.
+- Preview-ingest hash rejection of preview media: policy-level only.
+
+## Necessary user-side actions
+
+1. Approve (or edit) a first brand-memory profile for a real design system
+   (`avs brand memory propose/save`) — until then memory status is `missing`.
+2. Review the six recipe previews; approve `style_approval` per recipe or
+   request targeted repairs.
+3. Choose licensed BGM per production (or accept music-free/platform-sound
+   masters); provide exact TikTok sound pages if you want identity verification.
+4. If Concat/Shotcraft routes are wanted, install Concat (external binary)
+   and/or verify Remotion licensing, then run the MCP/described smoke tests.

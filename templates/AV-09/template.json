@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-09",
   "name": "Product & UI Demonstration",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "A",
     "B",
@@ -46,5 +46,38 @@
     "demo",
     "tutorial",
     "screen"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-product-motion",
+    "avs-reframing",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-motion",
+    "avs-caption-editor",
+    "avs-brand",
+    "avs-brand-memory"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "Task -> real authorized UI -> interaction -> visible result; capture at source resolution with cursor",
+      "Zoom to functional region without hiding labels; redact sensitive data; annotation hold >=1.5s, cursor lead ~0.4s"
+    ],
+    "text": [
+      "Annotation anchored near target ROI, never overlapping it; caption lane y=.76-.83 if needed; 16:9 side callout"
+    ],
+    "audio": [
+      "Real voice + interaction sounds; optional ducked music; grade footage separately (never grade UI to false colors)"
+    ],
+    "acceptance": [
+      "Test: click->result match, annotation tracking, sensitive-data masking, proof legibility at delivery size"
+    ]
+  }
 }

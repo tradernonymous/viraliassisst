@@ -33,6 +33,7 @@ Studio and config
   preflight                       Check hardware, tools, models and disk
   template list|check [AV-01]      Inspect template contracts
   brand import <kind> <value>      Import a brand bundle --project <slug> (kind: neutral|saved|local|design-md|tokens|github|website)
+  brand memory <show|save|propose> <id>  Persistent brand editing memory (grade/bookends); save needs approved record JSON via --from
   reference analyze <url|path>     Analyze a reference video --project <slug>
   cache status|prune              Generated caches only [--project <slug>] [--yes] [--older-than days]
 

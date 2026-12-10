@@ -1,23 +1,28 @@
 {
   "schemaVersion": 1,
   "templateId": "AV-12",
-  "modes": ["A", "B", "C"],
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
   "requiredTreatments": [
-    "action-first or result-first hook within 2s",
-    "cuts on action, not arbitrary intervals",
-    "subtle motivated push-in on key beats",
-    "controlled speed ramp only on non-speech footage",
-    "match cut or whip transition between process and payoff",
-    "readable payoff hold of at least 1s",
-    "licensed cinematic/electronic BGM bed",
-    "restrained editorial type and logo"
+    "select one measured recipe (rapid-contrast | lyric-perseverance | before-after-proof) from recipes.json",
+    "footage-first: real user footage only, matched by shot function; never creator/preview footage",
+    "compact upper-center reference text exactly as recipe text map specifies (no brand font substitution)",
+    "hard cuts on action/phrase/beat evidence; no whip/punch spam",
+    "before-after-proof: truthful user-supplied proof strip only; no fabricated figures",
+    "per-shot technical rebalance, then saved brand grade if a design system is attached",
+    "licensed/authorized music or music-free master with cue sheet; beat accents measured on export",
+    "no intro unless requested; approved brand outro by default when a design system is attached"
   ],
   "prohibitedTreatments": [
-    "fake results, wealth or earnings claims",
-    "transition spam or repeated preset spam",
-    "random shot order",
-    "speed ramp hiding the decisive action",
-    "fabricated B-roll presented as real"
+    "preview/reference footage or creator media used as production footage",
+    "fabricated proof, earnings, reaction context or statements",
+    "brand typography substituted into reference/template signature text",
+    "generic generated B-roll replacing real footage moments",
+    "transition/effect spam; cuts detached from action, phrase or beat evidence",
+    "240px+ unreadable or oversized text where the recipe calls for small text"
   ],
   "assetRoles": [
     "hero-action",
@@ -30,12 +35,13 @@
     "graphic-proof"
   ],
   "timingConstraints": {
-    "hookMaxSec": 2,
-    "minShotSec": 0.8,
-    "maxShotSec": 6,
+    "hookMaxSec": 4.167,
+    "minShotSec": 0.25,
+    "maxShotSec": 4.22,
     "payoffHoldSec": 1,
-    "transitionFrames": 8,
-    "pushInFrames": 18
+    "transitionFrames": 0,
+    "pushInFrames": 0,
+    "note": "Per-recipe ranges in recipes.json override these bounds (rapid montage 0.25-0.42s; lyric holds ~1-2s; proof pivot ~3.25s)."
   },
   "brandConstraints": [
     "semantic brand roles are mandatory; do not hardcode a brand palette",
@@ -43,7 +49,9 @@
     "logo used without distortion or recolor"
   ],
   "references": {
-    "styleEvidence": [],
-    "note": "PROVISIONAL: derived from public account @ezekiel_fx reference; direct playback study not completed. Label provisional until timecoded study of >=3 authorized clips. No creator media, audio, branding or voice copied."
+    "styleEvidence": [
+      "recipes.json"
+    ],
+    "note": "SAMPLE-STUDIED from 3 unique uploads (@ezekiel_fx): AV12-01 rapid-contrast, AV12-02 lyric-perseverance, AV12-04 before-after-proof. AV12-03 duplicates AV12-02. Exact fonts/LUTs/retiming and most music identities unverified; Waka Waka composition match is lyric evidence only. No creator media, audio or branding copied."
   }
 }

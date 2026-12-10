@@ -41,3 +41,25 @@ Motion with no meaning, unsourced chart numbers, competing focal points, tiny un
 ## QA focus
 
 Narration/text sync, chart values traced to data, readability at 720p, no more than one focal message per beat.
+
+## V3 Director Specification (proposed starting preset)
+
+Provenance: current AVS editorial grammar updated per ViralAssist V3 handoff §17. These are proposed defaults for template mode, not measured creator studies. Reference mode overrides text style/positions with the measured reference fingerprint.
+
+### Shot plan
+- One focal idea per beat: setup -> tension -> reveal -> proof; beats >=2.5s, text holds >=1.2s, transitions <=0.6s unless documented
+- Real footage/screen evidence first; overlays elucidate, never replace evidence
+
+### Type
+- Thesis 9:16 x=.50 y=.20-.28; caption lane y=.76-.82; 16:9 left thesis x~.25, right proof x~.72
+- Two sizes per beat max; masked key-phrase reveal / true-data count / correction strike-through
+
+### Sound
+- Spoken semantic anchors; only meaningful ticks/whooshes at proof moments
+
+### Skills
+- required: avs-handoff, avs-master-editor, avs-media-analysis, avs-footage-editor, avs-narrative-editor, avs-caption-editor, avs-audio-editor, avs-editor, avs-motion, avs-anti-slop, avs-qa
+- conditional: avs-product-motion, avs-brand, avs-brand-memory, avs-bookends, avs-color-grading
+
+### Acceptance
+- Test: data provenance per overlay, label readability, no slide decks replacing proof

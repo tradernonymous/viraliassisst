@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-04",
   "name": "High-Energy Entertainment",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "A",
     "B",
@@ -45,5 +45,44 @@
     "entertainment",
     "challenge",
     "youtube"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-semantic-selection",
+    "avs-beat-sync",
+    "avs-velocity",
+    "avs-transitions",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-motion",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends",
+    "avs-color-grading",
+    "avs-caption-editor"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "Real-stakes hook -> escalation -> decisive event -> >=1s readable payoff + reaction",
+      "Accelerate setup/traversal; decisive action at normal speed; hold outcome",
+      "Inserts 0.3-1.5s only if footage supports; hard/action-match cuts first"
+    ],
+    "text": [
+      "Event labels/counters 9:16 x=.50 y=.16-.23 or negative space; speech captions separate at y=.75-.82",
+      "Condensed display type; 120ms impact entry only on the actual event; no fake counters"
+    ],
+    "audio": [
+      "Music-led if selected: choose accents, duck under speech; impacts only from actual event/licensed accents"
+    ],
+    "acceptance": [
+      "Test: actual decisive event preserved at natural speed, beat timing measured on export, no invented stakes"
+    ]
+  }
 }

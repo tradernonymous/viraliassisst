@@ -2,11 +2,13 @@
   "schemaVersion": 1,
   "templateId": "AV-13",
   "hardChecks": [
-    "hook visible within first 2s",
-    "jump cuts land on narration beats",
-    "payoff punchline readable >= 1s",
-    "music not louder than important dialogue",
-    "no fabricated reaction or profit claims"
+    "selected recipe structure respected (context length, montage escalation, or 45-75s documentary arc)",
+    "text matches recipe geometry incl. centered serif (lifestyle) or lower speech captions (documentary)",
+    "proof inserts are real supplied evidence, identifiers masked only as requested",
+    "source speech intelligible where kept; captions faithful, no duplicates",
+    "true evidence colors retained (no global saturation preset)",
+    "music licensed per section or music-free master + cue sheet",
+    "no intro unless requested; brand outro only when design system attached"
   ],
   "forbiddenTreatments": [
     "fabricated reaction context",
@@ -22,7 +24,13 @@
     "style fidelity"
   ],
   "previews": {
-    "required": ["9x16", "16x9"],
-    "optional": ["1x1", "4x5"]
+    "required": [
+      "9x16",
+      "16x9"
+    ],
+    "optional": [
+      "1x1",
+      "4x5"
+    ]
   }
 }

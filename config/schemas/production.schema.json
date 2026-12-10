@@ -105,6 +105,15 @@
         },
         "objective": {
           "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "treatment": {
+          "type": "string"
+        },
+        "recipe": {
+          "type": "string"
         }
       }
     },

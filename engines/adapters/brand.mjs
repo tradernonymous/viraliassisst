@@ -8,6 +8,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { ROOT } from "../../scripts/paths.mjs";
 import { canonicalJson, sha256 } from "../../studio/canonical.mjs";
+import { resolveBrandMemoryLock } from "../../studio/brand-memory.mjs";
 
 const COLOR_RE = /^(#(?:[0-9a-f]{3,8})|rgba?\([^)]*\)|hsla?\([^)]*\))$/i;
 
@@ -278,6 +279,10 @@ function firstHeading(md) {
 }
 
 function makeLock(bundle, bundleDir) {
+  // Persistent brand editing memory (approved grade/bookends), locked by
+  // revision+hash. Missing memory is a normal state; a hash-mismatched or
+  // missing LUT asset surfaces as asset-mismatch with the recorded fallback.
+  const memory = resolveBrandMemoryLock(bundleDir, { sourceRevision: bundle.source?.revision ?? null });
   const payload = {
     brandId: bundle.brandId,
     name: bundle.name,
@@ -285,7 +290,8 @@ function makeLock(bundle, bundleDir) {
     tokens: bundle.tokens,
     motion: bundle.motion,
     fonts: bundle.fonts,
-    assets: bundle.assets
+    assets: bundle.assets,
+    memory: { status: memory.status, revision: memory.revision, memoryHash: memory.memoryHash }
   };
   const tokenHash = "sha256:" + sha256(canonicalJson(bundle.tokens));
   const lockDigest = "sha256:" + sha256(canonicalJson(payload));
@@ -299,6 +305,7 @@ function makeLock(bundle, bundleDir) {
     lockDigest,
     fonts: bundle.fonts,
     assets: bundle.assets,
+    memory,
     rights: {
       note: "Assets default to approved:false until their license is recorded. Renderer must not use unapproved assets.",
       unverified: bundle.assets.filter(a => !a.approved).length

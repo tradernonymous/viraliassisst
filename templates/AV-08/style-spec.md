@@ -25,3 +25,26 @@ Busy overlays, distorted product, invented specs, generic tech-blue gradients th
 ## QA focus
 
 Product appearance unaltered, claims factual, logo clear space, consistent grade.
+
+## V3 Director Specification (proposed starting preset)
+
+Provenance: current AVS editorial grammar updated per ViralAssist V3 handoff §17. These are proposed defaults for template mode, not measured creator studies. Reference mode overrides text style/positions with the measured reference fingerprint.
+
+### Shot plan
+- Hero -> macro -> actual use -> hero -> product name/approved logo
+- Shotcraft shot cards (real page/device/product, controlled camera, beat sync, sound design) mapped into canonical edit.json
+- Slow push/reveal, focus, macro detail, shared-element match; no random spin
+
+### Type
+- Elegant display, one short statement; 9:16 x=.5 y=.22-.28; 16:9 title in negative space; title hold >=1.5s; subtle fade/mask
+- Cap height ~.03-.05 width; protect product colors from creative LUT
+
+### Sound
+- Music chosen before action slots when music-led; one authorized bed; material SFX only
+
+### Skills
+- required: avs-handoff, avs-master-editor, avs-media-analysis, avs-cinematography, avs-product-motion, avs-beat-sync, avs-color-grading, avs-audio-editor, avs-editor, avs-anti-slop, avs-qa
+- conditional: avs-motion, avs-brand, avs-brand-memory, avs-bookends
+
+### Acceptance
+- Test: every advertised recipe path renders locally (Shotcraft/Remotion only if license+runtime verified; HyperFrames/native fallback), product color preserved

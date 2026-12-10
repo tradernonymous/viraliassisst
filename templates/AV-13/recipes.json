@@ -1,0 +1,1754 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-13",
+  "creator": "@munahrashid",
+  "name": "Cinematic Lifestyle / Reaction / Event Documentary (Munah Rashid)",
+  "researchStatus": {
+    "research": "sample_studied",
+    "audioIdentity": "partial",
+    "implementation": "not_tested",
+    "styleApproval": "pending"
+  },
+  "evidenceNote": "Sample-studied from 3 authorized uploads (AV13-01..03), all 30/25fps. Setup-reaction-proof (20.767s), lifestyle-montage (23.840s), event-mini-documentary (73.300s). AV-13 is NOT a POV template. Exact fonts/LUTs/music identities unknown. No creator media, people or footage recreated.",
+  "recipes": [
+    {
+      "id": "setup-reaction-proof",
+      "name": "Setup / Reaction / Proof",
+      "sourceSample": {
+        "id": "AV13-01",
+        "file": "ssstik.io_1796919395147.mp4",
+        "durationSec": 20.767,
+        "fps": 30.0,
+        "sha256": "d99f921b09c38b767c4aac3d385c86043e7495a9ac4883449e86b6f7ab8613d8"
+      },
+      "status": {
+        "research": "sample_studied",
+        "audioIdentity": "partial",
+        "implementation": "not_tested",
+        "styleApproval": "pending"
+      },
+      "structure": {
+        "contextSec": [
+          0,
+          11.167
+        ],
+        "payoffSec": [
+          11.167,
+          20.767
+        ],
+        "payoffShotRangeSec": [
+          0.5,
+          1.83
+        ],
+        "accentSec": 16.167
+      },
+      "shotMap": [
+        {
+          "startSec": 0.0,
+          "endSec": 4.0,
+          "durationSec": 4.0,
+          "nearestOnsetSec": 0.02,
+          "offsetMs": -20,
+          "purpose": "Press conference doorway, upper headline",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 4.0,
+          "endSec": 11.167,
+          "durationSec": 7.167,
+          "nearestOnsetSec": 4.2,
+          "offsetMs": -200,
+          "purpose": "Podium setup, same headline",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 11.167,
+          "endSec": 12.167,
+          "durationSec": 1.0,
+          "nearestOnsetSec": 11.125,
+          "offsetMs": 42,
+          "purpose": "Reaction at desk with chart and emoji",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 12.167,
+          "endSec": 13.583,
+          "durationSec": 1.416,
+          "nearestOnsetSec": 12.122,
+          "offsetMs": 45,
+          "purpose": "Large vertical phone/chart insert over desk",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 13.583,
+          "endSec": 14.333,
+          "durationSec": 0.75,
+          "nearestOnsetSec": 13.599,
+          "offsetMs": -16,
+          "purpose": "Beach reaction with phone",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 14.333,
+          "endSec": 14.833,
+          "durationSec": 0.5,
+          "nearestOnsetSec": 14.298,
+          "offsetMs": 35,
+          "purpose": "Phone chart close-up",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 14.833,
+          "endSec": 15.333,
+          "durationSec": 0.5,
+          "nearestOnsetSec": 14.876,
+          "offsetMs": -43,
+          "purpose": "Closer phone/chart (same-scene candidate)",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 15.333,
+          "endSec": 16.167,
+          "durationSec": 0.834,
+          "nearestOnsetSec": 15.325,
+          "offsetMs": 8,
+          "purpose": "Phone transaction view",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 16.167,
+          "endSec": 18.0,
+          "durationSec": 1.833,
+          "nearestOnsetSec": 16.173,
+          "offsetMs": -6,
+          "purpose": "Desk reaction with luminous/blurred accent",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 18.0,
+          "endSec": 19.25,
+          "durationSec": 1.25,
+          "nearestOnsetSec": 18.049,
+          "offsetMs": -49,
+          "purpose": "Large chart proof insert",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 19.25,
+          "endSec": 19.833,
+          "durationSec": 0.583,
+          "nearestOnsetSec": 19.196,
+          "offsetMs": 54,
+          "purpose": "Phone proof close to camera",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 19.833,
+          "endSec": 20.767,
+          "durationSec": 0.934,
+          "nearestOnsetSec": 19.775,
+          "offsetMs": 58,
+          "purpose": "Point to monitor/phone, final reaction",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        }
+      ],
+      "text": {
+        "hook": {
+          "anchor": {
+            "x": 0.5,
+            "yRange": [
+              0.17,
+              0.2
+            ]
+          },
+          "lines": 2,
+          "fontRole": "small white sans"
+        },
+        "payoff": {
+          "anchor": {
+            "x": 0.5,
+            "yRange": [
+              0.73,
+              0.77
+            ]
+          },
+          "fontRole": "small white outlined/shadowed sans + emoji"
+        },
+        "proofInsert": {
+          "widthFrac": [
+            0.68,
+            0.72
+          ],
+          "rule": "actual supplied screenshot/recording only; mask identifiers only as requested; never generated chart"
+        }
+      },
+      "camera": {
+        "transitions": "hard cuts; context held long enough to make payoff intelligible",
+        "accent": "short light/blur layer only at justified beat (~16.17s in sample), never random effects"
+      },
+      "grade": {
+        "provenance": "per-source correction trial",
+        "look": "warm desk light, cool chart blues, natural skin, night contrast; retain true evidence colors; no global saturation boost"
+      },
+      "music": {
+        "identification": "unknown",
+        "tempoCandidatesBpm": [
+          103.7
+        ],
+        "note": "103.7 BPM strongest candidate, unverified. Context source dialogue/meaningful sounds retained; music emphasis at payoff only if reference audio confirms."
+      },
+      "audioMap": {
+        "onsetsSec": [
+          0.02,
+          0.18,
+          0.449,
+          0.748,
+          1.058,
+          1.896,
+          2.125,
+          2.325,
+          2.464,
+          2.674,
+          3.043,
+          3.342,
+          3.622,
+          4.2,
+          4.779,
+          5.078,
+          5.358,
+          5.607,
+          5.937,
+          6.216,
+          6.505,
+          7.084,
+          7.373,
+          7.483,
+          7.663,
+          7.952,
+          8.241,
+          8.411,
+          8.59,
+          8.82,
+          9.249,
+          9.389,
+          9.688,
+          9.788,
+          9.967,
+          10.257,
+          10.396,
+          10.546,
+          10.736,
+          10.835,
+          11.035,
+          11.125,
+          11.324,
+          11.554,
+          11.693,
+          11.843,
+          11.983,
+          12.122,
+          12.561,
+          12.681,
+          12.851,
+          12.971,
+          13.14,
+          13.429,
+          13.599,
+          13.719,
+          13.878,
+          14.008,
+          14.298,
+          14.587,
+          14.717,
+          14.876,
+          15.156,
+          15.325,
+          15.445,
+          15.615,
+          15.734,
+          15.904,
+          16.024,
+          16.173,
+          16.373,
+          16.502,
+          16.602,
+          16.892,
+          17.181,
+          17.47,
+          17.6,
+          17.81,
+          18.049,
+          18.189,
+          18.338,
+          18.478,
+          18.628,
+          18.787,
+          18.917,
+          19.067,
+          19.196,
+          19.476,
+          19.775,
+          20.064,
+          20.154,
+          20.354
+        ],
+        "tempoCandidatesBpm": [
+          {
+            "bpm": 103.7,
+            "corr": 0.543,
+            "phase": 0.133,
+            "fit": 0.328
+          },
+          {
+            "bpm": 69.1,
+            "corr": 0.459,
+            "phase": 0.408,
+            "fit": 0.201
+          },
+          {
+            "bpm": 182.2,
+            "corr": 0.32,
+            "phase": 0.04,
+            "fit": 0.363
+          },
+          {
+            "bpm": 113.5,
+            "corr": 0.31
+          },
+          {
+            "bpm": 97.0,
+            "corr": 0.293
+          }
+        ],
+        "rmsDb": -14.1,
+        "identification": "unknown",
+        "bpmNote": "103.7 BPM candidate, unverified"
+      }
+    },
+    {
+      "id": "lifestyle-montage",
+      "name": "Lifestyle Montage",
+      "sourceSample": {
+        "id": "AV13-02",
+        "file": "ssstik.io_1796920107590.mp4",
+        "durationSec": 23.84,
+        "fps": 25.0,
+        "sha256": "f1014756d0e042f92128eb14ecf3301f66aab7bde71498bd17179afa819e9ac2"
+      },
+      "status": {
+        "research": "sample_studied",
+        "audioIdentity": "partial",
+        "implementation": "not_tested",
+        "styleApproval": "pending"
+      },
+      "structure": {
+        "establishSec": [
+          0,
+          9.583
+        ],
+        "diningSec": [
+          9.583,
+          15.667
+        ],
+        "escalationSec": [
+          15.667,
+          23.84
+        ],
+        "establishShotSec": [
+          2.0,
+          3.0
+        ],
+        "endingShotSec": [
+          0.7,
+          1.6
+        ]
+      },
+      "shotMap": [
+        {
+          "startSec": 0.0,
+          "endSec": 2.833,
+          "durationSec": 2.833,
+          "nearestOnsetSec": 0.269,
+          "offsetMs": -269,
+          "purpose": "Low angle ground/car arrival",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 2.833,
+          "endSec": 5.0,
+          "durationSec": 2.167,
+          "nearestOnsetSec": 3.273,
+          "offsetMs": -440,
+          "purpose": "Subject steps out of car",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 5.0,
+          "endSec": 7.25,
+          "durationSec": 2.25,
+          "nearestOnsetSec": 5.428,
+          "offsetMs": -428,
+          "purpose": "Subject walks indoors",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 7.25,
+          "endSec": 9.583,
+          "durationSec": 2.333,
+          "nearestOnsetSec": 7.214,
+          "offsetMs": 36,
+          "purpose": "Wide glass facade/city backdrop",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 9.583,
+          "endSec": 11.5,
+          "durationSec": 1.917,
+          "nearestOnsetSec": 9.598,
+          "offsetMs": -15,
+          "purpose": "Dining close-up",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 11.5,
+          "endSec": 13.083,
+          "durationSec": 1.583,
+          "nearestOnsetSec": 11.504,
+          "offsetMs": -4,
+          "purpose": "Food macro",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 13.083,
+          "endSec": 14.333,
+          "durationSec": 1.25,
+          "nearestOnsetSec": 13.09,
+          "offsetMs": -7,
+          "purpose": "Phone-lit subject at table",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 14.333,
+          "endSec": 15.667,
+          "durationSec": 1.334,
+          "nearestOnsetSec": 14.407,
+          "offsetMs": -74,
+          "purpose": "Dining wider shot",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 15.667,
+          "endSec": 16.583,
+          "durationSec": 0.916,
+          "nearestOnsetSec": 15.784,
+          "offsetMs": -117,
+          "purpose": "Exterior vehicle/building",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 16.583,
+          "endSec": 17.5,
+          "durationSec": 0.917,
+          "nearestOnsetSec": 16.602,
+          "offsetMs": -19,
+          "purpose": "Vehicle grille detail",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 17.5,
+          "endSec": 19.083,
+          "durationSec": 1.583,
+          "nearestOnsetSec": 17.58,
+          "offsetMs": -80,
+          "purpose": "Return to subject at car door",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 19.083,
+          "endSec": 19.833,
+          "durationSec": 0.75,
+          "nearestOnsetSec": 19.007,
+          "offsetMs": 76,
+          "purpose": "Exterior headlights",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 19.833,
+          "endSec": 20.667,
+          "durationSec": 0.834,
+          "nearestOnsetSec": 19.865,
+          "offsetMs": -32,
+          "purpose": "Wheel/road movement",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 20.667,
+          "endSec": 21.5,
+          "durationSec": 0.833,
+          "nearestOnsetSec": 20.683,
+          "offsetMs": -16,
+          "purpose": "Night city from moving vehicle",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 21.5,
+          "endSec": 22.5,
+          "durationSec": 1.0,
+          "nearestOnsetSec": 21.571,
+          "offsetMs": -71,
+          "purpose": "Interior subject in car",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 22.5,
+          "endSec": 23.84,
+          "durationSec": 1.34,
+          "nearestOnsetSec": 22.569,
+          "offsetMs": -69,
+          "purpose": "City landmark/night payoff",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        }
+      ],
+      "text": {
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "widthFrac": [
+          0.25,
+          0.45
+        ],
+        "fontRole": "small white serif-like",
+        "trialPxAt1080": [
+          25,
+          35
+        ],
+        "grouping": "sparse short phrases; some shots intentionally text-free; no word-by-word fill"
+      },
+      "camera": {
+        "transitions": "mainly cuts; action match, vehicle movement, handheld motion from original footage",
+        "velocity": "only map actual action + music; avoid interpolation artifacts around wheels/hands"
+      },
+      "grade": {
+        "provenance": "proposed trial (not exact LUT)",
+        "recipe": {
+          "saturation": [
+            0.85,
+            1.05
+          ],
+          "contrast": [
+            1.03,
+            1.12
+          ]
+        },
+        "look": "cool teal-blue exterior, warm amber interior, highlight protection, subtle cool shadows/warm highlights"
+      },
+      "music": {
+        "identification": "unknown",
+        "tempoCandidatesBpm": [
+          69.9,
+          176.9,
+          167.0
+        ],
+        "note": "Competing weak candidates — do not pick arbitrarily. Find exact track/phrase or licensed replacement; prioritize visual action and semantic beats."
+      },
+      "audioMap": {
+        "onsetsSec": [
+          0.269,
+          0.509,
+          0.629,
+          0.848,
+          0.958,
+          1.207,
+          1.616,
+          1.826,
+          2.035,
+          2.365,
+          3.273,
+          3.462,
+          3.741,
+          3.931,
+          4.43,
+          4.53,
+          5.428,
+          5.597,
+          5.777,
+          5.937,
+          6.036,
+          6.226,
+          6.326,
+          6.495,
+          6.735,
+          6.894,
+          7.004,
+          7.114,
+          7.214,
+          7.493,
+          7.613,
+          7.802,
+          8.062,
+          8.291,
+          8.441,
+          8.63,
+          8.78,
+          8.9,
+          9.01,
+          9.259,
+          9.598,
+          9.728,
+          9.977,
+          10.137,
+          10.426,
+          11.304,
+          11.504,
+          11.673,
+          12.043,
+          12.212,
+          12.322,
+          12.412,
+          12.671,
+          12.931,
+          13.09,
+          13.32,
+          13.439,
+          13.679,
+          13.928,
+          14.078,
+          14.188,
+          14.407,
+          14.547,
+          15.026,
+          15.255,
+          15.355,
+          15.525,
+          15.784,
+          15.994,
+          16.602,
+          16.852,
+          16.941,
+          17.161,
+          17.58,
+          17.929,
+          18.139,
+          18.528,
+          18.827,
+          19.007,
+          19.206,
+          19.366,
+          19.536,
+          19.635,
+          19.765,
+          19.865,
+          20.024,
+          20.304,
+          20.483,
+          20.683,
+          20.922,
+          21.142,
+          21.421,
+          21.571,
+          21.82,
+          21.98,
+          22.309,
+          22.419,
+          22.569,
+          22.698,
+          22.868,
+          23.117,
+          23.267
+        ],
+        "tempoCandidatesBpm": [
+          {
+            "bpm": 69.9,
+            "corr": 0.167,
+            "phase": 0.318,
+            "fit": 0.164
+          },
+          {
+            "bpm": 176.9,
+            "corr": 0.157,
+            "phase": 0.176,
+            "fit": 0.331
+          },
+          {
+            "bpm": 167.0,
+            "corr": 0.155,
+            "phase": 0.176,
+            "fit": 0.309
+          },
+          {
+            "bpm": 139.9,
+            "corr": 0.155
+          },
+          {
+            "bpm": 150.3,
+            "corr": 0.151
+          }
+        ],
+        "rmsDb": -13.5,
+        "identification": "unknown; competing candidates",
+        "bpmNote": "unresolved (69.9/176.9/167)"
+      }
+    },
+    {
+      "id": "event-mini-documentary",
+      "name": "Event Mini-Documentary",
+      "sourceSample": {
+        "id": "AV13-03",
+        "file": "ssstik.io_1796920204864.mp4",
+        "durationSec": 73.3,
+        "fps": 30.0,
+        "sha256": "a9c2ff8c094cb4227021d4eaa0f40bf485b98b8edb1a1ae5e467c831866c5704"
+      },
+      "status": {
+        "research": "sample_studied",
+        "audioIdentity": "partial",
+        "implementation": "not_tested",
+        "styleApproval": "pending"
+      },
+      "structure": {
+        "hookSec": [
+          0,
+          2.75
+        ],
+        "revealSec": [
+          2.75,
+          11.0
+        ],
+        "arrivalsSec": [
+          11.0,
+          32.75
+        ],
+        "speechSec": [
+          32.75,
+          57.167
+        ],
+        "celebrationSec": [
+          57.167,
+          73.3
+        ],
+        "defaultDurationSec": [
+          45,
+          75
+        ],
+        "note": "Many detector candidates are within-shot motion, not hard cuts. Inspect at native fps before mapping. Do not force into a 15s montage."
+      },
+      "shotMap": [
+        {
+          "startSec": 0.0,
+          "endSec": 1.667,
+          "durationSec": 1.667,
+          "nearestOnsetSec": 0.08,
+          "offsetMs": -80,
+          "purpose": "Woman with bouquets / top announcement",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 1.667,
+          "endSec": 2.75,
+          "durationSec": 1.083,
+          "nearestOnsetSec": 1.716,
+          "offsetMs": -49,
+          "purpose": "Same scene, expression change",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 2.75,
+          "endSec": 4.167,
+          "durationSec": 1.417,
+          "nearestOnsetSec": 2.714,
+          "offsetMs": 36,
+          "purpose": "Paint/light streak transitional frame",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 4.167,
+          "endSec": 5.833,
+          "durationSec": 1.666,
+          "nearestOnsetSec": 4.001,
+          "offsetMs": 166,
+          "purpose": "Illuminated vehicle display trailer",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 5.833,
+          "endSec": 7.0,
+          "durationSec": 1.167,
+          "nearestOnsetSec": 5.837,
+          "offsetMs": -4,
+          "purpose": "Wheel macro",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 7.0,
+          "endSec": 8.083,
+          "durationSec": 1.083,
+          "nearestOnsetSec": 7.084,
+          "offsetMs": -84,
+          "purpose": "Trailer side exterior",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 8.083,
+          "endSec": 9.75,
+          "durationSec": 1.667,
+          "nearestOnsetSec": 8.042,
+          "offsetMs": 41,
+          "purpose": "Rear display reveal",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 9.75,
+          "endSec": 11.0,
+          "durationSec": 1.25,
+          "nearestOnsetSec": 9.648,
+          "offsetMs": 102,
+          "purpose": "Night driveway/car",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 11.0,
+          "endSec": 11.833,
+          "durationSec": 0.833,
+          "nearestOnsetSec": 10.885,
+          "offsetMs": 115,
+          "purpose": "People through car window",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 11.833,
+          "endSec": 12.417,
+          "durationSec": 0.584,
+          "nearestOnsetSec": 11.873,
+          "offsetMs": -40,
+          "purpose": "Same car view, motion candidate",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 12.417,
+          "endSec": 15.167,
+          "durationSec": 2.75,
+          "nearestOnsetSec": 12.292,
+          "offsetMs": 125,
+          "purpose": "Same car view, motion candidate",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 15.167,
+          "endSec": 18.583,
+          "durationSec": 3.416,
+          "nearestOnsetSec": 15.066,
+          "offsetMs": 101,
+          "purpose": "Car exterior arriving",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 18.583,
+          "endSec": 20.5,
+          "durationSec": 1.917,
+          "nearestOnsetSec": 18.588,
+          "offsetMs": -5,
+          "purpose": "Subject exits car",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 20.5,
+          "endSec": 21.5,
+          "durationSec": 1.0,
+          "nearestOnsetSec": 20.533,
+          "offsetMs": -33,
+          "purpose": "People waiting with flowers",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 21.5,
+          "endSec": 22.333,
+          "durationSec": 0.833,
+          "nearestOnsetSec": 21.401,
+          "offsetMs": 99,
+          "purpose": "Fast camera pan / blur",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 22.333,
+          "endSec": 22.833,
+          "durationSec": 0.5,
+          "nearestOnsetSec": 22.299,
+          "offsetMs": 34,
+          "purpose": "Gesture with arm raised",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 22.833,
+          "endSec": 25.0,
+          "durationSec": 2.167,
+          "nearestOnsetSec": 22.858,
+          "offsetMs": -25,
+          "purpose": "Greeting friends",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 25.0,
+          "endSec": 27.333,
+          "durationSec": 2.333,
+          "nearestOnsetSec": 25.033,
+          "offsetMs": -33,
+          "purpose": "Conversation with friend",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 27.333,
+          "endSec": 27.833,
+          "durationSec": 0.5,
+          "nearestOnsetSec": 27.378,
+          "offsetMs": -45,
+          "purpose": "Subject moves toward camera",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 27.833,
+          "endSec": 29.333,
+          "durationSec": 1.5,
+          "nearestOnsetSec": 27.757,
+          "offsetMs": 76,
+          "purpose": "Bouquet foreground movement",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 29.333,
+          "endSec": 29.833,
+          "durationSec": 0.5,
+          "nearestOnsetSec": 29.383,
+          "offsetMs": -50,
+          "purpose": "Close reaction",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 29.833,
+          "endSec": 30.167,
+          "durationSec": 0.334,
+          "nearestOnsetSec": 29.752,
+          "offsetMs": 81,
+          "purpose": "Close reaction candidate",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 30.167,
+          "endSec": 30.833,
+          "durationSec": 0.666,
+          "nearestOnsetSec": 30.112,
+          "offsetMs": 55,
+          "purpose": "Light flare / motion candidate",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 30.833,
+          "endSec": 31.167,
+          "durationSec": 0.334,
+          "nearestOnsetSec": 30.83,
+          "offsetMs": 3,
+          "purpose": "Wide illuminated trailer and subject",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 31.167,
+          "endSec": 31.667,
+          "durationSec": 0.5,
+          "nearestOnsetSec": 31.199,
+          "offsetMs": -32,
+          "purpose": "Wide trailer/subject reposition",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 31.667,
+          "endSec": 32.0,
+          "durationSec": 0.333,
+          "nearestOnsetSec": 31.738,
+          "offsetMs": -71,
+          "purpose": "Same wide candidate",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 32.0,
+          "endSec": 32.75,
+          "durationSec": 0.75,
+          "nearestOnsetSec": 31.927,
+          "offsetMs": 73,
+          "purpose": "Same wide candidate",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 32.75,
+          "endSec": 33.5,
+          "durationSec": 0.75,
+          "nearestOnsetSec": 32.776,
+          "offsetMs": -26,
+          "purpose": "Wide shot, spoken introduction cue",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 33.5,
+          "endSec": 36.083,
+          "durationSec": 2.583,
+          "nearestOnsetSec": 33.614,
+          "offsetMs": -114,
+          "purpose": "Front-facing speech by car",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 36.083,
+          "endSec": 37.0,
+          "durationSec": 0.917,
+          "nearestOnsetSec": 36.188,
+          "offsetMs": -105,
+          "purpose": "Side gesture / speech cutaway",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 37.0,
+          "endSec": 38.167,
+          "durationSec": 1.167,
+          "nearestOnsetSec": 37.006,
+          "offsetMs": -6,
+          "purpose": "Subject with phone / gesture",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 38.167,
+          "endSec": 40.167,
+          "durationSec": 2.0,
+          "nearestOnsetSec": 38.093,
+          "offsetMs": 74,
+          "purpose": "Subject holding bouquets",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 40.167,
+          "endSec": 41.5,
+          "durationSec": 1.333,
+          "nearestOnsetSec": 40.278,
+          "offsetMs": -111,
+          "purpose": "Front-facing speech by car",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 41.5,
+          "endSec": 43.417,
+          "durationSec": 1.917,
+          "nearestOnsetSec": 41.576,
+          "offsetMs": -76,
+          "purpose": "Trailer detail, narration continues",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 43.417,
+          "endSec": 45.583,
+          "durationSec": 2.166,
+          "nearestOnsetSec": 43.341,
+          "offsetMs": 76,
+          "purpose": "Rear view vehicle display",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 45.583,
+          "endSec": 46.917,
+          "durationSec": 1.334,
+          "nearestOnsetSec": 45.596,
+          "offsetMs": -13,
+          "purpose": "Wheel and balloon detail",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 46.917,
+          "endSec": 48.5,
+          "durationSec": 1.583,
+          "nearestOnsetSec": 46.983,
+          "offsetMs": -66,
+          "purpose": "Trailer signage",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 48.5,
+          "endSec": 50.167,
+          "durationSec": 1.667,
+          "nearestOnsetSec": 48.61,
+          "offsetMs": -110,
+          "purpose": "Grille macro",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 50.167,
+          "endSec": 57.167,
+          "durationSec": 7.0,
+          "nearestOnsetSec": 50.236,
+          "offsetMs": -69,
+          "purpose": "Front-facing speech, payoff",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 57.167,
+          "endSec": 58.5,
+          "durationSec": 1.333,
+          "nearestOnsetSec": 57.13,
+          "offsetMs": 37,
+          "purpose": "Wide subject with phone",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 58.5,
+          "endSec": 59.833,
+          "durationSec": 1.333,
+          "nearestOnsetSec": 58.597,
+          "offsetMs": -97,
+          "purpose": "Close subject and phone",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 59.833,
+          "endSec": 61.417,
+          "durationSec": 1.584,
+          "nearestOnsetSec": 59.844,
+          "offsetMs": -11,
+          "purpose": "Front car reveal through glass",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 61.417,
+          "endSec": 62.333,
+          "durationSec": 0.916,
+          "nearestOnsetSec": 61.48,
+          "offsetMs": -63,
+          "purpose": "Light-filled view of vehicle",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 62.333,
+          "endSec": 62.75,
+          "durationSec": 0.417,
+          "nearestOnsetSec": 62.388,
+          "offsetMs": -55,
+          "purpose": "Subject medium",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 62.75,
+          "endSec": 63.25,
+          "durationSec": 0.5,
+          "nearestOnsetSec": 62.747,
+          "offsetMs": 3,
+          "purpose": "Subject arms extended",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 63.25,
+          "endSec": 64.417,
+          "durationSec": 1.167,
+          "nearestOnsetSec": 63.296,
+          "offsetMs": -46,
+          "purpose": "Wide subject at trailer",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 64.417,
+          "endSec": 65.333,
+          "durationSec": 0.916,
+          "nearestOnsetSec": 64.404,
+          "offsetMs": 13,
+          "purpose": "Vehicle interior badge detail",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 65.333,
+          "endSec": 66.167,
+          "durationSec": 0.834,
+          "nearestOnsetSec": 65.371,
+          "offsetMs": -38,
+          "purpose": "Steering wheel detail",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 66.167,
+          "endSec": 66.833,
+          "durationSec": 0.666,
+          "nearestOnsetSec": 66.18,
+          "offsetMs": -13,
+          "purpose": "Hood/ribbon detail",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 66.833,
+          "endSec": 67.25,
+          "durationSec": 0.417,
+          "nearestOnsetSec": 66.748,
+          "offsetMs": 85,
+          "purpose": "Same hood detail candidate",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 67.25,
+          "endSec": 68.917,
+          "durationSec": 1.667,
+          "nearestOnsetSec": 67.307,
+          "offsetMs": -57,
+          "purpose": "Front hero car reveal",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 68.917,
+          "endSec": 70.0,
+          "durationSec": 1.083,
+          "nearestOnsetSec": 68.913,
+          "offsetMs": 4,
+          "purpose": "Wide exterior car",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 70.0,
+          "endSec": 70.5,
+          "durationSec": 0.5,
+          "nearestOnsetSec": 70.001,
+          "offsetMs": -1,
+          "purpose": "Same exterior framing candidate",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 70.5,
+          "endSec": 70.833,
+          "durationSec": 0.333,
+          "nearestOnsetSec": 70.54,
+          "offsetMs": -40,
+          "purpose": "Exterior, possible light effect",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 70.833,
+          "endSec": 73.3,
+          "durationSec": 2.467,
+          "nearestOnsetSec": 70.909,
+          "offsetMs": -76,
+          "purpose": "Subject in front of display / ending",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        }
+      ],
+      "text": {
+        "announcement": {
+          "anchor": {
+            "x": 0.5,
+            "yRange": [
+              0.23,
+              0.25
+            ]
+          }
+        },
+        "speechCaptions": {
+          "anchor": {
+            "x": 0.5,
+            "yRange": [
+              0.73,
+              0.78
+            ]
+          },
+          "lines": [
+            1,
+            2
+          ],
+          "fontRole": "small white sans, dark contrast edge",
+          "rule": "actual speech language/phrasing; no kinetic captions unless requested"
+        }
+      },
+      "camera": {
+        "transitions": "cuts + real camera motion; streak/flare only at corresponding narrative event",
+        "audio": "J/L cuts when evidence cutaways overlay continuous speech; dialogue not quantized to music"
+      },
+      "grade": {
+        "look": "night low-key, warm faces, cyan practical light, highlight rolloff; no crushed face; no generic flare overlay"
+      },
+      "music": {
+        "identification": "unknown (mixed speech/music)",
+        "tempoCandidatesBpm": [
+          167.0,
+          82.4
+        ],
+        "note": "Analyze per section. Align reveal/montage/closing accents; speech precedence in spoken middle. Search exact track per section."
+      },
+      "audioMap": {
+        "onsetsSec": [
+          0.08,
+          0.2,
+          0.339,
+          0.479,
+          0.748,
+          0.868,
+          1.157,
+          1.257,
+          1.397,
+          1.606,
+          1.716,
+          1.816,
+          2.005,
+          2.215,
+          2.335,
+          2.544,
+          2.714,
+          3.003,
+          3.103,
+          3.332,
+          3.462,
+          3.642,
+          3.811,
+          4.001,
+          4.35,
+          4.54,
+          4.709,
+          4.909,
+          5.078,
+          5.328,
+          5.677,
+          5.837,
+          6.166,
+          6.505,
+          6.735,
+          6.914,
+          7.084,
+          7.254,
+          7.613,
+          7.802,
+          8.042,
+          8.351,
+          8.531,
+          9.069,
+          9.648,
+          10.057,
+          10.187,
+          10.346,
+          10.526,
+          10.616,
+          10.706,
+          10.885,
+          11.205,
+          11.454,
+          11.624,
+          11.783,
+          11.873,
+          12.063,
+          12.202,
+          12.292,
+          12.711,
+          12.881,
+          13.06,
+          13.25,
+          13.469,
+          13.669,
+          13.789,
+          13.908,
+          14.188,
+          14.517,
+          14.796,
+          15.066,
+          15.415,
+          15.605,
+          15.834,
+          15.944,
+          16.113,
+          16.323,
+          16.502,
+          16.692,
+          16.872,
+          17.231,
+          17.42,
+          17.52,
+          17.78,
+          18.119,
+          18.288,
+          18.498,
+          18.588,
+          18.688,
+          18.847,
+          18.937,
+          19.047,
+          19.196,
+          19.406,
+          19.595,
+          19.765,
+          19.955,
+          20.134,
+          20.533,
+          20.673,
+          21.032,
+          21.212,
+          21.401,
+          21.761,
+          21.94,
+          22.12,
+          22.299,
+          22.459,
+          22.579,
+          22.728,
+          22.858,
+          22.988,
+          23.098,
+          23.227,
+          23.586,
+          23.766,
+          23.856,
+          23.946,
+          24.115,
+          24.305,
+          24.464,
+          24.674,
+          24.854,
+          25.033,
+          25.213,
+          25.392,
+          25.582,
+          25.751,
+          25.931,
+          26.141,
+          26.48,
+          26.669,
+          26.849,
+          27.029,
+          27.218,
+          27.378,
+          27.577,
+          27.757,
+          27.927,
+          28.116,
+          28.296,
+          28.475,
+          28.655,
+          28.834,
+          28.944,
+          29.054,
+          29.194,
+          29.383,
+          29.563,
+          29.752,
+          29.922,
+          30.112,
+          30.291,
+          30.471,
+          30.65,
+          30.83,
+          30.92,
+          31.02,
+          31.199,
+          31.379,
+          31.558,
+          31.738,
+          31.927,
+          32.287,
+          32.776,
+          32.935,
+          33.614,
+          33.723,
+          33.853,
+          33.993,
+          34.102,
+          34.212,
+          34.551,
+          34.681,
+          34.831,
+          35.19,
+          35.41,
+          35.549,
+          35.918,
+          36.188,
+          36.288,
+          36.477,
+          36.647,
+          37.006,
+          37.156,
+          37.375,
+          37.495,
+          37.734,
+          38.093,
+          38.263,
+          38.453,
+          38.622,
+          38.822,
+          39.181,
+          39.55,
+          39.66,
+          39.909,
+          40.278,
+          40.648,
+          40.857,
+          40.987,
+          41.356,
+          41.576,
+          41.715,
+          42.094,
+          42.444,
+          42.813,
+          43.052,
+          43.172,
+          43.341,
+          43.541,
+          43.711,
+          43.89,
+          43.99,
+          44.259,
+          44.429,
+          44.619,
+          44.888,
+          44.988,
+          45.157,
+          45.387,
+          45.596,
+          45.706,
+          46.075,
+          46.245,
+          46.434,
+          46.804,
+          46.983,
+          47.163,
+          47.332,
+          47.532,
+          47.831,
+          47.931,
+          48.051,
+          48.25,
+          48.61,
+          48.979,
+          49.148,
+          49.338,
+          49.458,
+          49.697,
+          49.877,
+          50.066,
+          50.236,
+          50.425,
+          50.785,
+          51.054,
+          51.144,
+          51.333,
+          51.513,
+          51.802,
+          52.241,
+          52.6,
+          52.89,
+          53.129,
+          53.329,
+          53.688,
+          53.858,
+          54.087,
+          54.247,
+          54.416,
+          54.676,
+          54.776,
+          55.145,
+          55.823,
+          56.063,
+          56.222,
+          56.382,
+          56.561,
+          56.751,
+          56.931,
+          57.13,
+          57.31,
+          57.429,
+          57.549,
+          57.689,
+          57.849,
+          57.948,
+          58.048,
+          58.218,
+          58.387,
+          58.597,
+          58.776,
+          58.946,
+          59.126,
+          59.475,
+          59.664,
+          59.844,
+          60.024,
+          60.213,
+          60.303,
+          60.423,
+          60.582,
+          60.762,
+          60.941,
+          61.131,
+          61.301,
+          61.48,
+          61.66,
+          61.839,
+          62.029,
+          62.219,
+          62.388,
+          62.548,
+          62.747,
+          62.937,
+          63.117,
+          63.296,
+          63.476,
+          63.655,
+          63.845,
+          64.024,
+          64.204,
+          64.404,
+          64.563,
+          64.743,
+          64.932,
+          65.102,
+          65.282,
+          65.371,
+          65.461,
+          65.651,
+          65.8,
+          66.01,
+          66.18,
+          66.369,
+          66.559,
+          66.748,
+          66.928,
+          67.098,
+          67.307,
+          67.457,
+          67.636,
+          67.836,
+          68.005,
+          68.185,
+          68.355,
+          68.554,
+          68.764,
+          68.913,
+          69.103,
+          69.283,
+          69.462,
+          69.642,
+          69.821,
+          70.001,
+          70.21,
+          70.37,
+          70.54,
+          70.739,
+          70.909,
+          71.088,
+          71.288,
+          71.478,
+          71.567,
+          71.817,
+          71.986,
+          72.206,
+          72.366
+        ],
+        "tempoCandidatesBpm": [
+          {
+            "bpm": 167.0,
+            "corr": 0.523,
+            "phase": 0.075,
+            "fit": 0.323
+          },
+          {
+            "bpm": 82.4,
+            "corr": 0.444,
+            "phase": 0.502,
+            "fit": 0.156
+          },
+          {
+            "bpm": 111.4,
+            "corr": 0.394,
+            "phase": 0.469,
+            "fit": 0.199
+          },
+          {
+            "bpm": 92.5,
+            "corr": 0.119
+          },
+          {
+            "bpm": 74.2,
+            "corr": 0.091
+          }
+        ],
+        "rmsDb": -18.5,
+        "identification": "unknown",
+        "bpmNote": "167/82.4 BPM candidates by section; unresolved"
+      }
+    }
+  ]
+}

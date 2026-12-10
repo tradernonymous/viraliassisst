@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "avs.music-cue-sheet/1",
+  "title": "AVS music cue sheet",
+  "description": "Selected sound identity/rights plus measured markers and their mapping to edit decisions. Unknown fields stay null - never invent a track, BPM or rights status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sound", "markers"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identification", "licenseStatus"],
+      "properties": {
+        "title": { "type": ["string", "null"] },
+        "artist": { "type": ["string", "null"] },
+        "versionOrRemix": { "type": ["string", "null"] },
+        "soundId": { "type": ["string", "null"] },
+        "soundUrl": { "type": ["string", "null"] },
+        "identification": { "enum": ["verified", "composition-match", "candidate", "unknown"] },
+        "identificationNote": { "type": ["string", "null"] },
+        "lookupDate": { "type": ["string", "null"] },
+        "licenseStatus": { "enum": ["licensed", "platform-allowed", "user-supplied", "music-free-master", "unverified"] },
+        "licenseNote": { "type": ["string", "null"] },
+        "waveformHash": { "type": ["string", "null"] },
+        "sourceStartSec": { "type": ["number", "null"] },
+        "sourceEndSec": { "type": ["number", "null"] },
+        "timelineOffsetSec": { "type": "number" },
+        "speedPolicy": { "type": ["string", "null"] },
+        "pitchPolicy": { "type": ["string", "null"] },
+        "tempoCandidatesBpm": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "kind": { "enum": ["music", "dialogue", "hybrid", "ambience", "silent"] }
+        }
+      }
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["timeSec", "type"],
+        "properties": {
+          "sample": { "type": ["integer", "null"] },
+          "timeSec": { "type": "number" },
+          "frame": { "type": ["integer", "null"] },
+          "type": { "enum": ["onset", "beat", "bar", "downbeat", "phrase-start", "phrase-end", "drop", "accent", "vocal-start", "vocal-end", "pause", "sfx-candidate"] },
+          "strength": { "type": ["number", "null"] },
+          "confidence": { "enum": ["measured", "estimated", "authored"] },
+          "sectionId": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "anchorMap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["referenceAnchorSec", "musicMarkerSec"],
+        "properties": {
+          "referenceAnchorSec": { "type": "number" },
+          "musicMarkerSec": { "type": "number" },
+          "intentionalOffbeat": { "type": "boolean" },
+          "note": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "sourceAudioDecisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["clipId", "policy"],
+        "properties": {
+          "clipId": { "type": "string" },
+          "policy": { "enum": ["keep", "mute", "duck", "focus", "ask"] },
+          "stemSeparable": { "type": ["boolean", "null"] }
+        }
+      }
+    }
+  }
+}

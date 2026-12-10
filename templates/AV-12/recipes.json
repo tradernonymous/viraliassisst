@@ -1,0 +1,1072 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-12",
+  "creator": "@ezekiel_fx",
+  "name": "Cinematic Discipline / Perseverance (Ezekiel FX)",
+  "researchStatus": {
+    "research": "sample_studied",
+    "audioIdentity": "partial",
+    "implementation": "not_tested",
+    "styleApproval": "pending"
+  },
+  "evidenceNote": "Sample-studied from 3 unique authorized uploads (AV12-01, AV12-02, AV12-04; AV12-03 duplicates AV12-02). Cut candidates are sampled-frame estimates (~83ms), not native-fps verified edit points. Exact fonts, LUTs, source retiming and most music identities remain unknown. No creator media is copied into production.",
+  "recipes": [
+    {
+      "id": "rapid-contrast",
+      "name": "Rapid Contrast",
+      "sourceSample": {
+        "id": "AV12-01",
+        "file": "ssstik.io_1796918829994.mp4",
+        "durationSec": 12.012,
+        "fps": 23.976,
+        "sha256": "bf6fbfa328ccb8b3756e91d717cac69636afd6a43a3ecfdbecbb0a80e1ed4c95"
+      },
+      "status": {
+        "research": "sample_studied",
+        "audioIdentity": "partial",
+        "implementation": "not_tested",
+        "styleApproval": "pending"
+      },
+      "structure": {
+        "setupSec": [
+          0,
+          4.167
+        ],
+        "pivotSec": 4.167,
+        "montageSec": [
+          4.167,
+          11.75
+        ],
+        "loopReturnSec": [
+          11.75,
+          12.012
+        ],
+        "shotRangeSec": {
+          "setup": [
+            0.83,
+            1.33
+          ],
+          "montage": [
+            0.25,
+            0.42
+          ]
+        }
+      },
+      "shotMap": [
+        {
+          "startSec": 0.0,
+          "endSec": 0.833,
+          "durationSec": 0.833,
+          "nearestOnsetSec": 0.11,
+          "offsetMs": -110,
+          "purpose": "Head bowed, mirror/close foreground",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 0.833,
+          "endSec": 1.833,
+          "durationSec": 1.0,
+          "nearestOnsetSec": 0.818,
+          "offsetMs": 15,
+          "purpose": "Dark rear desk silhouette",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 1.833,
+          "endSec": 2.833,
+          "durationSec": 1.0,
+          "nearestOnsetSec": 1.886,
+          "offsetMs": -53,
+          "purpose": "Medium chart with hand on head",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 2.833,
+          "endSec": 4.167,
+          "durationSec": 1.334,
+          "nearestOnsetSec": 2.794,
+          "offsetMs": 39,
+          "purpose": "Wide seated desk by window",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 4.167,
+          "endSec": 4.5,
+          "durationSec": 0.333,
+          "nearestOnsetSec": 4.18,
+          "offsetMs": -13,
+          "purpose": "Dark rear desk",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 4.5,
+          "endSec": 4.917,
+          "durationSec": 0.417,
+          "nearestOnsetSec": 4.49,
+          "offsetMs": 10,
+          "purpose": "Wide daylight workstation",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 4.917,
+          "endSec": 5.167,
+          "durationSec": 0.25,
+          "nearestOnsetSec": 4.949,
+          "offsetMs": -32,
+          "purpose": "Desk/hand detail",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 5.167,
+          "endSec": 5.583,
+          "durationSec": 0.416,
+          "nearestOnsetSec": 5.098,
+          "offsetMs": 69,
+          "purpose": "Dark wide desk with RGB PC",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 5.583,
+          "endSec": 6.0,
+          "durationSec": 0.417,
+          "nearestOnsetSec": 5.517,
+          "offsetMs": 66,
+          "purpose": "Closer profile in front of screen",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 6.0,
+          "endSec": 6.25,
+          "durationSec": 0.25,
+          "nearestOnsetSec": 6.006,
+          "offsetMs": -6,
+          "purpose": "Rear chair and hand to head",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 6.25,
+          "endSec": 6.583,
+          "durationSec": 0.333,
+          "nearestOnsetSec": 6.206,
+          "offsetMs": 44,
+          "purpose": "Wide window desk",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 6.583,
+          "endSec": 7.0,
+          "durationSec": 0.417,
+          "nearestOnsetSec": 6.545,
+          "offsetMs": 38,
+          "purpose": "Chart and writing detail",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 7.0,
+          "endSec": 7.25,
+          "durationSec": 0.25,
+          "nearestOnsetSec": 6.944,
+          "offsetMs": 56,
+          "purpose": "Side profile at screen",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 7.25,
+          "endSec": 7.583,
+          "durationSec": 0.333,
+          "nearestOnsetSec": 7.184,
+          "offsetMs": 66,
+          "purpose": "Wide stretch gesture",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 7.583,
+          "endSec": 8.0,
+          "durationSec": 0.417,
+          "nearestOnsetSec": 7.533,
+          "offsetMs": 50,
+          "purpose": "Rear elevated chart/keyboard",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 8.0,
+          "endSec": 8.25,
+          "durationSec": 0.25,
+          "nearestOnsetSec": 7.862,
+          "offsetMs": 138,
+          "purpose": "Wide seated desk",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 8.25,
+          "endSec": 8.667,
+          "durationSec": 0.417,
+          "nearestOnsetSec": 8.291,
+          "offsetMs": -41,
+          "purpose": "Hooded seated shot",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 8.667,
+          "endSec": 9.0,
+          "durationSec": 0.333,
+          "nearestOnsetSec": 8.58,
+          "offsetMs": 87,
+          "purpose": "Rear chart workstation",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 9.0,
+          "endSec": 9.333,
+          "durationSec": 0.333,
+          "nearestOnsetSec": 8.96,
+          "offsetMs": 40,
+          "purpose": "Hands/face detail",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 9.333,
+          "endSec": 9.667,
+          "durationSec": 0.334,
+          "nearestOnsetSec": 9.389,
+          "offsetMs": -56,
+          "purpose": "Wide reclined chair",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 9.667,
+          "endSec": 10.083,
+          "durationSec": 0.416,
+          "nearestOnsetSec": 9.688,
+          "offsetMs": -21,
+          "purpose": "Rear light chart",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 10.083,
+          "endSec": 10.333,
+          "durationSec": 0.25,
+          "nearestOnsetSec": 9.987,
+          "offsetMs": 96,
+          "purpose": "Hands at head",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 10.333,
+          "endSec": 10.667,
+          "durationSec": 0.334,
+          "nearestOnsetSec": 10.307,
+          "offsetMs": 26,
+          "purpose": "Side close chart",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 10.667,
+          "endSec": 11.083,
+          "durationSec": 0.416,
+          "nearestOnsetSec": 10.915,
+          "offsetMs": -248,
+          "purpose": "Standing lean toward chart",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 11.083,
+          "endSec": 11.75,
+          "durationSec": 0.667,
+          "nearestOnsetSec": 11.085,
+          "offsetMs": -2,
+          "purpose": "Wide chair pose",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 11.75,
+          "endSec": 12.012,
+          "durationSec": 0.262,
+          "nearestOnsetSec": 11.713,
+          "offsetMs": 37,
+          "purpose": "Return to bowed mirror composition (loop)",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        }
+      ],
+      "text": {
+        "anchor": {
+          "x": 0.5,
+          "y": 0.24
+        },
+        "widthFrac": 0.3,
+        "fontRole": "small white sans, regular/medium, lowercase",
+        "trialPxAt1080": [
+          26,
+          38
+        ],
+        "stroke": "compact dark outline/shadow",
+        "animation": "static hold across cuts",
+        "grouping": "emoji + short phrase; phrase changes at pivot"
+      },
+      "camera": {
+        "transitions": "hard cuts between real angles",
+        "retiming": "1.0x default; unknown in source",
+        "rule": "no whip/punch on every shot; modest crop only when needed"
+      },
+      "grade": {
+        "provenance": "proposed reconstruction starting point (not measured creator filter)",
+        "recipe": {
+          "contrast": [
+            1.05,
+            1.15
+          ],
+          "saturation": [
+            0.75,
+            0.9
+          ],
+          "shadows": "subtle cool; no crushed blacks"
+        },
+        "look": "low-key cool/muted with warm practical accent; preserve skin/chart text"
+      },
+      "music": {
+        "identification": "unknown",
+        "tempoCandidatesBpm": [
+          97.0
+        ],
+        "note": "Weak 97 BPM candidate; accelerated cut spacing is stronger evidence than a global beat grid. Place pivot on identified drop/phrase change; search original TikTok sound before locking."
+      },
+      "audioMap": {
+        "onsetsSec": [
+          0.11,
+          0.2,
+          0.289,
+          0.389,
+          0.509,
+          0.599,
+          0.818,
+          0.958,
+          1.127,
+          1.217,
+          1.317,
+          1.437,
+          1.576,
+          1.736,
+          1.886,
+          2.035,
+          2.195,
+          2.345,
+          2.654,
+          2.794,
+          2.963,
+          3.053,
+          3.273,
+          3.372,
+          3.572,
+          3.682,
+          3.881,
+          4.071,
+          4.18,
+          4.49,
+          4.61,
+          4.789,
+          4.949,
+          5.098,
+          5.408,
+          5.517,
+          5.717,
+          5.877,
+          6.006,
+          6.206,
+          6.316,
+          6.425,
+          6.545,
+          6.635,
+          6.824,
+          6.944,
+          7.184,
+          7.373,
+          7.533,
+          7.673,
+          7.862,
+          8.161,
+          8.291,
+          8.471,
+          8.58,
+          8.78,
+          8.96,
+          9.079,
+          9.229,
+          9.389,
+          9.568,
+          9.688,
+          9.788,
+          9.987,
+          10.197,
+          10.307,
+          10.915,
+          11.085,
+          11.254,
+          11.394,
+          11.584,
+          11.713,
+          11.843,
+          11.973
+        ],
+        "tempoCandidatesBpm": [
+          {
+            "bpm": 97.0,
+            "corr": 0.196,
+            "phase": 0.142,
+            "fit": 0.197
+          },
+          {
+            "bpm": 68.3,
+            "corr": 0.132,
+            "phase": 0.395,
+            "fit": 0.143
+          },
+          {
+            "bpm": 70.7,
+            "corr": 0.08,
+            "phase": 0.051,
+            "fit": 0.132
+          },
+          {
+            "bpm": 75.2,
+            "corr": 0.062
+          },
+          {
+            "bpm": 89.8,
+            "corr": 0.011
+          }
+        ],
+        "rmsDb": -6.0,
+        "identification": "unknown (see music note)",
+        "bpmNote": "candidate only; do not snap to 97 BPM without listening validation"
+      }
+    },
+    {
+      "id": "lyric-perseverance",
+      "name": "Lyric Perseverance",
+      "sourceSample": {
+        "id": "AV12-02",
+        "file": "ssstik.io_1796918863926.mp4",
+        "durationSec": 29.321,
+        "fps": 23.976,
+        "sha256": "df5b1226adee8168569433139a18968d93ccf9a9c115d30c0d9e873e111f9322"
+      },
+      "status": {
+        "research": "sample_studied",
+        "audioIdentity": "partial",
+        "implementation": "not_tested",
+        "styleApproval": "pending"
+      },
+      "structure": {
+        "openingSec": [
+          0,
+          2.25
+        ],
+        "bodySec": [
+          2.25,
+          28.333
+        ],
+        "shotRangeSec": [
+          1.0,
+          2.0
+        ],
+        "typicalHoldSec": 1.92,
+        "endReconnectsToOpening": true
+      },
+      "shotMap": [
+        {
+          "startSec": 0.0,
+          "endSec": 2.25,
+          "durationSec": 2.25,
+          "nearestOnsetSec": 0.02,
+          "offsetMs": -20,
+          "purpose": "Hooded trader, wide from doorway",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 2.25,
+          "endSec": 4.167,
+          "durationSec": 1.917,
+          "nearestOnsetSec": 2.275,
+          "offsetMs": -25,
+          "purpose": "Side seated at desk",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 4.167,
+          "endSec": 6.167,
+          "durationSec": 2.0,
+          "nearestOnsetSec": 4.21,
+          "offsetMs": -43,
+          "purpose": "Close chart and writing",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 6.167,
+          "endSec": 7.333,
+          "durationSec": 1.166,
+          "nearestOnsetSec": 6.146,
+          "offsetMs": 21,
+          "purpose": "Wide chair and window",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 7.333,
+          "endSec": 8.417,
+          "durationSec": 1.084,
+          "nearestOnsetSec": 7.453,
+          "offsetMs": -120,
+          "purpose": "Medium desk shot",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 8.417,
+          "endSec": 10.0,
+          "durationSec": 1.583,
+          "nearestOnsetSec": 8.441,
+          "offsetMs": -24,
+          "purpose": "Rear chair, hands gesturing",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 10.0,
+          "endSec": 11.917,
+          "durationSec": 1.917,
+          "nearestOnsetSec": 10.017,
+          "offsetMs": -17,
+          "purpose": "Wide workstation from side",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 11.917,
+          "endSec": 13.917,
+          "durationSec": 2.0,
+          "nearestOnsetSec": 11.953,
+          "offsetMs": -36,
+          "purpose": "Blue-lit wide scene",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 13.917,
+          "endSec": 15.083,
+          "durationSec": 1.166,
+          "nearestOnsetSec": 13.888,
+          "offsetMs": 29,
+          "purpose": "High angle chart and desk",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 15.083,
+          "endSec": 16.083,
+          "durationSec": 1.0,
+          "nearestOnsetSec": 15.126,
+          "offsetMs": -43,
+          "purpose": "Wide silhouette by window",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 16.083,
+          "endSec": 17.75,
+          "durationSec": 1.667,
+          "nearestOnsetSec": 16.073,
+          "offsetMs": 10,
+          "purpose": "Mid shot with phone",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 17.75,
+          "endSec": 19.667,
+          "durationSec": 1.917,
+          "nearestOnsetSec": 17.76,
+          "offsetMs": -10,
+          "purpose": "Side hand-to-head reaction",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 19.667,
+          "endSec": 21.583,
+          "durationSec": 1.916,
+          "nearestOnsetSec": 19.695,
+          "offsetMs": -28,
+          "purpose": "Close rear screen",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 21.583,
+          "endSec": 23.583,
+          "durationSec": 2.0,
+          "nearestOnsetSec": 21.631,
+          "offsetMs": -48,
+          "purpose": "Bowed mirror shot",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 23.583,
+          "endSec": 25.5,
+          "durationSec": 1.917,
+          "nearestOnsetSec": 23.566,
+          "offsetMs": 17,
+          "purpose": "Standing with laptop",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 25.5,
+          "endSec": 27.417,
+          "durationSec": 1.917,
+          "nearestOnsetSec": 25.502,
+          "offsetMs": -2,
+          "purpose": "Dark room silhouette",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 27.417,
+          "endSec": 28.333,
+          "durationSec": 0.916,
+          "nearestOnsetSec": 27.438,
+          "offsetMs": -21,
+          "purpose": "Blue-lit desk",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 28.333,
+          "endSec": 29.321,
+          "durationSec": 0.988,
+          "nearestOnsetSec": 28.405,
+          "offsetMs": -72,
+          "purpose": "Return to hooded opening framing",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        }
+      ],
+      "text": {
+        "anchor": {
+          "x": 0.5,
+          "y": 0.26
+        },
+        "fontRole": "small white sans with dark stroke/shadow",
+        "icon": "small red icon above phrase (opening icon differs)",
+        "grouping": "one/two short lines, phrase-synced",
+        "animation": "static per phrase; change with lyric/phrase, no karaoke"
+      },
+      "camera": {
+        "transitions": "hard cuts / cutaways following lyric phrases",
+        "retiming": "unknown; 1.0x default"
+      },
+      "grade": {
+        "provenance": "proposed per-shot rebalance",
+        "look": "cool-muted daylight and deep blue night variants; warm/orange practicals; rebalance per shot before brand grade"
+      },
+      "music": {
+        "identification": "Shakira - Waka Waka (This Time for Africa) — composition match by lyric evidence",
+        "officialRecording": "https://www.youtube.com/watch?v=pRpeEdMmmQ0",
+        "exactSoundIdRemixOffset": "unverified",
+        "tempoCandidatesBpm": [
+          125.3
+        ],
+        "note": "125.3 BPM candidate (period ~0.479s); many cuts ~1.92s = 4 periods. Do not declare exact BPM/downbeat phase until track version verified. For alternate licensed music, anchor to lyric/phrase/accent, not frozen seconds."
+      },
+      "audioMap": {
+        "onsetsSec": [
+          0.02,
+          0.718,
+          1.048,
+          1.327,
+          1.566,
+          2.275,
+          2.634,
+          2.764,
+          3.023,
+          3.133,
+          3.243,
+          3.502,
+          3.732,
+          3.991,
+          4.21,
+          4.51,
+          4.699,
+          4.839,
+          4.959,
+          5.178,
+          5.438,
+          5.667,
+          5.927,
+          6.146,
+          6.405,
+          6.515,
+          6.635,
+          6.775,
+          6.884,
+          7.114,
+          7.453,
+          7.603,
+          7.772,
+          8.082,
+          8.341,
+          8.441,
+          8.571,
+          8.68,
+          8.82,
+          8.91,
+          9.049,
+          9.299,
+          9.538,
+          10.017,
+          10.267,
+          10.386,
+          10.506,
+          10.746,
+          10.985,
+          11.244,
+          11.474,
+          11.733,
+          11.953,
+          12.202,
+          12.322,
+          12.442,
+          12.691,
+          12.811,
+          12.921,
+          13.18,
+          13.4,
+          13.659,
+          13.888,
+          14.018,
+          14.148,
+          14.377,
+          14.627,
+          14.746,
+          14.856,
+          15.126,
+          15.345,
+          15.465,
+          15.595,
+          15.824,
+          16.073,
+          16.193,
+          16.313,
+          16.552,
+          16.792,
+          17.041,
+          17.281,
+          17.52,
+          17.76,
+          18.009,
+          18.129,
+          18.249,
+          18.488,
+          18.727,
+          18.977,
+          19.206,
+          19.456,
+          19.695,
+          19.945,
+          20.044,
+          20.184,
+          20.424,
+          20.673,
+          20.912,
+          21.142,
+          21.391,
+          21.631,
+          21.88,
+          22.03,
+          22.12,
+          22.349,
+          22.599,
+          22.848,
+          23.088,
+          23.327,
+          23.566,
+          23.816,
+          24.055,
+          24.295,
+          24.534,
+          24.784,
+          25.023,
+          25.263,
+          25.502,
+          25.751,
+          25.861,
+          25.991,
+          26.111,
+          26.23,
+          26.47,
+          26.719,
+          26.949,
+          27.198,
+          27.438,
+          27.687,
+          27.787,
+          27.927,
+          28.166,
+          28.405,
+          28.655,
+          28.884,
+          29.134,
+          29.224
+        ],
+        "tempoCandidatesBpm": [
+          {
+            "bpm": 125.3,
+            "corr": 0.579,
+            "phase": 0.378,
+            "fit": 0.256
+          },
+          {
+            "bpm": 82.4,
+            "corr": 0.409,
+            "phase": 0.051,
+            "fit": 0.225
+          },
+          {
+            "bpm": 162.5,
+            "corr": -0.028,
+            "phase": 0.037,
+            "fit": 0.298
+          },
+          {
+            "bpm": 70.7,
+            "corr": -0.03
+          },
+          {
+            "bpm": 100.2,
+            "corr": -0.032
+          }
+        ],
+        "rmsDb": -13.8,
+        "identification": "Waka Waka composition (unverified remix/sound ID)",
+        "bpmNote": "125.3 BPM candidate; phase unverified"
+      }
+    },
+    {
+      "id": "before-after-proof",
+      "name": "Before/After Proof",
+      "sourceSample": {
+        "id": "AV12-04",
+        "file": "ssstik.io_1796918985115.mp4",
+        "durationSec": 7.466,
+        "fps": 23.976,
+        "sha256": "8e8fedc65f1167a0c51b00b11094d4ba3f81fe94b28e5fe2ea39c5772e52b8d4"
+      },
+      "status": {
+        "research": "sample_studied",
+        "audioIdentity": "partial",
+        "implementation": "not_tested",
+        "styleApproval": "pending"
+      },
+      "structure": {
+        "beforeSec": [
+          0,
+          3.25
+        ],
+        "pivotSec": 3.25,
+        "afterSec": [
+          3.25,
+          7.466
+        ],
+        "note": "0.667s/1.583s candidates are proof-strip overlay changes, not scene cuts"
+      },
+      "shotMap": [
+        {
+          "startSec": 0.0,
+          "endSec": 0.667,
+          "durationSec": 0.667,
+          "nearestOnsetSec": 0.06,
+          "offsetMs": -60,
+          "purpose": "Standing silhouette, year marker and proof strip",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 0.667,
+          "endSec": 1.583,
+          "durationSec": 0.916,
+          "nearestOnsetSec": 0.878,
+          "offsetMs": -211,
+          "purpose": "Same room / proof overlay change (not a cut)",
+          "eventType": "overlay-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 1.583,
+          "endSec": 3.25,
+          "durationSec": 1.667,
+          "nearestOnsetSec": 0.878,
+          "offsetMs": 705,
+          "purpose": "Same standing silhouette / number changes",
+          "eventType": "overlay-change-candidate",
+          "classification": "measured-candidate"
+        },
+        {
+          "startSec": 3.25,
+          "endSec": 7.466,
+          "durationSec": 4.216,
+          "nearestOnsetSec": 3.273,
+          "offsetMs": -23,
+          "purpose": "Night seated desk, red-blue lighting, year change",
+          "eventType": "shot-change-candidate",
+          "classification": "measured-candidate"
+        }
+      ],
+      "text": {
+        "header": {
+          "anchor": {
+            "x": 0.5,
+            "y": 0.15
+          },
+          "yRange": [
+            0.15,
+            0.18
+          ],
+          "lines": [
+            1,
+            2
+          ],
+          "fill": "white sans"
+        },
+        "proofStrip": {
+          "yRange": [
+            0.2,
+            0.28
+          ],
+          "fullWidth": true,
+          "fill": "light strip",
+          "numericType": "centered strong blue",
+          "mustBeTruthful": true
+        },
+        "yearMarker": {
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "fill": "white strong"
+        }
+      },
+      "camera": {
+        "transitions": "hard pivot cut at ~3.25s; stable holds within each state"
+      },
+      "grade": {
+        "provenance": "proposed reconstruction",
+        "look": "before: low-key neutral/cool; after: saturated warm + cool practical contrast. Saved brand grade across both, per-shot correction so contrast stays clear."
+      },
+      "music": {
+        "identification": "unknown",
+        "tempoCandidatesBpm": [
+          75.2,
+          150.3
+        ],
+        "note": "Half/double-time ambiguity. Lock pivot to a confirmed accent/drop near 3.273s onset, not an assumed track."
+      },
+      "audioMap": {
+        "onsetsSec": [
+          0.06,
+          0.878,
+          2.474,
+          3.123,
+          3.273,
+          3.442,
+          3.692,
+          3.781,
+          3.881,
+          4.071,
+          4.24,
+          4.35,
+          4.47,
+          4.59,
+          4.679,
+          4.869,
+          5.039,
+          5.158,
+          5.268,
+          5.468,
+          5.667,
+          5.797,
+          5.887,
+          6.066,
+          6.266,
+          6.465,
+          6.595,
+          6.685,
+          6.775,
+          6.864,
+          7.064,
+          7.263,
+          7.403
+        ],
+        "tempoCandidatesBpm": [
+          {
+            "bpm": 75.2,
+            "corr": 0.647,
+            "phase": 0.08,
+            "fit": 0.269
+          },
+          {
+            "bpm": 100.2,
+            "corr": 0.354,
+            "phase": 0.084,
+            "fit": 0.278
+          },
+          {
+            "bpm": 150.3,
+            "corr": 0.323,
+            "phase": 0.08,
+            "fit": 0.421
+          },
+          {
+            "bpm": 71.6,
+            "corr": 0.211
+          },
+          {
+            "bpm": 187.9,
+            "corr": 0.202
+          }
+        ],
+        "rmsDb": -14.7,
+        "identification": "unknown",
+        "bpmNote": "75.2/150.3 BPM candidates; unresolved"
+      }
+    }
+  ]
+}

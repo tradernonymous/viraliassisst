@@ -1,53 +1,101 @@
-# AV-13 - Relatable POV / High-Energy Reaction
+# AV-13 — Cinematic Lifestyle / Reaction / Event Documentary (Munah Rashid)
 
-Editing grammar for relatable scenarios, humor, reaction, unexpected contrast
-and fast educational punchlines. Faceless-friendly: hands, screen capture,
-object reactions, authorized clips or an existing brand mascot. Modes A, B, C.
+Reference creator: **@munahrashid**. Three **sample-studied** recipes
+(machine-readable maps in `recipes.json`): `setup-reaction-proof`,
+`lifestyle-montage`, `event-mini-documentary`. This replaces the former
+provisional POV direction entirely. There is no AV-14. Real user footage leads; never recreate people or generate
+generic luxury B-roll.
 
-**Status: PROVISIONAL.** Derived from a public-account reference brief; a
-timecoded playback study of at least 3 authorized clips per reference has not
-been completed. Treat hook, pace, music and transition profile as starting
-briefs and revise from recorded evidence before claiming fidelity. No creator
-media, audio, branding or voice is copied.
+**Status:** `research=sample_studied`, `audio_identity=partial`,
+`implementation=not_tested` until rendered previews pass review,
+`style_approval=pending`. Exact fonts, LUTs and music identities are
+**unverified**. Cut candidates are sampled-frame estimates; several
+AV13-03 candidates are within-shot motion, not hard cuts.
 
-## When it fits
+## Shared rules (all recipes)
 
-A recognizable situation with a twist or punchline. If the reaction would have
-to be staged to make sense, do not stage it - reframe the edit around the real
-moment.
+- Preserve meaningful setup/context long enough for the payoff to be
+  intelligible. Never fabricate news context, earnings or claims.
+- Reference text styling is protected from brand overrides; the saved
+  brand grade applies to footage, never to evidence/UI/text graphics.
+- Proof inserts come from actual supplied screenshots/recordings only;
+  mask personal identifiers only as requested.
+- No intro unless requested. Approved brand outro by default when a
+  design system is attached; reference mode without a brand adds zero
+  bookend frames and preserves the reference ending treatment.
 
-## Narrative grammar (proposed 20-30s arc)
+## AV-13A `setup-reaction-proof` (sample 20.767 s)
 
-1. **0-2s relatable POV:** immediate situation, short hook if enabled.
-2. **2-7s setup:** establish subject/action; trim dead air; focus the
-   relevant detail.
-3. **7-13s escalation:** motivated jump cuts, reaction insert, short
-   punch-in; music accent.
-4. **13-20s contrast:** freeze or split comparison only if useful; establish
-   meaning or failure honestly.
-5. **20-25s payoff:** punchline/lesson; music drop or brief silence; clean
-   exit or optional loop.
+- 0–4 s doorway/context; ~4–11.167 s podium/news context (only accurate,
+  authorized context). 11.167 s–end: reaction/desk, proof-screen insert,
+  alternate reaction, phone close-ups, transaction view, desk accent,
+  chart insert, final reaction. Payoff shots mostly .5–1.8 s (map in
+  `recipes.json`). ~16.17 s luminous/blur accent: reproduce only with a
+  short justified light/blur layer, never random effects.
+- Text: hook small white sans, two lines, x≈.50 y≈.17–.20. Payoff small
+  white outlined text/emoji x≈.50 y≈.73–.77. Large vertical evidence
+  insert centered, width ≈.68–.72, context still visible behind it.
+- Sound: context dialogue/meaningful sounds retained; music emphasis at
+  payoff only if the reference audio confirms it. Track unknown
+  (~103.7 BPM candidate, unverified). No fake news voice.
+- Grade: warm desk light, cool chart blues, natural skin, night contrast;
+  retain true evidence colors; no global saturation boost.
 
-## Look
+## AV-13B `lifestyle-montage` (sample 23.840 s)
 
-- Bright, readable, slightly punchy grade; keep screen captures legible.
-- Zoom targets the actual relevant object/person with a smooth settle; never
-  a blind center zoom.
-- Cuts: hard cuts and match cuts first; selective speed change only where it
-  adds comedy or clarity. Jump cuts follow narration beats (max ~6 per 10 s).
-- Type: optional phrase-based captions, brand tokens, no meme-caption walls.
-- 9:16: subject/action center, captions above the lower UI safe zone.
-- 16:9: subject one side, reaction or screen detail on the other.
+- 0–9.583 s establish place/person (ground/arrival, vehicle exit, walk,
+  architectural wide; shots ~2–3 s). 9.583–15.667 s dining detail/person.
+  15.667–23.84 s escalating vehicle/night-city shots (.7–1.6 s), final
+  landmark. Wide/medium/detail/cutaway variety from real footage.
+- Typography: small white serif-like text, center x=.50 y=.50, width
+  .25–.45, sparse short phrases, some shots intentionally text-free.
+  Trial 25–35 px at 1080 wide, refined against the reference crop. No
+  brand font substitution, no oversized captions, no word-by-word fill.
+- Movement: action match, vehicle movement, handheld motion from the
+  original footage; mainly cuts. Velocity changes only with mapped
+  action + music; avoid optical-interpolation artifacts.
+- Grade (trial, not an exact LUT): saturation .85–1.05, contrast
+  1.03–1.12, cool teal-blue exterior, warm amber interior, highlight
+  protection.
+- Music: unknown; competing weak 69.9/176.9/167 BPM candidates. Do not
+  pick arbitrarily — identify the track/phrase or use a licensed
+  replacement with similar editability.
 
-## Sound
+## AV-13C `event-mini-documentary` (sample 73.300 s)
 
-- BGM: licensed rhythmic instrumental ~115-150 BPM as a starting brief, or a
-  dialogue-led edit with no music. Duck music under important dialogue; brief
-  silence before the payoff is a feature. Selective comic/tactile SFX only
-  when motivated. -16 LUFS, -1.5 dBTP, 48 kHz.
+- 0–2.75 s human announcement hook → ~2.75 s streak/light transitional
+  accent → 4.17–11 s vehicle/trailer reveal (wide/close/macro) →
+  11–32.75 s arrivals/greetings/reactions → 32.75–57.17 s spoken story
+  with reaction/evidence cutaways (hold longer on the speaker) →
+  57.17–73.3 s celebration, interior details, final exterior/hero.
+  Full candidate map in `recipes.json`; inspect native fps per section.
+  Default 45–75 s; shorter only when complete meaning survives.
+- Text: opening centered white x≈.50 y≈.23–.25. Speech captions near
+  x≈.50 y≈.73–.78, small white sans with dark edge, 1–2 lines, actual
+  language/phrasing. No kinetic speech captions unless requested.
+  Intro/montage may carry no subtitles.
+- Light streak/flare and whip-like motion only at corresponding
+  narrative events; maintain action continuity. J/L cuts where evidence
+  overlays continuous speech; never quantize dialogue cuts to music.
+- Grade: night low-key, warm faces, cyan practicals, highlight rolloff;
+  no generic flare overlay, no crushed faces.
+- Audio: unknown mixed candidates (167/82.4 BPM). Separate music and
+  dialogue sections; speech takes precedence in the spoken middle;
+  preserve meaningful ambience.
 
 ## Anti-patterns
 
-Fabricated reaction context, misleading P&L/profit claims, unsafe behavior
-glorification, music masking the joke, caption walls, transition spam, zooms
-that miss the subject.
+Fake reaction/proof/earnings, unrelated news context, generated charts
+or people, forcing the documentary into a short montage, brand restyling
+of reference text, applying the creative grade to screenshots/UI,
+mandatory bookends without a design system in reference mode.
+
+## Skills
+
+Required: avs-handoff, avs-master-editor, avs-media-analysis, avs-reference,
+avs-reference-forensics, avs-text-fidelity, avs-beat-sync, avs-footage-editor,
+avs-color-grading, avs-audio-editor, avs-editor, avs-anti-slop, avs-qa.
+Conditional (per shot plan): avs-clipper, avs-semantic-selection,
+avs-shot-matching, avs-cinematography, avs-reframing, avs-velocity,
+avs-transitions, avs-caption-editor, avs-brand, avs-brand-memory,
+avs-bookends, avs-motion, avs-product-motion.

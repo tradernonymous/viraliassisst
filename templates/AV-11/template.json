@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-11",
   "name": "Minimalist Conceptual",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "B",
     "C"
@@ -44,5 +44,39 @@
     "minimal",
     "conceptual",
     "essay"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-narrative-editor",
+    "avs-footage-editor",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-motion",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "One idea per beat: statement -> image -> silence -> consequence; supplied footage if it communicates, else minimalist original geometry",
+      "Slow reveal or stable camera; at most two meaningful elements per beat; preserve negative space"
+    ],
+    "text": [
+      "One family / two sizes; small caps or restrained sentence text; 9:16 x=.5 y=.45-.55 (adjust per visual); 16:9 center/negative space",
+      "Hold >=2s, ~0.6s fade; no bounce/glitch/perpetual zoom"
+    ],
+    "audio": [
+      "Ambient sound or intentional silence; at most one motivated cue"
+    ],
+    "acceptance": [
+      "Test: source proof per claim, readability at distance, intentional silence retained (not filled with stock)"
+    ]
+  }
 }

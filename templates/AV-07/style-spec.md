@@ -32,3 +32,25 @@ Fake before/after, invented claims, unapproved CTA, dark-pattern urgency, hidden
 ## QA focus
 
 Claims supported by footage, CTA matches approved text, disclosures present.
+
+## V3 Director Specification (proposed starting preset)
+
+Provenance: current AVS editorial grammar updated per ViralAssist V3 handoff §17. These are proposed defaults for template mode, not measured creator studies. Reference mode overrides text style/positions with the measured reference fingerprint.
+
+### Shot plan
+- Real creator-style hook <=3s -> problem -> actual demo -> proof -> approved CTA only
+- Source-led montage; proof held long enough to read; disclosures kept visible
+
+### Type
+- Kinetic phrase captions 9:16 x=.5 y=.74-.80; product callouts in free space; 16:9 speaker/product split
+- Brand-compatible bold/clean type; exact approved CTA wording only
+
+### Sound
+- Natural speech master; subtle licensed bed or none; keep product sound
+
+### Skills
+- required: avs-handoff, avs-master-editor, avs-media-analysis, avs-semantic-selection, avs-hook-editor, avs-caption-editor, avs-audio-editor, avs-editor, avs-anti-slop, avs-qa
+- conditional: avs-product-motion, avs-motion, avs-brand, avs-brand-memory, avs-bookends
+
+### Acceptance
+- Test: claim/source map for every assertion, no fabricated testimonial/results/urgency

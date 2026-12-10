@@ -30,3 +30,25 @@ Unsourced facts, AI-invented archives presented as real, sensational editing tha
 ## QA focus
 
 Sources recorded per fact, illustration labeled, archive rights recorded.
+
+## V3 Director Specification (proposed starting preset)
+
+Provenance: current AVS editorial grammar updated per ViralAssist V3 handoff §17. These are proposed defaults for template mode, not measured creator studies. Reference mode overrides text style/positions with the measured reference fingerprint.
+
+### Shot plan
+- Question -> evidence -> complication -> synthesis; establishing + evidence holds; deliberate J/L cuts
+- Separate authentic evidence from illustration/reconstruction (label); parallax on stills only if it supports narrative
+
+### Type
+- Restrained editorial serif/sans; portrait proof central + caption lane y=.76-.82; source line in readable region; 16:9 separate lanes
+- Fades/masked reveal, not forced kinetic type
+
+### Sound
+- Music/ambience supports narrative, never masks speech; natural speech preserved
+
+### Skills
+- required: avs-handoff, avs-master-editor, avs-media-analysis, avs-narrative-editor, avs-footage-editor, avs-color-grading, avs-audio-editor, avs-editor, avs-anti-slop, avs-qa
+- conditional: avs-motion, avs-caption-editor, avs-brand, avs-brand-memory, avs-bookends
+
+### Acceptance
+- Test: factual source ledger + rights per visual, evidence hold durations, archival integrity preserved

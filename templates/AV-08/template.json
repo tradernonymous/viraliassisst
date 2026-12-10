@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "AV-08",
   "name": "Premium Product Cinematic",
-  "revision": 1,
+  "revision": 2,
   "modes": [
     "B",
     "C"
@@ -45,5 +45,42 @@
     "product",
     "premium",
     "launch"
-  ]
+  ],
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-cinematography",
+    "avs-product-motion",
+    "avs-beat-sync",
+    "avs-color-grading",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-motion",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends"
+  ],
+  "director": {
+    "provenance": "proposed-default (V3 §17, not sample-studied)",
+    "shotPlan": [
+      "Hero -> macro -> actual use -> hero -> product name/approved logo",
+      "Shotcraft shot cards (real page/device/product, controlled camera, beat sync, sound design) mapped into canonical edit.json",
+      "Slow push/reveal, focus, macro detail, shared-element match; no random spin"
+    ],
+    "text": [
+      "Elegant display, one short statement; 9:16 x=.5 y=.22-.28; 16:9 title in negative space; title hold >=1.5s; subtle fade/mask",
+      "Cap height ~.03-.05 width; protect product colors from creative LUT"
+    ],
+    "audio": [
+      "Music chosen before action slots when music-led; one authorized bed; material SFX only"
+    ],
+    "acceptance": [
+      "Test: every advertised recipe path renders locally (Shotcraft/Remotion only if license+runtime verified; HyperFrames/native fallback), product color preserved"
+    ]
+  }
 }

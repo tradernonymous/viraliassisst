@@ -35,3 +35,24 @@ Unsupported event assumptions, HUD cropped, speed-ramping the decisive action, i
 ## QA focus
 
 HUD/scoreboard inside frame, event boundaries verified (markers, OCR, audio), no invented events.
+
+## V3 Director Specification (proposed starting preset)
+
+Provenance: current AVS editorial grammar updated per ViralAssist V3 handoff §17. These are proposed defaults for template mode, not measured creator studies. Reference mode overrides text style/positions with the measured reference fingerprint.
+
+### Shot plan
+- ~2s context baseline -> decisive moment -> reaction; optional labeled replay (normally <=1.5s slow-mo only if source supports)
+- Never crop scoreboard/minimap/HUD to fill portrait; tracked reaction inset or full-width letterbox when required
+
+### Type
+- Sparse true event label near free upper region x=.5 y=.12-.20 only if factual; captions in lower lane adjusted for HUD
+
+### Sound
+- Preserve original action/event audio; music optional; no fake crowd/scores
+
+### Skills
+- required: avs-handoff, avs-master-editor, avs-media-analysis, avs-semantic-selection, avs-reframing, avs-audio-editor, avs-editor, avs-anti-slop, avs-qa
+- conditional: avs-motion, avs-beat-sync, avs-caption-editor, avs-brand-memory
+
+### Acceptance
+- Test: VFR gameplay timing, HUD geometry preserved, silent-source flagged uncertain

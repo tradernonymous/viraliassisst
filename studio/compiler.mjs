@@ -149,6 +149,30 @@ export function resolveProduction(values, ctx = {}) {
   setIfAuto("music", "none", "No licensed music is bundled; the agent may propose a licensed track for approval.");
   setIfAuto("sfx", "minimal", "Minimal, motivated sound effects only.");
   setIfAuto("language", "auto", "The agent resolves the language from ASR output; the original language is preserved.");
+  // V3 dimensions: operation (clip/edit) and treatment (template/reference/neutral)
+  // are independent of the legacy mode picker. Auto derives from mode/templateSource
+  // with the derivation recorded; explicit choices are never substituted.
+  setIfAuto("operation", values.mode === "auto-clipper" ? "clip" : "edit",
+    values.mode === "auto-clipper" ? "Auto Clipper mode means clip: find the best moments." : "Editor modes mean edit: finish the selected media.");
+  setIfAuto("treatment", values.templateSource === "reference-first" ? "reference" : "template",
+    values.templateSource === "reference-first"
+      ? "Reference-first source: treatment follows the measured reference style exactly."
+      : "Template source: treatment follows the selected template grammar (reference evidence may inform it, typography stays template/reference-measured).");
+  // Recipe (AV-12/AV-13 measured recipes). Explicit recipes must belong to the
+  // resolved template; auto takes the template's first recipe as default.
+  const recipeIds = tpl.recipes || [];
+  if (values.recipe && values.recipe !== "auto") {
+    if (!recipeIds.includes(values.recipe)) {
+      throw Object.assign(new Error(`Recipe "${values.recipe}" does not belong to template ${tpl.id}; available: ${recipeIds.join(", ") || "none"}`), { code: 3, field: "recipe" });
+    }
+    reasons.recipe = "Explicit recipe choice preserved.";
+  } else {
+    resolved.recipe = recipeIds[0] || "none";
+    auto.push("recipe");
+    reasons.recipe = recipeIds.length
+      ? `Template ${tpl.id} default recipe "${recipeIds[0]}" (options: ${recipeIds.join(", ")} in recipes.json).`
+      : "Template has no measured recipes; recipe is none.";
+  }
 
   return { resolved, auto, reasons };
 }
@@ -167,12 +191,18 @@ export function validateProduction(values) {
         const tested = tpl.formats.filter(f => f.tested).map(f => f.id);
         if (!tested.includes(values.aspect)) errors.push({ field: "aspect", message: `${tpl.id} does not test ${values.aspect}` });
       }
+      if (values.recipe && values.recipe !== "auto" && !(tpl.recipes || []).includes(values.recipe)) {
+        errors.push({ field: "recipe", message: `recipe "${values.recipe}" does not belong to ${tpl.id}; available: ${(tpl.recipes || []).join(", ") || "none"}` });
+      }
     } catch (e) {
       errors.push({ field: "template", message: e.message });
     }
   }
   if (values.templateSource !== "builtin" && !String(values.reference || "").trim()) {
     errors.push({ field: "reference", message: "a reference URL or path is required for reference modes" });
+  }
+  if (values.treatment === "reference" && !String(values.reference || "").trim()) {
+    errors.push({ field: "reference", message: "reference treatment requires a reference URL or path" });
   }
   if (values.brandSource !== "neutral" && values.brandSource !== "saved" && !String(values.brandValue || "").trim()) {
     errors.push({ field: "brandValue", message: "brand location is required for this brand source" });
@@ -193,7 +223,8 @@ export function groupProduction(values, sources = []) {
       mode: values.mode, platform: values.platform, aspect: values.aspect,
       duration: values.duration, durationCustom: values.durationCustom,
       count: values.count, countCustom: values.countCustom,
-      objective: values.objective
+      objective: values.objective,
+      operation: values.operation, treatment: values.treatment, recipe: values.recipe
     },
     template: { template: values.template, templateSource: values.templateSource, reference: values.reference || "" },
     creative: {
@@ -312,7 +343,7 @@ export function compileHandoff(project, inputValues, ctx = {}) {
     reasons,
     policy: {
       delegation: "auto choices are resolved by the agent from evidence; explicit choices are never substituted",
-      precedence: "user explicit > brand > template grammar > reference > agent"
+      precedence: "explicit chat > approved project choices > mode policy (template: signature grammar + relevant brand assets; reference: measured reference typography/style) > saved brand memory (grade/assets/outro only, never reference typography) > recipe defaults > agent decisions; safety/licensing/technical constraints always win"
     },
     compiler: { name: "avs-handoff", version: COMPILER_VERSION },
     digest: null
@@ -426,6 +457,7 @@ function buildPrompt(project, production, tpl, brandLock, reference) {
     `**Brand** ${brandLock.brandId} (lock ${String(brandLock.lockDigest).slice(0, 19)}…) · **Resources** ${r.resources}`,
     "",
     "## Read order",
+    "0. `skills/avs-master-editor/SKILL.md` - canonical stage routing (read first, then only the stage skills your plan needs).",
     "1. `production.json` - requested vs resolved values, `auto` delegation and reasons.",
     "2. `media-manifest.json` - source paths and fingerprints; never modify these files.",
     "3. `template-contract.json` and `style-spec.md` - this template only.",
@@ -448,10 +480,13 @@ function buildPrompt(project, production, tpl, brandLock, reference) {
     "- Do not promise virality or commercial-editor parity.",
     "- If source audio intent is ambiguous (meaningful speech vs music-led), ask which audio to preserve or mute with timestamps instead of guessing; record the question in `resolved-production.json` under `questions`.",
     "- Music rights are mandatory: only licensed/user-supplied BGM; never rip platform tracks.",
+    "- Reference typography is protected: match the measured reference text style exactly; brand memory applies only grade/assets/outro, never reference fonts.",
+    "- Preview/reference media is never production footage. Footage comes only from the project's own authorized sources.",
+    "- No brand intro unless requested; approved brand outro by default when a design system is attached; reference mode without a brand adds no bookends.",
     "",
     "## Resolved summary",
     "```json",
-    JSON.stringify({ template: tpl.id, aspect: r.aspect, mode: r.mode, duration: r.duration, count: r.count, objective: r.objective, timing: r.timing, captions: r.captions, reframing: r.reframing, grading: r.grading, audioSource: r.audioSource }, null, 2),
+    JSON.stringify({ template: tpl.id, aspect: r.aspect, mode: r.mode, operation: r.operation, treatment: r.treatment, recipe: r.recipe, duration: r.duration, count: r.count, objective: r.objective, timing: r.timing, captions: r.captions, reframing: r.reframing, grading: r.grading, audioSource: r.audioSource }, null, 2),
     "```",
     "",
     reference.status === "none" ? "No reference video." : `Reference: ${reference.status} (${reference.sourceValue || "local file"}).`,

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "avs.text-style/1",
+  "title": "AVS measured text style fingerprint",
+  "description": "Per-recipe/reference typography: normalized anchor, bounds, font candidate + confidence, weight, cap height, spacing, case, stroke/shadow/fill, grouping, cue timing and animation. Estimates stay estimates - never present a guessed font as exact.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "anchor"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "anchor": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "yRange": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "safeRect": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" }, "y": { "type": "number" },
+        "width": { "type": "number" }, "height": { "type": "number" }
+      }
+    },
+    "widthFrac": { "type": ["number", "null"] },
+    "font": {
+      "type": "object",
+      "properties": {
+        "familyCandidate": { "type": ["string", "null"] },
+        "fontFileHash": { "type": ["string", "null"] },
+        "confidence": { "enum": ["measured", "estimated", "unknown"] },
+        "role": { "type": ["string", "null"] }
+      }
+    },
+    "weight": { "type": ["string", "null"] },
+    "capHeightFrac": { "type": ["number", "null"] },
+    "trialPxAt1080": { "type": "array", "items": { "type": "number" } },
+    "lineHeight": { "type": ["number", "null"] },
+    "letterSpacing": { "type": ["number", "null"] },
+    "case": { "enum": ["as-authored", "lowercase", "uppercase", "title"] },
+    "fill": { "type": ["string", "null"] },
+    "stroke": { "type": ["string", "null"] },
+    "shadow": { "type": ["string", "null"] },
+    "background": { "type": ["string", "null"] },
+    "alignment": { "enum": ["left", "center", "right"] },
+    "icon": { "type": ["string", "null"] },
+    "grouping": { "type": ["string", "null"] },
+    "lines": { "type": ["integer", "null"] },
+    "animation": {
+      "type": "object",
+      "properties": {
+        "entranceFrames": { "type": ["integer", "null"] },
+        "hold": { "enum": ["static", "phrase-synced", "word-fill"] },
+        "exitFrames": { "type": ["integer", "null"] },
+        "easing": { "type": ["string", "null"] }
+      }
+    },
+    "brandOverride": { "const": false }
+  }
+}

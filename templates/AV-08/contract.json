@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-08",
+  "modes": [
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "product hero",
+    "macro details",
+    "controlled pacing",
+    "elegant type",
+    "precise sound design",
+    "facts preserved"
+  ],
+  "prohibitedTreatments": [
+    "inventing product features",
+    "distorting product appearance",
+    "busy overlays"
+  ],
+  "assetRoles": [
+    "hero",
+    "macro",
+    "detail",
+    "logo",
+    "music",
+    "sfx"
+  ],
+  "timingConstraints": {
+    "heroHoldSec": 2,
+    "shotMinSec": 1.2,
+    "titleHoldSec": 1.5
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

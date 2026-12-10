@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-06",
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "chronology or coherent visual arc",
+    "natural or filmic grading",
+    "motivated transitions",
+    "beat-matched montage",
+    "ambient audio",
+    "restrained typography"
+  ],
+  "prohibitedTreatments": [
+    "random shot order",
+    "heavy captions covering the scene",
+    "stock-looking fabricated moments"
+  ],
+  "assetRoles": [
+    "b-roll",
+    "establishing",
+    "detail",
+    "ambient-audio",
+    "music"
+  ],
+  "timingConstraints": {
+    "minShotSec": 0.8,
+    "maxShotSec": 6,
+    "titleHoldSec": 2
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

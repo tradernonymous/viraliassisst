@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-04 High-Energy Entertainment · 16:9</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .event { position: absolute; left: 4%; top: 10%; width: 56%; bottom: 16%; border-radius: 1.2vw; }
+  .event .action { position: absolute; left: 8%; right: 8%; top: 22%; height: 52%; border-radius: 0.8vw; background: linear-gradient(140deg, #2f2f38, #1d1d23); border: 1px solid rgba(255,255,255,0.14); }
+  .event .action::after { content: "DECISIVE ACTION"; position: absolute; inset: auto 0 8% 0; text-align: center; font: 700 0.9vw var(--avs-mono); letter-spacing: 0.18em; color: rgba(255,255,255,0.55); }
+  .reaction { position: absolute; right: 4%; top: 10%; width: 32%; height: 42%; border-radius: 1.2vw; }
+  .reaction .face { position: absolute; left: 50%; top: 20%; width: 34%; aspect-ratio: 1; margin-left: -17%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4a4a55, #26262d 70%); border: 1px solid rgba(255,255,255,0.16); }
+  .reaction .body { position: absolute; left: 26%; right: 26%; bottom: 0; height: 30%; border-radius: 50% 50% 0 0 / 30% 30% 0 0; background: #2c2c34; }
+  .counter { position: absolute; right: 4%; bottom: 18%; width: 32%; }
+  .counter b { display: block; font-weight: 900; font-size: 5vw; line-height: 0.9; letter-spacing: -0.04em; }
+  .counter small { font: 700 0.9vw var(--avs-mono); letter-spacing: 0.25em; color: var(--avs-accent); }
+  .tally { position: absolute; left: 4%; right: 4%; bottom: 10%; display: flex; gap: 1%; }
+  .tally i { flex: 1; height: 1vh; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; }
+  .tally i b { display: block; height: 100%; background: var(--avs-accent); }
+  .foot { position: absolute; left: 4%; bottom: 3%; }
+  .foot .caption { font-size: 1.5vw; }
+  .sfx { position: absolute; right: 6%; top: 26%; font-weight: 900; font-size: 1.6vw; color: var(--avs-accent); transform: rotate(-5deg); animation: popIn 0.4s var(--avs-ease) both; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-04-16x9" data-start="0" data-width="1920" data-height="1080" data-duration="6">
+  <div class="grid-bg"></div>
+  <div class="glow" style="right:-10%; top:20%"></div>
+  <div class="vignette"></div>
+
+  <div class="plate event anim-fade-up"><div class="action"></div></div>
+  <div class="plate reaction anim-fade-up d2"><div class="face"></div><div class="body"></div></div>
+
+  <div class="counter anim-mask d2"><small>ATTEMPT</small><b>03</b></div>
+  <div class="sfx anim-pop d3">impact!</div>
+
+  <div class="tally">
+    <i><b style="width: 62%"></b></i><i><b style="width: 38%"></b></i><i><b style="width: 84%"></b></i><i><b style="width: 47%"></b></i><i><b style="width: 71%"></b></i>
+  </div>
+  <div class="foot"><div class="caption anim-pop d2">real stakes, readable action, <em>motivated</em> sound</div></div>
+</div>
+</body>
+</html>

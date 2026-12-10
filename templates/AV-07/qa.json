@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-07",
+  "hardChecks": [
+    "claims supported by footage",
+    "CTA matches approved text",
+    "disclosures present"
+  ],
+  "forbiddenTreatments": [
+    "fabricated results or testimonials",
+    "unapproved CTA wording",
+    "fake before/after"
+  ],
+  "subjectiveChecks": [
+    "pacing",
+    "visual hierarchy",
+    "hook and payoff",
+    "style fidelity"
+  ],
+  "previews": {
+    "required": [
+      "9x16",
+      "16x9"
+    ],
+    "optional": [
+      "1x1",
+      "4x5"
+    ]
+  }
+}

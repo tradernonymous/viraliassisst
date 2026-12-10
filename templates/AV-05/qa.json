@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-05",
+  "hardChecks": [
+    "HUD/scoreboard inside frame",
+    "event boundaries verified from markers or OCR",
+    "no invented events"
+  ],
+  "forbiddenTreatments": [
+    "unsupported event assumptions",
+    "cropping the HUD or scoreboard",
+    "speed-ramping the decisive moment"
+  ],
+  "subjectiveChecks": [
+    "pacing",
+    "visual hierarchy",
+    "hook and payoff",
+    "style fidelity"
+  ],
+  "previews": {
+    "required": [
+      "9x16",
+      "16x9"
+    ],
+    "optional": [
+      "1x1",
+      "4x5"
+    ]
+  }
+}

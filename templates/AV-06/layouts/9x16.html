@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-06 Cinematic Lifestyle · 9:16</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .scene { position: absolute; inset: 0;
+    background:
+      radial-gradient(80% 50% at 50% 20%, color-mix(in srgb, var(--avs-accent) 18%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, #1a1a21 0%, #0d0d11 55%, #17171d 100%); }
+  .horizon { position: absolute; left: 0; right: 0; top: 52%; height: 1px; background: rgba(255,255,255,0.18); }
+  .sun { position: absolute; left: 50%; top: 34%; width: 22%; aspect-ratio: 1; margin-left: -11%; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--avs-accent) 55%, #fff 10%) 0%, transparent 70%); filter: blur(2px); animation: fadeIn 1.2s ease both; }
+  .mount { position: absolute; bottom: 26%; width: 40%; height: 16%; background: #121216; border-radius: 50% 50% 0 0; opacity: 0.9; }
+  .title { position: absolute; left: 8%; bottom: 16%; }
+  .title .kicker { font-size: 1.4vw; }
+  .title h1 { margin: 2vh 0 0; font-weight: 300; font-size: 7.2vw; line-height: 1; letter-spacing: 0.02em; }
+  .title p { margin: 2vh 0 0; color: var(--avs-muted); font-size: 1.6vw; letter-spacing: 0.18em; text-transform: uppercase; }
+  .bars { position: absolute; left: 0; right: 0; height: 6%; background: #000; }
+  .bars.top { top: 0; } .bars.bottom { bottom: 0; }
+  .tc { position: absolute; right: 8%; top: 8%; font: 600 1.2vw var(--avs-mono); color: var(--avs-muted); letter-spacing: 0.12em; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-06-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="6">
+  <div class="scene anim-fade-in">
+    <div class="sun"></div>
+    <div class="mount" style="left: 4%"></div>
+    <div class="mount" style="right: 2%; height: 12%; opacity: 0.7"></div>
+    <div class="horizon"></div>
+  </div>
+  <div class="bars top"></div><div class="bars bottom"></div>
+  <div class="tc anim-fade-in d2">AV-06 · 9:16 · 00:06</div>
+  <div class="title">
+    <div class="kicker anim-fade-in d1">cinematic lifestyle</div>
+    <h1 class="anim-mask d2">Slow is a<br>choice.</h1>
+    <p class="anim-fade-up d3">chronology · filmic grade · ambient bed</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-05 Gameplay & Event Highlights · 16:9</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .game { position: absolute; left: 4%; right: 4%; top: 8%; bottom: 18%; border-radius: 1vw; }
+  .game .hud-top { position: absolute; left: 3%; right: 3%; top: 4%; display: flex; justify-content: space-between; font: 700 0.9vw var(--avs-mono); color: rgba(255,255,255,0.6); letter-spacing: 0.1em; }
+  .game .score { position: absolute; right: 3%; top: 12%; font-weight: 900; font-size: 2vw; color: var(--avs-accent); }
+  .game .crosshair { position: absolute; left: 50%; top: 48%; width: 2.4vw; aspect-ratio: 1; margin: -1.2vw 0 0 -1.2vw; border: 2px solid var(--avs-accent); border-radius: 50%; }
+  .game .crosshair::before, .game .crosshair::after { content: ""; position: absolute; background: var(--avs-accent); }
+  .game .crosshair::before { left: 50%; top: -0.8vw; width: 2px; height: 2.2vw; transform: translateX(-50%); }
+  .game .crosshair::after { top: 50%; left: -0.8vw; height: 2px; width: 2.2vw; transform: translateY(-50%); }
+  .reaction { position: absolute; right: 6%; bottom: 22%; width: 18%; aspect-ratio: 16/10; border-radius: 0.8vw; }
+  .reaction .face { position: absolute; left: 50%; top: 18%; width: 40%; aspect-ratio: 1; margin-left: -20%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4a4a55, #26262d 70%); }
+  .reaction .body { position: absolute; left: 28%; right: 28%; bottom: 0; height: 32%; border-radius: 50% 50% 0 0 / 30% 30% 0 0; background: #2c2c34; }
+  .replay { position: absolute; left: 6%; bottom: 22%; display: flex; align-items: center; gap: 0.6em; font: 700 0.9vw var(--avs-mono); color: var(--avs-accent); letter-spacing: 0.18em; }
+  .replay::before { content: ""; width: 0.5vw; height: 0.5vw; border-radius: 50%; background: var(--avs-accent); animation: popIn 0.5s var(--avs-ease) both; }
+  .foot { position: absolute; left: 4%; right: 4%; bottom: 8%; }
+  .foot .caption { font-size: 1.4vw; }
+  .chip-top { position: absolute; left: 4%; top: 2.5%; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-05-16x9" data-start="0" data-width="1920" data-height="1080" data-duration="6">
+  <div class="grid-bg"></div>
+  <div class="glow" style="right:15%; top:10%"></div>
+  <div class="vignette"></div>
+
+  <div class="plate game anim-fade-in">
+    <div class="hud-top"><span>HUD · protected</span><span>02:41</span><span>MAP · visible</span></div>
+    <div class="score anim-pop d2">14 – 9</div>
+    <div class="crosshair anim-pop d2"></div>
+  </div>
+
+  <div class="plate reaction anim-fade-up d3"><div class="face"></div><div class="body"></div></div>
+  <div class="replay anim-fade-in d3">replay · labeled</div>
+  <div class="chip-top chip anim-fade-in d1">AV-05 · 16:9</div>
+  <div class="foot"><div class="caption anim-pop d2">speed only on traversal - never on the <em>decisive moment</em></div></div>
+</div>
+</body>
+</html>

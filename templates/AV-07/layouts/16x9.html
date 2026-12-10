@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-07 Viral UGC & Direct Response · 16:9</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .presenter { position: absolute; left: 4%; top: 10%; width: 42%; bottom: 16%; border-radius: 1.2vw; }
+  .presenter .face { position: absolute; left: 50%; top: 18%; width: 22%; aspect-ratio: 1; margin-left: -11%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4a4a55, #26262d 70%); border: 1px solid rgba(255,255,255,0.16); }
+  .presenter .body { position: absolute; left: 28%; right: 28%; bottom: 0; height: 32%; border-radius: 50% 50% 0 0 / 30% 30% 0 0; background: #2c2c34; }
+  .right { position: absolute; right: 5%; top: 10%; width: 42%; bottom: 16%; display: flex; flex-direction: column; justify-content: center; gap: 3vh; }
+  .hook { font-weight: 900; font-size: 4vw; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .hook span { color: var(--avs-accent); }
+  .product { width: 24%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 32%, color-mix(in srgb, var(--avs-accent) 45%, #fff 10%) 0%, var(--avs-surface) 72%); border: 1px solid rgba(255,255,255,0.25); animation: popIn 0.6s var(--avs-ease) both; }
+  .proof { align-self: flex-start; }
+  .cta { position: absolute; left: 4%; right: 4%; bottom: 6%; display: flex; align-items: center; justify-content: space-between; background: var(--avs-accent); color: #0b0b0e; border-radius: 99px; padding: 1.2vh 4%; font-weight: 800; font-size: 1.2vw; }
+  .cta small { font: 700 0.8vw var(--avs-mono); letter-spacing: 0.1em; opacity: 0.7; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-07-16x9" data-start="0" data-width="1920" data-height="1080" data-duration="6">
+  <div class="grid-bg"></div>
+  <div class="glow" style="left:-10%; bottom:-20%"></div>
+  <div class="vignette"></div>
+
+  <div class="plate presenter anim-fade-in"><div class="face"></div><div class="body"></div><div class="plate-label">Presenter · natural source</div></div>
+
+  <div class="right">
+    <div class="hook anim-mask d1">I stopped<br><span>guessing</span>.</div>
+    <div class="product"></div>
+    <div class="proof chip anim-fade-in d3">proof · real receipt</div>
+  </div>
+
+  <div class="cta anim-fade-up d3"><span>Try it free</span><small>approved CTA · no fabricated results</small></div>
+</div>
+</body>
+</html>

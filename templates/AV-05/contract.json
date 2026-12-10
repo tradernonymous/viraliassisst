@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-05",
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "event-centered highlights",
+    "HUD-aware crop",
+    "replay with labels where useful",
+    "reaction sync",
+    "selective speed effects",
+    "decisive action retained"
+  ],
+  "prohibitedTreatments": [
+    "unsupported event assumptions",
+    "cropping the HUD or scoreboard",
+    "speed-ramping the decisive moment"
+  ],
+  "assetRoles": [
+    "gameplay",
+    "hud",
+    "reaction-cam",
+    "scoreboard",
+    "commentary"
+  ],
+  "timingConstraints": {
+    "preEventSec": 2,
+    "postEventSec": 2,
+    "minHighlightSec": 4,
+    "maxSlowMoSec": 1.5
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "AV-07",
+  "name": "Viral UGC & Direct Response",
+  "revision": 1,
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "formats": [
+    {
+      "id": "9x16",
+      "tested": true
+    },
+    {
+      "id": "16x9",
+      "tested": true
+    },
+    {
+      "id": "1x1",
+      "tested": false
+    },
+    {
+      "id": "4x5",
+      "tested": false
+    }
+  ],
+  "capabilities": {
+    "captions": true,
+    "reframing": true,
+    "motion": true,
+    "compositing": true
+  },
+  "defaults": {
+    "mode": "A",
+    "format": "9x16",
+    "durationSec": 30,
+    "captions": "kinetic",
+    "intensity": "moderate",
+    "freedom": "balanced"
+  },
+  "primaryFormat": "9x16",
+  "tags": [
+    "ugc",
+    "marketing",
+    "product"
+  ]
+}

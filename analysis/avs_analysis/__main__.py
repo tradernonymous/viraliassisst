@@ -2,7 +2,7 @@
 
 Usage:
   python -m avs_analysis <stage> --input <file> --out <dir> --fingerprint <sha256:...> [--params '<json>']
-Stages: asr, scenes, ocr, track, audio, windows
+Stages: asr, scenes, ocr, track, audio, windows, beats, fingerprint
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ TOOL_VERSION = "0.2.0"  # 0.2.0: OCR prefers RapidOCR, beats prefers librosa (be
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="avs_analysis")
-    parser.add_argument("stage", choices=["asr", "scenes", "ocr", "track", "audio", "windows", "beats"])
+    parser.add_argument("stage", choices=["asr", "scenes", "ocr", "track", "audio", "windows", "beats", "fingerprint"])
     parser.add_argument("--input", required=False, default="")
     parser.add_argument("--out", required=True)
     parser.add_argument("--fingerprint", default="")
@@ -40,6 +40,8 @@ def main(argv=None):
             from .audio_events import run
         elif args.stage == "beats":
             from .beats import run
+        elif args.stage == "fingerprint":
+            from .fingerprint import run
         else:
             from .windows import run
 

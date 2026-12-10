@@ -26,6 +26,7 @@ export function preflightCommand() {
   add("analysis-venv", fs.existsSync(venv), fs.existsSync(venv) ? "analysis/.venv present" : "run `cd analysis && uv sync`", false);
   add("uv", cmdOk("uv"), "uv on PATH", false);
   add("tesseract", cmdOk("tesseract", ["--version"]), "OCR (optional until OCR stages run)", false);
+  add("fpcalc", cmdOk("fpcalc", ["-v"]), "Chromaprint fingerprinting (optional; libchromaprint-tools)", false);
   add("yt-dlp", cmdOk("yt-dlp"), "URL intake (authorized media only)", false);
   add("chrome", cmdOk("google-chrome", ["--version"]) || fs.existsSync("/usr/bin/google-chrome"), "HyperFrames needs a Chrome binary", true);
   add("npx", cmdOk("npx", ["--version"]), "HyperFrames runs through npx", true);

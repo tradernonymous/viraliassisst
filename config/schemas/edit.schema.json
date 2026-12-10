@@ -686,6 +686,10 @@
                   "hyperframes",
                   "ffmpeg"
                 ]
+              },
+              "alpha": {
+                "type": "boolean",
+                "description": "Render this HTML overlay with an alpha channel (ProRes 4444 .mov) so it composites over footage instead of covering it."
               }
             }
           }

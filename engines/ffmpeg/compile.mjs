@@ -186,7 +186,7 @@ export function compileEdit(edit, opts = {}) {
     }
 
     if (speed !== 1) filters.push(`setpts=PTS/${speed}`);
-    filters.push(`trim=end_frame=${clip.durationFrames}`, "setpts=PTS-STARTPTS");
+    filters.push(`trim=end_frame=${clip.durationFrames}`, "setpts=PTS-STARTPTS", "setsar=1");
     chains.push(`[${idx}:v]${filters.join(",")}[v${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
     return { label: `v${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`, srcDur, speed };
   };

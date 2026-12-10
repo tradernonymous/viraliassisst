@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-01",
+  "hardChecks": [
+    "captions mapped to words",
+    "no double captions over burned-in subtitles",
+    "speaker face not occluded"
+  ],
+  "forbiddenTreatments": [
+    "perpetual zoom",
+    "an effect on every word",
+    "captions covering the speaker's face",
+    "fabricated B-roll or claims"
+  ],
+  "subjectiveChecks": [
+    "pacing",
+    "visual hierarchy",
+    "hook and payoff",
+    "style fidelity"
+  ],
+  "previews": {
+    "required": [
+      "9x16",
+      "16x9"
+    ],
+    "optional": [
+      "1x1",
+      "4x5"
+    ]
+  }
+}

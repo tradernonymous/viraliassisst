@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-04",
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "escalation and payoff",
+    "event/reaction cuts",
+    "counters or progress",
+    "motivated impact SFX",
+    "readable action"
+  ],
+  "prohibitedTreatments": [
+    "arbitrary stimulus",
+    "false stakes",
+    "effects hiding the decisive action"
+  ],
+  "assetRoles": [
+    "event",
+    "reaction",
+    "host",
+    "scoreboard",
+    "sfx"
+  ],
+  "timingConstraints": {
+    "maxCutSec": 3.5,
+    "impactMinGapSec": 0.8,
+    "payoffHoldSec": 1
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

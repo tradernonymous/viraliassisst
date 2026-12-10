@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-02",
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "speaker-aware framing",
+    "turn and reaction timing",
+    "complete context (no mid-thought starts)",
+    "clean subtitles",
+    "speaker labels only when grounded",
+    "split screen when it helps"
+  ],
+  "prohibitedTreatments": [
+    "arbitrary speaker cuts",
+    "invented speaker identities",
+    "cutting a question from its answer"
+  ],
+  "assetRoles": [
+    "speaker-a",
+    "speaker-b",
+    "camera-wide",
+    "reaction-shot",
+    "audio-master"
+  ],
+  "timingConstraints": {
+    "minTurnSec": 1.2,
+    "maxSpeakerCutsPerMinute": 24,
+    "captionMaxCps": 18
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVS Studio</title>
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body data-token="__AVS_TOKEN__">
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>AVS Studio</h1>
+      <p>Add media → pick options → hand off to your coding agent.</p>
+    </div>
+  </div>
+  <div class="project">
+    <label for="slug">Project</label>
+    <input id="slug" name="slug" placeholder="my-project" pattern="[a-z0-9][a-z0-9-]*" autocomplete="off">
+    <span id="project-state" class="state" aria-live="polite"></span>
+  </div>
+</header>
+
+<main class="layout">
+  <form id="form" novalidate>
+    <div id="groups"></div>
+
+    <div class="actions">
+      <button type="button" id="btn-validate" class="secondary">Validate</button>
+      <button type="button" id="btn-plan" class="secondary">Preview plan</button>
+      <button type="button" id="btn-handoff" class="primary">Export handoff</button>
+      <button type="button" id="btn-copy" class="secondary" disabled>Copy agent prompt</button>
+      <button type="button" id="btn-save" class="ghost">Save preset</button>
+      <button type="button" id="btn-restore" class="ghost">Restore last</button>
+      <button type="button" id="btn-reset" class="ghost">Reset</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <ul id="errors" class="errors" aria-live="polite"></ul>
+  </form>
+
+  <aside class="summary" aria-label="Resolved summary">
+    <h2>Resolved summary</h2>
+    <p class="hint">`auto` means your agent decides from evidence. Nothing is silently substituted for an explicit choice.</p>
+    <dl id="summary-list"></dl>
+    <div id="reasons"></div>
+    <div id="handoff-files"></div>
+  </aside>
+</main>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

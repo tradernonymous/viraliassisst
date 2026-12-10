@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-02 Premium Podcast · 16:9</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .cam { position: absolute; top: 8%; bottom: 22%; border-radius: 1.2vw; }
+  .cam-a { left: 4%; width: 44%; }
+  .cam-b { right: 4%; width: 44%; }
+  .cam .face { position: absolute; left: 50%; top: 16%; width: 26%; aspect-ratio: 1; margin-left: -13%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #4a4a55 0%, #26262d 70%); border: 1px solid rgba(255,255,255,0.16); }
+  .cam .body { position: absolute; left: 24%; right: 24%; bottom: 0; height: 34%; border-radius: 50% 50% 0 0 / 30% 30% 0 0; background: #2c2c34; border: 1px solid rgba(255,255,255,0.1); }
+  .name { position: absolute; left: 6%; bottom: 6%; }
+  .name b { display: block; font-size: 1.6vw; }
+  .name span { display: block; margin-top: 0.3em; font: 600 0.8vw var(--avs-mono); color: var(--avs-muted); text-transform: uppercase; letter-spacing: 0.12em; }
+  .lower { position: absolute; left: 4%; right: 4%; bottom: 7%; display: flex; align-items: center; gap: 2%; }
+  .wave { flex: 1; display: flex; align-items: center; gap: 1%; height: 5vh; }
+  .wave i { flex: 1; background: color-mix(in srgb, var(--avs-accent) 70%, transparent); border-radius: 99px; transform-origin: center; animation: growBar 0.6s ease both; }
+  .lower .caption { font-size: 1.7vw; white-space: nowrap; }
+  .badge { position: absolute; right: 4%; top: 3%; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-02-16x9" data-start="0" data-width="1920" data-height="1080" data-duration="6">
+  <div class="grid-bg"></div>
+  <div class="glow" style="right:-15%; bottom:-20%"></div>
+  <div class="vignette"></div>
+
+  <div class="plate cam cam-a anim-fade-up">
+    <div class="face"></div><div class="body"></div>
+    <div class="name"><b>Speaker A</b><span>camera 1</span></div>
+  </div>
+  <div class="plate cam cam-b anim-fade-up d2">
+    <div class="face"></div><div class="body"></div>
+    <div class="name"><b>Speaker B</b><span>camera 2</span></div>
+  </div>
+
+  <div class="lower">
+    <div class="wave">
+      <i style="height:30%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:90%"></i>
+      <i style="height:55%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:50%"></i>
+      <i style="height:25%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:85%"></i>
+    </div>
+    <div class="caption anim-pop d2">preserve the <em>question</em> before the answer</div>
+  </div>
+  <div class="badge chip anim-fade-in d4">AV-02 · 16:9</div>
+</div>
+</body>
+</html>

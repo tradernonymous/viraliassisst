@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-01 High-Retention Talking Head · 9:16</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .stage-pad { position: absolute; inset: 0; }
+  .subject { left: 6%; right: 6%; top: 8%; bottom: 26%; border-radius: 2.4vw; }
+  .subject .head { position: absolute; left: 50%; top: 24%; width: 26%; aspect-ratio: 1; margin-left: -13%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--avs-accent) 40%, #444) 0%, #2a2a31 70%); border: 1px solid rgba(255,255,255,0.18); }
+  .subject .shoulders { position: absolute; left: 24%; right: 24%; bottom: 0; height: 30%; border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+    background: linear-gradient(180deg, #33333c 0%, #232329 100%); border: 1px solid rgba(255,255,255,0.12); }
+  .hook { position: absolute; left: 7%; right: 7%; top: 6%; font-weight: 900; font-size: 7.4vw; line-height: 0.98; letter-spacing: -0.03em; text-transform: uppercase; }
+  .hook span { color: var(--avs-accent); }
+  .lower { position: absolute; left: 7%; right: 7%; bottom: 7%; }
+  .lower .caption { font-size: 4.6vw; }
+  .progress { position: absolute; left: 7%; right: 7%; bottom: 3.2%; height: 0.7vh; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 46%; background: var(--avs-accent); }
+  .tag { position: absolute; right: 7%; top: 3%; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-01-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="6">
+  <div class="grid-bg"></div>
+  <div class="glow" style="left:-20%; top:5%"></div>
+  <div class="vignette"></div>
+
+  <div class="plate subject anim-fade-in">
+    <div class="head anim-pop d3"></div>
+    <div class="shoulders anim-fade-up d3"></div>
+    <div class="plate-label">Speaker · tracked framing</div>
+  </div>
+
+  <div class="hook anim-mask d1">Stop editing<br>like it's <span>2019</span>.</div>
+  <div class="tag chip anim-fade-in d4">AV-01 · hook beat</div>
+
+  <div class="lower">
+    <div class="caption anim-pop d2">the hook lands <em>before</em> the intro</div>
+  </div>
+  <div class="progress anim-fade-in d4"><i></i></div>
+</div>
+<script>
+  // Preview scaffold: CSS animations are seekable by the HyperFrames CSS adapter.
+  // Agent-authored productions replace this with a paused GSAP timeline registered
+  // on window.__timelines[compositionId].
+</script>
+</body>
+</html>

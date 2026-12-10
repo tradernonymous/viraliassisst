@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-03",
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "kinetic type",
+    "animated UI or chart proof",
+    "shared-element transitions",
+    "motion synchronized to narration",
+    "one focal message per beat"
+  ],
+  "prohibitedTreatments": [
+    "decorative motion with no meaning",
+    "unsourced chart numbers",
+    "competing focal points"
+  ],
+  "assetRoles": [
+    "narration",
+    "screen-capture",
+    "chart-data",
+    "diagram",
+    "illustration"
+  ],
+  "timingConstraints": {
+    "beatMinSec": 2.5,
+    "textHoldMinSec": 1.2,
+    "transitionMaxSec": 0.6
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

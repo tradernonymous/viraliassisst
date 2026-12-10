@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-01 High-Retention Talking Head · 16:9</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .subject { left: 4%; top: 8%; width: 44%; bottom: 12%; border-radius: 1.4vw; }
+  .subject .head { position: absolute; left: 50%; top: 22%; width: 22%; aspect-ratio: 1; margin-left: -11%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--avs-accent) 40%, #444) 0%, #2a2a31 70%); border: 1px solid rgba(255,255,255,0.18); }
+  .subject .shoulders { position: absolute; left: 26%; right: 26%; bottom: 0; height: 32%; border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+    background: linear-gradient(180deg, #33333c 0%, #232329 100%); border: 1px solid rgba(255,255,255,0.12); }
+  .hook { position: absolute; right: 5%; top: 12%; width: 44%; font-weight: 900; font-size: 4.6vw; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .hook span { color: var(--avs-accent); }
+  .proof { position: absolute; right: 5%; top: 46%; width: 44%; height: 22%; border-radius: 1vw; }
+  .proof .bars { position: absolute; inset: 12% 8% 14%; display: flex; align-items: flex-end; gap: 6%; }
+  .proof .bars i { flex: 1; background: color-mix(in srgb, var(--avs-accent) 55%, var(--avs-surface)); border-radius: 0.2vw 0.2vw 0 0; transform-origin: bottom; animation: growBar 0.8s var(--avs-ease) both; }
+  .lower { position: absolute; left: 5%; bottom: 6%; width: 62%; }
+  .lower .caption { font-size: 2.6vw; }
+  .tag { position: absolute; right: 5%; bottom: 6%; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-01-16x9" data-start="0" data-width="1920" data-height="1080" data-duration="6">
+  <div class="grid-bg"></div>
+  <div class="glow" style="right:-10%; top:-10%"></div>
+  <div class="vignette"></div>
+
+  <div class="plate subject anim-fade-in">
+    <div class="head anim-pop d3"></div>
+    <div class="shoulders anim-fade-up d3"></div>
+    <div class="plate-label">Speaker · wide-safe framing</div>
+  </div>
+
+  <div class="hook anim-mask d1">Stop editing<br>like it's <span>2019</span>.</div>
+  <div class="plate proof anim-fade-up d2">
+    <div class="bars">
+      <i style="height: 40%; animation-delay: .2s"></i><i style="height: 68%; animation-delay: .3s"></i>
+      <i style="height: 52%; animation-delay: .4s"></i><i style="height: 86%; animation-delay: .5s"></i>
+      <i style="height: 64%; animation-delay: .6s"></i>
+    </div>
+    <div class="plate-label">Proof · data insert</div>
+  </div>
+
+  <div class="lower"><div class="caption anim-pop d2">the hook lands <em>before</em> the intro</div></div>
+  <div class="tag chip anim-fade-in d4">AV-01 · 16:9</div>
+</div>
+</body>
+</html>

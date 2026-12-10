@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-01",
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "speech-led hook in the first 2 s",
+    "word-synced bold captions",
+    "selective emphasis (punch-in or caption highlight), not every word",
+    "dead air cut without damaging speech",
+    "supporting proof or B-roll where available"
+  ],
+  "prohibitedTreatments": [
+    "perpetual zoom",
+    "an effect on every word",
+    "captions covering the speaker's face",
+    "fabricated B-roll or claims"
+  ],
+  "assetRoles": [
+    "primary-speaker",
+    "broll",
+    "proof-image",
+    "screen-capture"
+  ],
+  "timingConstraints": {
+    "hookMaxSec": 2,
+    "captionMaxCps": 20,
+    "maxPunchInsPerMinute": 12,
+    "deadAirMinSec": 0.35
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

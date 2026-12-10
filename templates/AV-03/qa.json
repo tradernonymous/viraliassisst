@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-03",
+  "hardChecks": [
+    "narration/text sync",
+    "chart values traced to data",
+    "readable at 720p"
+  ],
+  "forbiddenTreatments": [
+    "decorative motion with no meaning",
+    "unsourced chart numbers",
+    "competing focal points"
+  ],
+  "subjectiveChecks": [
+    "pacing",
+    "visual hierarchy",
+    "hook and payoff",
+    "style fidelity"
+  ],
+  "previews": {
+    "required": [
+      "9x16",
+      "16x9"
+    ],
+    "optional": [
+      "1x1",
+      "4x5"
+    ]
+  }
+}

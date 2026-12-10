@@ -106,10 +106,12 @@ Pins added: `config/engines.json` (rapidocr-onnxruntime 1.4.4, librosa
   no Remotion bin found — grammar available, render route unverified;
   native FFmpeg/HyperFrames paths are the proven baseline. (Concat MCP is
   smoke-proven — see traceability row above.)
-- Chromaprint (`fpcalc`): not installed — `sudo apt install chromaprint`
-  needs your password (agent sudo is passwordless-denied, verified
-  2026-12-11); run it yourself then fingerprint locally. RapidOCR +
-  librosa ARE installed/pinned (below).
+- **Chromaprint: installed 2026-12-11 by user** (`libchromaprint-tools`
+  1.5.1-5; the binary is in that package, not `chromaprint`). New
+  `fingerprint` analysis stage (`avs_analysis/fingerprint.py`) decodes to
+  11025 Hz mono and runs `fpcalc -json` locally; verified bit-identical
+  fingerprints vs manual `fpcalc` on AV12-02 and IMG_8993. Nothing is
+  uploaded; candidate matching stays an explicit authorized step.
 - Long-source (5 min/multi-hour) benchmarks not run; analysis cache design
   unchanged (ASR once per content hash).
 - Semantic/silent-footage selection limits unchanged: silent footage needs
@@ -130,4 +132,4 @@ Pins added: `config/engines.json` (rapidocr-onnxruntime 1.4.4, librosa
 4. ~~Install Concat / verify Shotcraft~~ **Done 2026-12-11**: Concat 0.2.13 MCP
    edit+export loop proven; Shotcraft Remotion still-render proven. Remaining:
    run one full AV-08 production through Shotcraft recipes when needed;
-   optionally `sudo apt install chromaprint` for local fingerprinting.
+   ~~`sudo apt install chromaprint`~~ **Done 2026-12-11** (`libchromaprint-tools`).

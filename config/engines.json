@@ -89,6 +89,16 @@
       "entry": "analysis/.venv/bin/python -m avs_analysis beats",
       "docs": "https://github.com/librosa/librosa",
       "notes": "Preferred onset/tempo engine (benchmarked 2026-12-11 on AV12-02: 132/137 research onsets within 100ms, tempo 123.0 vs flux 117.6). Spectral-flux fallback in beats.py when librosa import fails."
+    },
+    {
+      "id": "chromaprint",
+      "name": "Chromaprint (fpcalc)",
+      "kind": "analysis",
+      "status": "in-use",
+      "pin": "1.5.1-5 (Ubuntu noble libchromaprint-tools)",
+      "entry": "analysis/.venv/bin/python -m avs_analysis fingerprint",
+      "docs": "https://github.com/acoustid/chromaprint",
+      "notes": "Local audio fingerprinting only; nothing uploaded. Matching against candidates is a separate authorized step recorded in the music cue sheet. Installed 2026-12-11 via apt (universe)."
     }
   ]
 }

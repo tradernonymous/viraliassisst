@@ -8,6 +8,7 @@ AVS itself is MIT. It uses the following external software; their licenses apply
 |---|---|---|
 | FFmpeg / FFprobe | LGPL-2.1-or-later; the Ubuntu build on this machine is GPL-enabled | Media decode, filters, captions, encoding. Invoked as a binary; not linked or redistributed. |
 | Tesseract OCR | Apache-2.0 | Text and region extraction. OCR is not visual understanding. |
+| Chromaprint (fpcalc) | LGPL-2.1 | Local audio fingerprinting for music-identity evidence (system binary, libchromaprint-tools). |
 | yt-dlp | Unlicense | Authorized reference/media URL intake only. |
 | HyperFrames CLI | Apache-2.0 | Timed HTML/GSAP overlay rendering. Pinned via `config/engines.json`. |
 | Google Chrome / Chromium | Proprietary/BSD-style components | Headless rendering used by HyperFrames. |

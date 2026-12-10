@@ -1,0 +1,113 @@
+/* Shared scaffold for committed template previews.
+   Brand tokens are injected as CSS variables at compile time; the fallbacks are the
+   AVS Neutral brand. Layouts must not hardcode a specific brand. */
+:root {
+  --avs-bg: #101014;
+  --avs-surface: #1C1C22;
+  --avs-fg: #F5F5F7;
+  --avs-primary: #E8E8EA;
+  --avs-accent: #7DD3FC;
+  --avs-muted: #8A8A93;
+  --avs-caption-bg: rgba(0, 0, 0, 0.55);
+  --avs-font: Inter, "DejaVu Sans", system-ui, sans-serif;
+  --avs-mono: "DejaVu Sans Mono", monospace;
+  --avs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body { margin: 0; height: 100%; background: var(--avs-bg); overflow: hidden; }
+
+#stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--avs-bg);
+  color: var(--avs-fg);
+  font-family: var(--avs-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.layer { position: absolute; inset: 0; }
+.grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 5% 4%;
+  opacity: 0.7;
+}
+.vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 90% at 50% 35%, transparent 40%, rgba(0,0,0,0.65) 100%);
+}
+.glow {
+  position: absolute; width: 70%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--avs-accent) 28%, transparent) 0%, transparent 70%);
+  filter: blur(5%);
+}
+.plate {
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.12);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--avs-accent) 12%, var(--avs-surface)) 0%, var(--avs-surface) 60%),
+    var(--avs-surface);
+  overflow: hidden;
+  box-shadow: 0 2.4vw 6vw rgba(0,0,0,0.45);
+}
+.plate::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 7%);
+  opacity: 0.5;
+}
+.plate-label {
+  position: absolute; left: 5%; bottom: 5%;
+  font: 600 1.6vw/1 var(--avs-mono);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--avs-fg) 70%, transparent);
+}
+.kicker {
+  font: 700 1.5vw/1.2 var(--avs-mono);
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--avs-accent);
+}
+.caption {
+  display: inline-block;
+  background: var(--avs-caption-bg);
+  color: #fff;
+  font-weight: 800;
+  padding: 0.55em 0.8em;
+  border-radius: 0.35em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.caption em { font-style: normal; color: var(--avs-accent); }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  background: color-mix(in srgb, var(--avs-surface) 85%, transparent);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 999px;
+  padding: 0.45em 0.9em;
+  font: 600 1.2vw/1 var(--avs-mono);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.accent-bar { background: var(--avs-accent); }
+.rule { height: 1px; background: rgba(255,255,255,0.16); }
+
+/* Seekable entrance animations: no wall-clock state, the engine drives the timeline. */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(2.2vh); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(0.86); } 70% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes maskUp { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes slideRight { from { opacity: 0; transform: translateX(-3vw); } to { opacity: 1; transform: translateX(0); } }
+@keyframes growBar { from { transform: scaleY(0.05); } to { transform: scaleY(1); } }
+@keyframes sweep { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+
+.anim-fade-up { animation: fadeUp 0.7s var(--avs-ease) both; }
+.anim-fade-in { animation: fadeIn 0.6s ease both; }
+.anim-pop { animation: popIn 0.45s var(--avs-ease) both; }
+.anim-mask { animation: maskUp 0.7s var(--avs-ease) both; }
+.anim-slide { animation: slideRight 0.6s var(--avs-ease) both; }
+.d1 { animation-delay: 0.15s; }
+.d2 { animation-delay: 0.35s; }
+.d3 { animation-delay: 0.55s; }
+.d4 { animation-delay: 0.8s; }

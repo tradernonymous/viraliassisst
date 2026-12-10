@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-09 Product & UI Demonstration · 16:9</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .window { position: absolute; left: 4%; top: 9%; width: 62%; bottom: 14%; border-radius: 1vw; overflow: hidden; background: #17171d; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 2vw 5vw rgba(0,0,0,0.5); }
+  .chrome { height: 8%; background: #202027; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 0.5vw; padding: 0 2%; }
+  .chrome i { width: 0.6vw; height: 0.6vw; border-radius: 50%; background: #3a3a44; }
+  .ui { position: absolute; inset: 8% 0 0; padding: 4%; display: grid; grid-template-columns: 1fr 2.4fr; gap: 4%; }
+  .ui .nav { border-right: 1px solid rgba(255,255,255,0.08); display: grid; gap: 5%; align-content: start; }
+  .ui .nav i { height: 1.1vh; background: rgba(255,255,255,0.12); border-radius: 99px; }
+  .ui .nav i:first-child { background: var(--avs-accent); width: 70%; }
+  .ui .main { display: grid; gap: 4%; align-content: start; }
+  .ui .main .card { height: 9vh; border-radius: 0.4vw; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); }
+  .ui .main .row { display: flex; gap: 3%; }
+  .ui .main .row span { flex: 1; height: 6vh; border-radius: 0.4vw; background: rgba(255,255,255,0.05); }
+  .cursor { position: absolute; left: 56%; top: 34%; width: 1.6vw; height: 1.6vw; animation: popIn 0.5s var(--avs-ease) both; }
+  .cursor::before { content: ""; position: absolute; inset: 0; background: #fff; clip-path: polygon(0 0, 100% 62%, 58% 62%, 40% 100%); }
+  .lane { position: absolute; right: 4%; top: 9%; width: 26%; bottom: 14%; }
+  .lane h3 { margin: 0 0 2vh; font: 700 0.9vw var(--avs-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--avs-accent); }
+  .lane .note { display: flex; gap: 4%; margin-bottom: 2.4vh; animation: slideRight 0.5s var(--avs-ease) both; }
+  .lane .note b { color: var(--avs-accent); font: 700 0.9vw var(--avs-mono); }
+  .lane .note p { margin: 0; font-size: 0.95vw; color: rgba(255,255,255,0.75); line-height: 1.35; }
+  .foot { position: absolute; left: 4%; bottom: 5%; }
+  .foot .caption { font-size: 1.4vw; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-09-16x9" data-start="0" data-width="1920" data-height="1080" data-duration="6">
+  <div class="grid-bg"></div>
+  <div class="vignette"></div>
+
+  <div class="window anim-fade-in">
+    <div class="chrome"><i></i><i></i><i></i></div>
+    <div class="ui">
+      <div class="nav"><i></i><i></i><i></i><i></i></div>
+      <div class="main">
+        <div class="card"></div>
+        <div class="row"><span></span><span></span></div>
+        <div class="card"></div>
+      </div>
+    </div>
+    <div class="cursor"></div>
+  </div>
+
+  <div class="lane">
+    <h3>Annotation lane</h3>
+    <div class="note"><b>01</b><p>The click target is highlighted before the cursor arrives.</p></div>
+    <div class="note" style="animation-delay:.15s"><b>02</b><p>Zoom keeps interface text readable - never below 1.2x effective scale.</p></div>
+    <div class="note" style="animation-delay:.3s"><b>03</b><p>Before / after shows the actual result state.</p></div>
+  </div>
+
+  <div class="foot"><div class="caption anim-pop d2">cursor cues · tracked annotations · <em>real</em> results</div></div>
+</div>
+</body>
+</html>

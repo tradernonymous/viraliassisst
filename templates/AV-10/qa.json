@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-10",
+  "hardChecks": [
+    "sources recorded per fact",
+    "illustration labeled",
+    "archive rights recorded"
+  ],
+  "forbiddenTreatments": [
+    "unsourced facts",
+    "AI-invented archives presented as real",
+    "sensational editing that distorts meaning"
+  ],
+  "subjectiveChecks": [
+    "pacing",
+    "visual hierarchy",
+    "hook and payoff",
+    "style fidelity"
+  ],
+  "previews": {
+    "required": [
+      "9x16",
+      "16x9"
+    ],
+    "optional": [
+      "1x1",
+      "4x5"
+    ]
+  }
+}

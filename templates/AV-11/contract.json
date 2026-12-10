@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-11",
+  "modes": [
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "sparse type",
+    "generous negative space",
+    "semantic geometric metaphors",
+    "reflective pacing",
+    "restrained audio and camera"
+  ],
+  "prohibitedTreatments": [
+    "needless effects",
+    "dense captions",
+    "decoration without meaning"
+  ],
+  "assetRoles": [
+    "type",
+    "geometric-shape",
+    "texture",
+    "ambient-audio"
+  ],
+  "timingConstraints": {
+    "minHoldSec": 2,
+    "maxElementsPerFrame": 2,
+    "fadeSec": 0.6
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-09 Product & UI Demonstration · 9:16</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .window { position: absolute; left: 5%; right: 5%; top: 8%; height: 56%; border-radius: 1.2vw; overflow: hidden; background: #17171d; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 2vw 5vw rgba(0,0,0,0.5); }
+  .chrome { height: 7%; background: #202027; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 0.6vw; padding: 0 3%; }
+  .chrome i { width: 0.7vw; height: 0.7vw; border-radius: 50%; background: #3a3a44; }
+  .ui { position: absolute; inset: 7% 0 0; padding: 5%; display: grid; grid-template-columns: 1fr 2fr; gap: 5%; }
+  .ui .nav { border-right: 1px solid rgba(255,255,255,0.08); display: grid; gap: 6%; align-content: start; }
+  .ui .nav i { height: 1.2vh; background: rgba(255,255,255,0.12); border-radius: 99px; }
+  .ui .nav i:first-child { background: var(--avs-accent); width: 70%; }
+  .ui .main { display: grid; gap: 5%; align-content: start; }
+  .ui .main .card { height: 7vh; border-radius: 0.5vw; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); }
+  .ui .main .row { display: flex; gap: 4%; }
+  .ui .main .row span { flex: 1; height: 5vh; border-radius: 0.5vw; background: rgba(255,255,255,0.05); }
+  .cursor { position: absolute; left: 62%; top: 38%; width: 2.2vw; height: 2.2vw; animation: popIn 0.5s var(--avs-ease) both; }
+  .cursor::before { content: ""; position: absolute; inset: 0; background: #fff; clip-path: polygon(0 0, 100% 62%, 58% 62%, 40% 100%); }
+  .callout { position: absolute; left: 56%; top: 44%; background: var(--avs-accent); color: #0b0b0e; font: 800 1.2vw var(--avs-mono); padding: 0.5em 0.8em; border-radius: 0.4em; animation: fadeUp 0.5s var(--avs-ease) 0.3s both; }
+  .zoom { position: absolute; left: 5%; right: 5%; top: 68%; height: 16%; border-radius: 1vw; border: 1px solid var(--avs-accent); background: rgba(125,211,252,0.06); }
+  .zoom .inner { position: absolute; left: 6%; right: 6%; top: 16%; bottom: 16%; border: 1px dashed rgba(255,255,255,0.3); display: grid; grid-template-columns: repeat(4, 1fr); gap: 3%; align-items: center; }
+  .zoom .inner i { height: 60%; background: rgba(255,255,255,0.12); border-radius: 0.3vw; }
+  .foot { position: absolute; left: 6%; right: 6%; bottom: 8%; }
+  .foot .caption { font-size: 3vw; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-09-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="6">
+  <div class="grid-bg"></div>
+  <div class="vignette"></div>
+
+  <div class="window anim-fade-in">
+    <div class="chrome"><i></i><i></i><i></i></div>
+    <div class="ui">
+      <div class="nav"><i></i><i></i><i></i><i></i></div>
+      <div class="main">
+        <div class="card"></div>
+        <div class="row"><span></span><span></span></div>
+        <div class="card"></div>
+        <div class="row"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="cursor"></div>
+    <div class="callout">click here</div>
+  </div>
+
+  <div class="plate zoom anim-fade-up d2">
+    <div class="inner"><i></i><i></i><i></i><i></i></div>
+    <div class="plate-label">Focused zoom · readable UI only</div>
+  </div>
+
+  <div class="foot"><div class="caption anim-pop d2">actual UI state · no <em>invented</em> features</div></div>
+</div>
+</body>
+</html>

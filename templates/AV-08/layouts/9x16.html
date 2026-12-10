@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-08 Premium Product Cinematic · 9:16</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .field { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 38%, #1e1e26 0%, #0d0d11 70%); }
+  .hero { position: absolute; left: 50%; top: 34%; width: 52%; aspect-ratio: 1; margin-left: -26%; border-radius: 18%;
+    background: linear-gradient(150deg, #3a3a44 0%, #17171d 70%);
+    border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 4vw 10vw rgba(0,0,0,0.6);
+    animation: popIn 0.9s var(--avs-ease) both; }
+  .hero::after { content: ""; position: absolute; left: 12%; right: 12%; top: 46%; height: 1px; background: linear-gradient(90deg, transparent, var(--avs-accent), transparent); animation: sweep 1.4s var(--avs-ease) both; }
+  .ring { position: absolute; left: 50%; top: 34%; width: 70%; aspect-ratio: 1; margin-left: -35%; border: 1px solid rgba(255,255,255,0.08); border-radius: 50%; animation: fadeIn 1.2s ease both; }
+  .name { position: absolute; left: 8%; right: 8%; bottom: 18%; text-align: left; }
+  .name .kicker { font-size: 1.3vw; }
+  .name h1 { margin: 2.4vh 0 0; font-weight: 200; font-size: 9vw; letter-spacing: -0.02em; line-height: 0.95; }
+  .spec { position: absolute; left: 8%; right: 8%; bottom: 8%; display: flex; justify-content: space-between; font: 600 1.2vw var(--avs-mono); color: var(--avs-muted); letter-spacing: 0.16em; text-transform: uppercase; }
+  .macro { position: absolute; right: 8%; top: 8%; width: 18%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+    background: radial-gradient(circle at 40% 40%, #2a2a31, #101014 70%); animation: fadeIn 1s ease both; }
+  .macro::after { content: "macro"; position: absolute; inset: auto 0 -2.4vh 0; text-align: center; font: 600 0.9vw var(--avs-mono); color: var(--avs-muted); letter-spacing: 0.2em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-08-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="6">
+  <div class="field"></div>
+  <div class="vignette"></div>
+  <div class="ring"></div>
+  <div class="hero"></div>
+  <div class="macro"></div>
+
+  <div class="name">
+    <div class="kicker anim-fade-in d1">premium product cinematic</div>
+    <h1 class="anim-mask d2">SubQ<br>Savant</h1>
+  </div>
+  <div class="spec anim-fade-in d3"><span>hero · macro · detail</span><span>AV-08</span></div>
+</div>
+</body>
+</html>

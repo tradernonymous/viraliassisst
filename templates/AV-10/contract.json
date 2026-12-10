@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-10",
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "evidence-led narrative",
+    "archives/maps/collage",
+    "2.5D depth where useful",
+    "sourced facts",
+    "motivated camera and cuts",
+    "evidence differentiated from illustration"
+  ],
+  "prohibitedTreatments": [
+    "unsourced facts",
+    "AI-invented archives presented as real",
+    "sensational editing that distorts meaning"
+  ],
+  "assetRoles": [
+    "evidence",
+    "archive",
+    "map",
+    "illustration",
+    "narration",
+    "ambient-audio"
+  ],
+  "timingConstraints": {
+    "evidenceMinHoldSec": 2,
+    "narrationGapSec": 0.3,
+    "titleHoldSec": 2.5
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-08",
+  "hardChecks": [
+    "product appearance unaltered",
+    "claims factual",
+    "logo clear space respected"
+  ],
+  "forbiddenTreatments": [
+    "inventing product features",
+    "distorting product appearance",
+    "busy overlays"
+  ],
+  "subjectiveChecks": [
+    "pacing",
+    "visual hierarchy",
+    "hook and payoff",
+    "style fidelity"
+  ],
+  "previews": {
+    "required": [
+      "9x16",
+      "16x9"
+    ],
+    "optional": [
+      "1x1",
+      "4x5"
+    ]
+  }
+}

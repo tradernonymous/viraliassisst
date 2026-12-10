@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "AV-11",
+  "name": "Minimalist Conceptual",
+  "revision": 1,
+  "modes": [
+    "B",
+    "C"
+  ],
+  "formats": [
+    {
+      "id": "9x16",
+      "tested": true
+    },
+    {
+      "id": "16x9",
+      "tested": true
+    },
+    {
+      "id": "1x1",
+      "tested": false
+    },
+    {
+      "id": "4x5",
+      "tested": false
+    }
+  ],
+  "capabilities": {
+    "captions": true,
+    "reframing": false,
+    "motion": true,
+    "compositing": true
+  },
+  "defaults": {
+    "mode": "B",
+    "format": "16x9",
+    "durationSec": 30,
+    "captions": "editorial",
+    "intensity": "minimal",
+    "freedom": "balanced"
+  },
+  "primaryFormat": "16x9",
+  "tags": [
+    "minimal",
+    "conceptual",
+    "essay"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-09",
+  "hardChecks": [
+    "UI text legible",
+    "annotations track the target",
+    "no invented features"
+  ],
+  "forbiddenTreatments": [
+    "fabricated functionality",
+    "unreadable UI after zoom",
+    "annotations drifting off target"
+  ],
+  "subjectiveChecks": [
+    "pacing",
+    "visual hierarchy",
+    "hook and payoff",
+    "style fidelity"
+  ],
+  "previews": {
+    "required": [
+      "9x16",
+      "16x9"
+    ],
+    "optional": [
+      "1x1",
+      "4x5"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-10 Documentary Storytelling · 16:9</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .map { position: absolute; inset: 0; background: #0e0e12; }
+  .map .grid { position: absolute; inset: 8% 6% 22%; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 3.2% 5.6%; border: 1px solid rgba(255,255,255,0.08); }
+  .map .route { position: absolute; left: 18%; top: 52%; width: 44%; height: 1px; background: var(--avs-accent); transform: rotate(-9deg); transform-origin: left; animation: sweep 1.2s var(--avs-ease) both; }
+  .map .pin { position: absolute; left: 61%; top: 42%; width: 0.8vw; height: 0.8vw; border-radius: 50%; background: var(--avs-accent); box-shadow: 0 0 0 0.5vw color-mix(in srgb, var(--avs-accent) 25%, transparent); animation: popIn 0.5s var(--avs-ease) both; }
+  .evidence { position: absolute; right: 6%; top: 14%; width: 26%; height: 46%; border-radius: 0.6vw; overflow: hidden; background: #d9d4c7; border: 1px solid rgba(255,255,255,0.2); transform: rotate(1deg); animation: fadeUp 0.7s var(--avs-ease) both; }
+  .evidence .headline { position: absolute; left: 8%; right: 8%; top: 9%; height: 5%; background: #2a2a2a; }
+  .evidence .lines { position: absolute; left: 8%; right: 8%; top: 22%; bottom: 10%; background: repeating-linear-gradient(180deg, #6b6b63 0 3px, transparent 3px 10px); opacity: 0.6; }
+  .evidence .label { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.4em; background: rgba(0,0,0,0.7); color: #fff; font: 600 0.7vw var(--avs-mono); text-align: center; letter-spacing: 0.1em; }
+  .narration { position: absolute; left: 6%; right: 6%; bottom: 6%; display: flex; align-items: center; gap: 2%; }
+  .narration .caption { font-size: 1.5vw; }
+  .narration .src { margin-left: auto; font: 600 0.75vw var(--avs-mono); color: var(--avs-muted); letter-spacing: 0.08em; }
+  .tag { position: absolute; left: 6%; top: 3%; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-10-16x9" data-start="0" data-width="1920" data-height="1080" data-duration="6">
+  <div class="map">
+    <div class="grid"></div>
+    <div class="route"></div>
+    <div class="pin"></div>
+  </div>
+  <div class="vignette"></div>
+
+  <div class="evidence">
+    <div class="headline"></div><div class="lines"></div>
+    <div class="label">EVIDENCE · ARCHIVE</div>
+  </div>
+
+  <div class="tag chip anim-fade-in d1">AV-10 · documentary</div>
+  <div class="narration">
+    <div class="caption anim-pop d2">illustration vs <em>evidence</em> - always distinguished</div>
+    <div class="src anim-fade-in d3">source per fact · rights recorded</div>
+  </div>
+</div>
+</body>
+</html>

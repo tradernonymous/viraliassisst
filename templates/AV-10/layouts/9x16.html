@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-10 Documentary Storytelling · 9:16</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .archive { position: absolute; left: 6%; right: 6%; top: 10%; height: 52%; border-radius: 0.8vw; overflow: hidden;
+    background: linear-gradient(160deg, #26262d 0%, #15151a 60%); border: 1px solid rgba(255,255,255,0.16); }
+  .archive .paper { position: absolute; inset: 10% 8%; background: #d9d4c7; opacity: 0.9; transform: rotate(-1.2deg); animation: fadeIn 0.8s ease both; }
+  .archive .paper .headline { position: absolute; left: 8%; right: 8%; top: 10%; height: 6%; background: #2a2a2a; }
+  .archive .paper .col { position: absolute; top: 22%; bottom: 10%; width: 26%; background: repeating-linear-gradient(180deg, #6b6b63 0 3px, transparent 3px 9px); opacity: 0.6; }
+  .archive .paper .photo { position: absolute; left: 36%; right: 36%; top: 22%; height: 34%; background: #55554d; }
+  .archive .depth { position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 45%, transparent 40%, rgba(0,0,0,0.55) 100%); }
+  .source { position: absolute; left: 6%; right: 6%; top: 63%; display: flex; justify-content: space-between; font: 600 1vw var(--avs-mono); color: var(--avs-muted); letter-spacing: 0.08em; }
+  .source b { color: var(--avs-accent); font-weight: 700; }
+  .strip { position: absolute; left: 6%; right: 6%; bottom: 12%; }
+  .strip .caption { font-size: 3.4vw; }
+  .note { position: absolute; left: 6%; right: 6%; bottom: 5%; font-size: 1.2vw; color: var(--avs-muted); }
+  .tag { position: absolute; right: 7%; top: 6%; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-10-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="6">
+  <div class="grid-bg"></div>
+  <div class="vignette"></div>
+
+  <div class="archive anim-fade-in">
+    <div class="paper">
+      <div class="headline"></div>
+      <div class="col" style="left: 6%"></div>
+      <div class="col" style="right: 6%"></div>
+      <div class="photo"></div>
+    </div>
+    <div class="depth"></div>
+  </div>
+
+  <div class="source"><span><b>EVIDENCE</b> · archive scan</span><span>source recorded in edit notes</span></div>
+  <div class="strip"><div class="caption anim-pop d2">the map is <em>illustration</em>; the document is evidence</div></div>
+  <div class="note anim-fade-in d3">2.5D parallax on stills · no AI-invented archives</div>
+  <div class="tag chip anim-fade-in d1">AV-10</div>
+</div>
+</body>
+</html>

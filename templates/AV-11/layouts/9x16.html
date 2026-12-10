@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-11 Minimalist Conceptual · 9:16</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .field { position: absolute; inset: 0; background: #0f0f13; }
+  .circle { position: absolute; left: 50%; top: 36%; width: 46%; aspect-ratio: 1; margin-left: -23%; border: 1px solid rgba(255,255,255,0.28); border-radius: 50%; animation: fadeIn 1.4s ease both; }
+  .circle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1px; height: 140%; background: rgba(255,255,255,0.14); transform: translate(-50%, -50%) rotate(24deg); animation: maskUp 1.2s var(--avs-ease) both; }
+  .dot { position: absolute; left: 50%; top: 36%; width: 0.7vw; height: 0.7vw; margin: -0.35vw 0 0 -0.35vw; border-radius: 50%; background: var(--avs-accent); animation: popIn 0.8s var(--avs-ease) 0.4s both; }
+  .statement { position: absolute; left: 10%; right: 10%; top: 58%; font-weight: 300; font-size: 6.4vw; line-height: 1.12; letter-spacing: 0.01em; }
+  .statement em { font-style: normal; color: var(--avs-accent); }
+  .meta { position: absolute; left: 10%; right: 10%; bottom: 8%; display: flex; justify-content: space-between; font: 500 1vw var(--avs-mono); color: var(--avs-muted); letter-spacing: 0.2em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-11-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="6">
+  <div class="field"></div>
+  <div class="circle"></div>
+  <div class="dot"></div>
+  <div class="statement anim-fade-up d2">A boundary is<br>just a line you<br><em>agreed</em> to.</div>
+  <div class="meta anim-fade-in d3"><span>AV-11</span><span>one idea</span><span>09 · 16</span></div>
+</div>
+</body>
+</html>

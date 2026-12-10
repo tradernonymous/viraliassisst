@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-09",
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "actual UI state",
+    "cursor cues",
+    "tracked annotations",
+    "focused zoom",
+    "readable interface",
+    "before/after task result"
+  ],
+  "prohibitedTreatments": [
+    "fabricated functionality",
+    "unreadable UI after zoom",
+    "annotations drifting off target"
+  ],
+  "assetRoles": [
+    "screen-capture",
+    "cursor",
+    "annotation",
+    "voiceover",
+    "result-state"
+  ],
+  "timingConstraints": {
+    "cursorLeadSec": 0.4,
+    "annotationHoldSec": 1.5,
+    "maxZoomSec": 6
+  },
+  "brandConstraints": [
+    "semantic brand roles are mandatory; do not hardcode a brand palette",
+    "unapproved brand assets must not render"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+  }
+}

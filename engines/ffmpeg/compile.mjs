@@ -1,1 +1,428 @@
-PLACEHOLDER_COMPILE
+/**
+ * Pure edit.json -> FFmpeg command compiler.
+ * No shell: the caller spawns the returned argv directly.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { buildAss, escapeFilterPath } from "./captions.mjs";
+
+export const SUPPORTED_EFFECTS = new Set([
+  "scale", "crop", "pad", "eq", "hue", "lut3d", "fade", "speed", "xfade", "zoompan",
+  "overlay", "chromakey", "mask", "volume", "afade", "atempo", "highpass", "lowpass",
+  "equalizer", "acompressor", "loudnorm", "silenceremove"
+]);
+
+const r = (x) => (x && typeof x === "object" && "n" in x) ? x.n / x.d : Number(x);
+const fpsOf = (edit) => r(edit.output.fps);
+const secOfFrame = (frame, edit) => frame / fpsOf(edit);
+
+export function loadEffectRegistry(root) {
+  const file = path.join(root, "config", "effects.json");
+  if (!fs.existsSync(file)) return new Map();
+  const data = JSON.parse(fs.readFileSync(file, "utf8"));
+  return new Map(data.effects.map(e => [e.id, e]));
+}
+
+/**
+ * Semantic validation beyond JSON Schema.
+ * @returns {string[]} errors
+ */
+export function validateEdit(edit, { effects = new Map(), mediaExists = () => true } = {}) {
+  const errors = [];
+  const fps = fpsOf(edit);
+  if (!(fps > 0)) errors.push("output.fps must be positive");
+  if (edit.output.width % 2 || edit.output.height % 2) errors.push("output width/height must be even for yuv420p");
+  const mediaIds = new Set((edit.media || []).map(m => m.id));
+  for (const m of edit.media || []) {
+    if (!mediaExists(m.path)) errors.push(`media ${m.id}: file not accessible: ${m.path}`);
+  }
+  const tracks = edit.tracks || [];
+  for (const track of tracks) {
+    for (const clip of track.clips || []) {
+      if (clip.mediaId && !mediaIds.has(clip.mediaId)) errors.push(`clip ${clip.id}: unknown mediaId ${clip.mediaId}`);
+      for (const eff of clip.effects || []) {
+        const reg = effects.get(eff.id);
+        if (!reg) errors.push(`clip ${clip.id}: effect "${eff.id}" is not in the registry`);
+        else if (reg.version !== eff.version) errors.push(`clip ${clip.id}: effect "${eff.id}" version ${eff.version} != registry ${reg.version}`);
+        else if (reg.engine === "hyperframes") errors.push(`clip ${clip.id}: effect "${eff.id}" belongs to HyperFrames, not FFmpeg`);
+        if (!SUPPORTED_EFFECTS.has(eff.id)) errors.push(`clip ${clip.id}: effect "${eff.id}" is not implemented by the FFmpeg engine yet`);
+      }
+      if (clip.sourceIn && clip.sourceOut && r(clip.sourceOut) <= r(clip.sourceIn)) errors.push(`clip ${clip.id}: sourceOut must be greater than sourceIn`);
+    }
+    if (track.type === "video") {
+      const clips = [...(track.clips || [])].sort((a, b) => a.outputStartFrame - b.outputStartFrame);
+      for (let i = 1; i < clips.length; i++) {
+        const prev = clips[i - 1], cur = clips[i];
+        const trans = cur.transitionIn?.durationFrames || 0;
+        const expected = prev.outputStartFrame + prev.durationFrames - trans;
+        if (cur.outputStartFrame !== expected) {
+          errors.push(`track ${track.id}: clip ${cur.id} starts at frame ${cur.outputStartFrame}, expected ${expected} (${trans ? "with" : "without"} transition)`);
+        }
+        if (trans && (trans >= prev.durationFrames || trans >= cur.durationFrames)) {
+          errors.push(`track ${track.id}: transition before ${cur.id} (${trans} frames) must be shorter than both clips`);
+        }
+      }
+    }
+  }
+  if ((edit.captions?.cues || []).some(c => c.endFrame <= c.startFrame)) errors.push("caption cues must have endFrame > startFrame");
+  return errors;
+}
+
+/* ---------------------------------- expressions ---------------------------------- */
+
+function easeExpr(easing, p) {
+  switch (easing) {
+    case "easeOut": return `(1-pow(1-(${p}),2))`;
+    case "easeIn": return `((${p})*(${p}))`;
+    case "easeInOut": return `if(lt(${p},0.5),2*(${p})*(${p}),1-2*(1-(${p}))*(1-(${p})))`;
+    case "easeOutCubic": return `(1-pow(1-(${p}),3))`;
+    default: return `(${p})`;
+  }
+}
+
+/** Piecewise interpolation over keyframes as an FFmpeg expression in `t`. */
+function piecewise(tVar, keyframes, fps, fallback) {
+  const kfs = [...keyframes].sort((a, b) => a.frame - b.frame);
+  if (!kfs.length) return String(fallback);
+  if (kfs.length === 1) return String(kfs[0].value);
+  const fi = `${tVar}*${fps}`;
+  let expr = String(kfs[kfs.length - 1].value);
+  for (let i = kfs.length - 2; i >= 0; i--) {
+    const a = kfs[i], b = kfs[i + 1];
+    const span = Math.max(1, b.frame - a.frame);
+    const p = `((${fi}-${a.frame})/${span})`;
+    const eased = easeExpr(b.easing || a.easing || "linear", p);
+    const val = `${a.value}+(${b.value}-${a.value})*${eased}`;
+    expr = `if(between(${fi},${a.frame},${b.frame}),${val},${expr})`;
+  }
+  return expr;
+}
+
+const even = (expr) => `floor((${expr})/2)*2`;
+
+/* ---------------------------------- compiler ---------------------------------- */
+
+/**
+ * @param {object} edit validated edit.json
+ * @param {object} opts { workDir, brandTokens, draft, overlayRenders }
+ * @returns {object} { argv, filter, durationFrames, ass }
+ */
+export function compileEdit(edit, opts = {}) {
+  const { workDir = "/tmp", brandTokens = {}, draft = false, overlayRenders = {} } = opts;
+  const W = edit.output.width, H = edit.output.height;
+  const FPS = fpsOf(edit);
+  const fpsArg = `${edit.output.fps.n}/${edit.output.fps.d}`;
+
+  const mediaById = new Map((edit.media || []).map(m => [m.id, m]));
+  const inputs = []; // { args: [] }
+  const chains = [];
+  let inputIndex = 0;
+  const addInput = (args) => { inputs.push({ args }); return inputIndex++; };
+
+  const hasAudio = (media) => (media.streams || []).some(s => s.kind === "audio");
+  const isImage = (media) => media.kind === "image";
+
+  const clipVideoChain = (clip, media, idx) => {
+    const srcDur = r(clip.sourceOut) - r(clip.sourceIn);
+    const speed = clip.speed ? r(clip.speed) : 1;
+    const filters = [
+      `fps=${fpsArg}`,
+      "setsar=1",
+      "format=yuv420p"
+    ];
+    const crop = clip.transform?.crop;
+    if (crop) filters.push(`crop=w=${crop.width}:h=${crop.height}:x=${crop.x}:y=${crop.y}`);
+    filters.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`);
+    filters.push(`crop=${W}:${H}`);
+
+    const kfs = clip.keyframes || [];
+    const scaleKfs = kfs.filter(k => k.prop === "transform.scale");
+    const xKfs = kfs.filter(k => k.prop === "transform.x");
+    const yKfs = kfs.filter(k => k.prop === "transform.y");
+    const baseScale = clip.transform?.scale || 1;
+    if (scaleKfs.length || xKfs.length || yKfs.length) {
+      const sExpr = scaleKfs.length ? `(${baseScale})*(${piecewise("t", scaleKfs, FPS, 1)})` : String(baseScale);
+      const cw = even(`${W}/(${sExpr})`);
+      const ch = even(`${H}/(${sExpr})`);
+      const xBase = xKfs.length ? piecewise("t", xKfs, FPS, 0) : String(clip.transform?.x || 0);
+      const yBase = yKfs.length ? piecewise("t", yKfs, FPS, 0) : String(clip.transform?.y || 0);
+      const xExpr = `max(0,min(${W}-(${cw}),(${W}-(${cw}))/2+(${xBase})))`;
+      const yExpr = `max(0,min(${H}-(${ch}),(${H}-(${ch}))/2+(${yBase})))`;
+      filters.push(`crop=w='${cw}':h='${ch}':x='${xExpr}':y='${yExpr}'`);
+      filters.push(`scale=${W}:${H}`);
+    }
+    if (clip.transform?.rotate) {
+      const rad = (clip.transform.rotate * Math.PI) / 180;
+      filters.push(`rotate=${rad}:ow=rotw(iw):oh=roth(ih):fillcolor=black@0`);
+      filters.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`);
+    }
+
+    const handledElsewhere = new Set(["speed", "xfade", "zoompan"]); // speed/setpts, transition xfade, zoompan via transform keyframes
+    const audioOnly = new Set(["volume", "afade", "atempo", "silenceremove", "highpass", "lowpass", "equalizer", "acompressor", "loudnorm"]);
+    const dropped = [];
+    for (const eff of clip.effects || []) {
+      const p = eff.params || {};
+      if (handledElsewhere.has(eff.id) || audioOnly.has(eff.id)) continue;
+      switch (eff.id) {
+        case "eq": filters.push(`eq=brightness=${p.brightness ?? 0}:contrast=${p.contrast ?? 1}:saturation=${p.saturation ?? 1}:gamma=${p.gamma ?? 1}`); break;
+        case "hue": filters.push(`hue=h=${p.h ?? 0}:s=${p.s ?? 1}`); break;
+        case "lut3d": filters.push(`lut3d=file='${escapeFilterPath(p.file)}'`); break;
+        case "fade": {
+          const st = (p.startFrame || 0) / FPS, d = Math.max(1, (p.durationFrames || Math.round(FPS / 2))) / FPS;
+          filters.push(`fade=t=${p.type || "in"}:st=${st.toFixed(4)}:d=${d.toFixed(4)}`);
+          break;
+        }
+        case "chromakey": filters.push(`chromakey=color=${p.color || "0x00FF00"}:similarity=${p.similarity ?? 0.1}:blend=${p.blend ?? 0.1}`); break;
+        case "mask": {
+          if (p.shape === "ellipse") {
+            const cx = p.x + p.width / 2, cy = p.y + p.height / 2, rx = Math.max(1, p.width / 2), ry = Math.max(1, p.height / 2);
+            filters.push(`format=rgba`, `geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(pow((X-${cx})/${rx},2)+pow((Y-${cy})/${ry},2),1),255,0)'`);
+          } else {
+            filters.push(`format=rgba`, `geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(between(X,${p.x},${p.x + p.width})*between(Y,${p.y},${p.y + p.height}),255,0)'`);
+          }
+          break;
+        }
+        case "scale": filters.push(`scale=${p.width}:${p.height}`); break;
+        case "crop": filters.push(`crop=w=${p.width}:h=${p.height}:x=${p.x}:y=${p.y}`); break;
+        case "pad": filters.push(`pad=${p.width}:${p.height}:${p.x}:${p.y}:color=${p.color || "black"}`); break;
+        default: dropped.push(eff.id); break;
+      }
+    }
+    if (dropped.length) throw Object.assign(new Error(`clip ${clip.id}: registry effect(s) not compiled by FFmpeg engine: ${dropped.join(", ")}`), { code: 3 });
+
+    if (speed !== 1) filters.push(`setpts=PTS/${speed}`);
+    filters.push(`trim=end_frame=${clip.durationFrames}`, "setpts=PTS-STARTPTS", "setsar=1");
+    chains.push(`[${idx}:v]${filters.join(",")}[v${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
+    return { label: `v${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`, srcDur, speed };
+  };
+
+  const clipAudioChain = (clip, media, idx) => {
+    const label = `a${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+    const speed = clip.speed ? r(clip.speed) : 1;
+    const filters = ["asetpts=PTS-STARTPTS", "aformat=sample_rates=48000:channel_layouts=stereo"];
+    if (!hasAudio(media)) {
+      chains.push(`anullsrc=r=48000:cl=stereo,atrim=end=${clip.durationFrames / FPS},${filters.join(",")}[${label}]`);
+      return label;
+    }
+    if (speed !== 1) filters.push(...atempoChain(speed));
+    for (const eff of clip.effects || []) {
+      const p = eff.params || {};
+      if (eff.id === "volume") filters.push(`volume=${p.gainDb ?? 0}dB`);
+      if (eff.id === "afade") {
+        const st = (p.startFrame || 0) / FPS, d = Math.max(1, (p.durationFrames || Math.round(FPS / 2))) / FPS;
+        filters.push(`afade=t=${p.type || "in"}:st=${st.toFixed(4)}:d=${d.toFixed(4)}`);
+      }
+      if (eff.id === "atempo") filters.push(...atempoChain(p.factor ?? 1));
+      if (eff.id === "silenceremove") filters.push(`silenceremove=start_periods=1:start_threshold=${p.thresholdDb ?? -50}dB:start_silence=${((p.minSilenceSec ?? 0) * FPS).toFixed(0) / FPS}:stop_threshold=${p.thresholdDb ?? -50}dB:stop_silence=${((p.keepSilenceSec ?? 0.1) * FPS).toFixed(0) / FPS}`);
+      if (eff.id === "highpass") filters.push(`highpass=f=${p.freq ?? 80}`);
+      if (eff.id === "lowpass") filters.push(`lowpass=f=${p.freq ?? 12000}`);
+      if (eff.id === "equalizer") filters.push(`equalizer=f=${p.freq ?? 200}:t=q:w=${p.width ?? 1}:g=${p.gainDb ?? 0}`);
+      if (eff.id === "acompressor") filters.push(`acompressor=threshold=${p.thresholdDb ?? -18}dB:ratio=${p.ratio ?? 3}:attack=${p.attackMs ?? 10}:release=${p.releaseMs ?? 250}`);
+      if (eff.id === "loudnorm") filters.push(`loudnorm=I=${p.targetLufs ?? -16}:TP=${p.truePeakDb ?? -1.5}:LRA=11`);
+    }
+    filters.push(`atrim=end=${clip.durationFrames / FPS}`, "asetpts=PTS-STARTPTS");
+    chains.push(`[${idx}:a]${filters.join(",")}[${label}]`);
+    return label;
+  };
+
+  const atempoChain = (factor) => {
+    const out = [];
+    let f = factor;
+    while (f > 2) { out.push("atempo=2"); f /= 2; }
+    while (f < 0.5) { out.push("atempo=0.5"); f /= 0.5; }
+    out.push(`atempo=${f.toFixed(4)}`);
+    return out;
+  };
+
+  // ---- main video/audio track ----
+  const videoTracks = (edit.tracks || []).filter(t => t.type === "video");
+  const overlayTracks = (edit.tracks || []).filter(t => t.type === "overlay");
+  const audioTracks = (edit.tracks || []).filter(t => t.type === "audio");
+  if (!videoTracks.length) throw Object.assign(new Error("edit.json needs at least one video track"), { code: 3 });
+
+  let baseV = null, baseA = null, baseDur = 0;
+  const main = videoTracks[0];
+  const mainClips = [...main.clips].sort((a, b) => a.outputStartFrame - b.outputStartFrame);
+  const audioMode = edit.audioSource || "preserve";
+  for (const clip of mainClips) {
+    const media = mediaById.get(clip.mediaId);
+    if (!media) throw Object.assign(new Error(`clip ${clip.id}: media ${clip.mediaId} missing`), { code: 3 });
+    const durSec = clip.sourceOut ? r(clip.sourceOut) - r(clip.sourceIn) : clip.durationFrames / FPS;
+    const idx = isImage(media)
+      ? addInput(["-loop", "1", "-t", String(clip.durationFrames / FPS), "-i", media.path])
+      : addInput(["-ss", String(r(clip.sourceIn)), "-t", String(durSec), "-i", media.path]);
+    const v = clipVideoChain(clip, media, idx);
+    const a = audioMode === "silent" ? null : clipAudioChain(clip, media, idx);
+    const trans = clip.transitionIn?.durationFrames || 0;
+    if (baseV === null) {
+      baseV = v.label; baseA = a; baseDur = clip.durationFrames;
+      continue;
+    }
+    if (trans) {
+      const ts = trans / FPS;
+      const offset = (baseDur - trans) / FPS;
+      chains.push(`[${baseV}][${v.label}]xfade=transition=${clip.transitionIn.params?.transition || "fade"}:duration=${ts.toFixed(4)}:offset=${offset.toFixed(4)}[x${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
+      baseV = `x${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      if (baseA && a) {
+        chains.push(`[${baseA}][${a}]acrossfade=d=${ts.toFixed(4)}:c1=tri:c2=tri[ax${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
+        baseA = `ax${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      }
+      baseDur += clip.durationFrames - trans;
+    } else {
+      chains.push(`[${baseV}][${v.label}]concat=n=2:v=1:a=0[c${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
+      baseV = `c${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      if (baseA && a) {
+        chains.push(`[${baseA}][${a}]concat=n=2:v=0:a=1[ac${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
+        baseA = `ac${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      } else if (a) {
+        baseA = a;
+      }
+      baseDur += clip.durationFrames;
+    }
+  }
+  const totalFrames = baseDur;
+
+  // ---- additional video tracks are treated as full-frame overlays ----
+  for (const track of videoTracks.slice(1)) {
+    for (const clip of [...track.clips].sort((a, b) => a.outputStartFrame - b.outputStartFrame)) {
+      const media = mediaById.get(clip.mediaId);
+      const idx = addInput(["-ss", String(r(clip.sourceIn)), "-t", String(r(clip.sourceOut) - r(clip.sourceIn)), "-i", media.path]);
+      clipVideoChain(clip, media, idx);
+      const ov = `v${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      const ovShift = `ovt${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      const startSec = (clip.outputStartFrame / FPS).toFixed(4);
+      chains.push(`[${ov}]setpts=PTS+${startSec}/TB[${ovShift}]`);
+      const tag = `ov${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      chains.push(`[${baseV}][${ovShift}]overlay=0:0:eof_action=pass:enable='between(t,${(clip.outputStartFrame / FPS).toFixed(4)},${((clip.outputStartFrame + clip.durationFrames) / FPS).toFixed(4)})'[${tag}]`);
+      baseV = tag;
+    }
+  }
+
+  // ---- overlay tracks (html rendered by HyperFrames, or media) ----
+  for (const track of overlayTracks) {
+    for (const clip of [...track.clips].sort((a, b) => a.outputStartFrame - b.outputStartFrame)) {
+      let idx, durSec = clip.durationFrames / FPS;
+      if (clip.mediaId) {
+        const media = mediaById.get(clip.mediaId);
+        idx = addInput(["-i", media.path]);
+      } else if (clip.html) {
+        const rendered = overlayRenders[clip.id];
+        if (!rendered) throw Object.assign(new Error(`overlay ${clip.id}: HyperFrames render missing (run the HyperFrames adapter first)`), { code: 4 });
+        idx = addInput(["-i", rendered]);
+      } else {
+        throw Object.assign(new Error(`overlay ${clip.id}: needs mediaId or html`), { code: 3 });
+      }
+      const start = clip.outputStartFrame / FPS;
+      const label = `ol${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      chains.push(`[${idx}:v]fps=${fpsArg},format=rgba,scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black@0,setpts=PTS-STARTPTS+${start.toFixed(4)}/TB[${label}]`);
+      const tag = `o${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      chains.push(`[${baseV}][${label}]overlay=0:0:eof_action=pass:enable='between(t,${start.toFixed(4)},${(start + durSec).toFixed(4)})'[${tag}]`);
+      baseV = tag;
+    }
+  }
+
+  // ---- captions ----
+  let ass = null;
+  if (edit.captions && edit.captions.cues?.length) {
+    ass = buildAss(edit.captions, { width: W, height: H, fps: FPS, brand: { tokens: brandTokens } });
+    if (ass) {
+      const assFile = path.join(workDir, "captions.ass");
+      fs.mkdirSync(workDir, { recursive: true });
+      fs.writeFileSync(assFile, ass);
+      chains.push(`[${baseV}]ass=filename='${escapeFilterPath(assFile)}'[vcap]`);
+      baseV = "vcap";
+    }
+  }
+
+  // ---- extra audio tracks (music / voiceover) ----
+  let musicLabels = [];
+  for (const track of audioTracks) {
+    for (const clip of [...track.clips].sort((a, b) => a.outputStartFrame - b.outputStartFrame)) {
+      const media = mediaById.get(clip.mediaId);
+      const idx = addInput(["-ss", String(r(clip.sourceIn)), "-t", String(r(clip.sourceOut) - r(clip.sourceIn)), "-i", media.path]);
+      const label = `au${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
+      const start = clip.outputStartFrame / FPS;
+      const filters = [
+        "aformat=sample_rates=48000:channel_layouts=stereo",
+        "asetpts=PTS-STARTPTS",
+        `volume=${clip.gainDb ?? 0}dB`,
+        `adelay=${Math.round(start * 1000)}|${Math.round(start * 1000)}`,
+        `apad`,
+        `atrim=end=${totalFrames / FPS}`
+      ];
+      for (const eff of clip.effects || []) {
+        const p = eff.params || {};
+        if (eff.id === "volume") filters.push(`volume=${p.gainDb ?? 0}dB`);
+        if (eff.id === "highpass") filters.push(`highpass=f=${p.freq ?? 80}`);
+        if (eff.id === "lowpass") filters.push(`lowpass=f=${p.freq ?? 12000}`);
+        if (eff.id === "equalizer") filters.push(`equalizer=f=${p.freq ?? 200}:t=q:w=${p.width ?? 1}:g=${p.gainDb ?? 0}`);
+        if (eff.id === "acompressor") filters.push(`acompressor=threshold=${p.thresholdDb ?? -18}dB:ratio=${p.ratio ?? 3}:attack=${p.attackMs ?? 10}:release=${p.releaseMs ?? 250}`);
+        if (eff.id === "atempo") filters.push(...atempoChain(p.factor ?? 1));
+        if (eff.id === "afade") {
+          const st = (p.startFrame || 0) / FPS, d = Math.max(1, (p.durationFrames || Math.round(FPS / 2))) / FPS;
+          filters.push(`afade=t=${p.type || "in"}:st=${st.toFixed(4)}:d=${d.toFixed(4)}`);
+        }
+        if (eff.id === "silenceremove") filters.push(`silenceremove=start_periods=1:start_threshold=${p.thresholdDb ?? -50}dB:start_silence=${((p.minSilenceSec ?? 0) * FPS).toFixed(0) / FPS}:stop_threshold=${p.thresholdDb ?? -50}dB:stop_silence=${((p.keepSilenceSec ?? 0.1) * FPS).toFixed(0) / FPS}`);
+        if (eff.id === "loudnorm") filters.push(`loudnorm=I=${p.targetLufs ?? -16}:TP=${p.truePeakDb ?? -1.5}:LRA=11`);
+      }
+      chains.push(`[${idx}:a]${filters.join(",")}[${label}]`);
+      musicLabels.push(label);
+    }
+  }
+
+  // ---- master audio ----
+  let master = baseA;
+  if (musicLabels.length) {
+    const musicMix = musicLabels.length > 1
+      ? musicLabels.map(l => `[${l}]`).join("") + `amix=inputs=${musicLabels.length}:duration=longest:normalize=0[musicmix]`
+      : `[${musicLabels[0]}]anull[musicmix]`;
+    if (musicLabels.length > 1) chains.push(musicMix); else chains.push(musicMix);
+    if (master && (edit.audio?.music?.some(m => m.duck) ?? false)) {
+      chains.push(`[${master}]asplit=2[voiceMain][voiceKey]`);
+      chains.push(`[musicmix][voiceKey]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=350[musicduck]`);
+      chains.push(`[voiceMain][musicduck]amix=inputs=2:duration=first:normalize=0[amixed]`);
+      master = "amixed";
+    } else if (master) {
+      chains.push(`[${master}][musicmix]amix=inputs=2:duration=first:normalize=0[amixed]`);
+      master = "amixed";
+    } else {
+      master = "musicmix";
+    }
+  }
+  const totalSec = totalFrames / FPS;
+  if (!master) {
+    chains.push(`anullsrc=r=48000:cl=stereo,atrim=end=${totalSec.toFixed(4)}[asilence]`);
+    master = "asilence";
+  }
+  const masterChain = [];
+  for (const id of edit.audio?.master?.chain || []) {
+    if (id === "denoise") masterChain.push("highpass=f=80", "afftdn=nf=-25");
+    else if (id === "eq") masterChain.push("equalizer=f=180:t=q:w=1:g=2");
+    else if (id === "compress") masterChain.push("acompressor=threshold=-18dB:ratio=3:attack=10:release=250");
+    else if (id === "loudnorm") masterChain.push(`loudnorm=I=${edit.output.loudness?.targetLufs ?? -16}:TP=${edit.output.loudness?.truePeakDb ?? -1.5}:LRA=11`);
+  }
+  masterChain.push(`atrim=end=${totalSec.toFixed(4)}`, "asetpts=PTS-STARTPTS");
+  chains.push(`[${master}]${masterChain.join(",")}[aout]`);
+
+  // ---- final video trim / draft scale ----
+  const vTail = [`trim=end_frame=${totalFrames}`, "setpts=PTS-STARTPTS"];
+  if (draft) vTail.push(`scale=-2:${Math.min(H, 720)}`);
+  chains.push(`[${baseV}]${vTail.join(",")}[vout]`);
+
+  const filter = chains.join(";\n");
+  const argv = [
+    "-hide_banner", "-y", "-loglevel", "error", "-stats",
+    ...inputs.flatMap(i => i.args),
+    "-filter_complex", filter,
+    "-map", "[vout]", "-map", "[aout]",
+    "-r", fpsArg,
+    "-c:v", "libx264",
+    "-preset", draft ? "veryfast" : "medium",
+    "-crf", draft ? "23" : "18",
+    "-pix_fmt", "yuv420p",
+    "-c:a", "aac", "-b:a", draft ? "128k" : "192k", "-ar", "48000",
+    "-t", totalSec.toFixed(4),
+    "-movflags", "+faststart"
+  ];
+  return { argv, filter, durationFrames: totalFrames, ass };
+}

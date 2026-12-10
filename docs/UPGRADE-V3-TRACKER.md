@@ -12,7 +12,7 @@ unverified. No row is marked shipped from documentation alone.
 |---|---|---|
 | Generic editor in `viraliassisst` only, no EzyMap writes | shipped | all changes in this repo; brand isolation tests (demo-alpha/beta + brand-memory unit tests) |
 | CapCut/Premiere-like editing, Concat or equivalent | shipped (Concat path smoke-proven) | native trims/speed curves (incl. piecewise `speedCurve`), keyframed scale/x/y/**rotate/opacity**, transitions, J/L dedicated-input audio — render-proven in `tests/unit/engine-v3.test.mjs`. **Concat 0.2.13 verified on this PC 2026-12-11**: `concat --smoke` pass, MCP headless `initialize` + `tools/list` (50 tools), and a full loop project_create → media_import → clip_add → project_save → export_start → export_wait → done (320x180, 8.0s, ffprobe-verified, isolated project at `/home/jack/concat-smoke/`). AVS keeps `edit.json` canonical; Concat is an external executor option (AGPL, never vendored) |
-| Shotcraft product route AV-08/09, hybrid AV-03/10/11 | partial | director specs + `avs-product-motion` skill define the route into canonical `edit.json`; Shotcraft/Remotion runtime still probe-only (license unverified locally), HyperFrames/native fallback documented |
+| Shotcraft product route AV-08/09, hybrid AV-03/10/11 | partial | director specs + `avs-product-motion` skill define the route into canonical `edit.json`; Shotcraft checkout verified present (`~/.claude/skills/video-shotcraft`, Apache-2.0 LICENSE, `references/` recipes; AVS probe reports available) but no Remotion render smoke yet (no remotion bin in its node_modules/.bin), HyperFrames/native fallback documented |
 | Maximize relevant design-system elements | shipped (policy+specs) | per-template director blocks require shot-motivated assets; anti-slop skill rejects blanket overlays |
 | Reference follows text/visual style exactly | shipped (mechanism) | precedence fix (DR-8); `text-style` schema; AV-12/13 measured text geometry in recipes; reference typography invariance is a tested policy (brand-memory `referenceTextPolicy` const) |
 | Same brand remembers LUT/assets/outro across sessions | shipped | `studio/brand-memory.mjs` + schema + CLI (`avs brand memory show/save/propose`); tests: persistence, isolation, project-only override, LUT mismatch→fallback, source-changed. **Approved 2026-12-11 by user** for sambanggold (local store `projects/sam-remember/brands/sambanggold/memory/`, revision 2, status locked; grade fallback eq 1.08/0.90, outro enabled 36f @30fps, assetId still null — outro asset creation pending user assets/approval) |
@@ -77,7 +77,9 @@ the previews to review.
   (candidates are ~83ms sampled estimates) and source retiming unverified.
 - Music identities: only the Waka Waka composition match (unverified remix/
   sound ID/offset). Other five tracks unknown. No BGM shipped in previews.
-- Shotcraft/Remotion: probe-only on this PC (no checkout/license check);
+- Shotcraft: checkout present at `~/.claude/skills/video-shotcraft`
+  (Apache-2.0 verified, recipes present) but no recipe render smoke yet and
+  no Remotion bin found — grammar available, render route unverified;
   native FFmpeg/HyperFrames paths are the proven baseline. (Concat MCP is
   smoke-proven — see traceability row above.)
 - RapidOCR/Chromaprint/librosa/YuNet upgrades: evaluated, not installed in

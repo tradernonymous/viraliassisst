@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-14",
+  "creator": "@planfomo",
+  "name": "Payoff Counter / Money Escalation (PlanFomo clone)",
+  "researchStatus": {
+    "research": "sample_studied",
+    "audioIdentity": "partial",
+    "implementation": "not_tested",
+    "styleApproval": "pending"
+  },
+  "evidenceNote": "Sample-studied from 1 authorized reference supplied by the user (@planfomo, TikTok video 7711367941224287510, 1080x1920 30fps, 15.068s; sound original-sound-7711368085571128086, 15.12s). Founding production cloned it onto the user's own 47 portrait MOVs (IMG_8957-IMG_9004, Sam car/sticker + tablet-chart + building footage) and the user iterated_reordered and approved the timings. One caption per shot, held the full shot. A new reference supplied in a later call is re-measured the same way; founding values below are the method's worked example, not constants.",
+  "recipes": [
+    {
+      "id": "payoff-counter",
+      "name": "Payoff Counter",
+      "sourceSample": {
+        "id": "AV14-01",
+        "file": "planfomo-7711367941224287510.mp4",
+        "durationSec": 15.068,
+        "fps": 30.0
+      },
+      "status": {
+        "research": "sample_studied",
+        "audioIdentity": "partial",
+        "implementation": "not_tested",
+        "styleApproval": "pending"
+      },
+      "structure": {
+        "shotCount": 8,
+        "cutSec": [0, 2.417, 4.167, 5.75, 7.5, 9.25, 11.0, 12.583, 15.068],
+        "beatBpm": 123,
+        "beatNote": "29 beats at ~0.488s measured on the supplied sound; the reference's own cut times above win over the beat grid (cuts land within a frame or two of beats)."
+      },
+      "shotMap": [
+        { "startSec": 0.0, "endSec": 2.417, "durationSec": 2.417, "caption": "$8", "purpose": "counter step 1 over chart/screen footage", "eventType": "measured-cut", "classification": "measured" },
+        { "startSec": 2.417, "endSec": 4.167, "durationSec": 1.75, "caption": "$78", "purpose": "counter step 2 over branding-sticker footage", "eventType": "measured-cut", "classification": "measured" },
+        { "startSec": 4.167, "endSec": 5.75, "durationSec": 1.583, "caption": "$678", "purpose": "counter step 3 over faceless character-intro footage", "eventType": "measured-cut", "classification": "measured" },
+        { "startSec": 5.75, "endSec": 7.5, "durationSec": 1.75, "caption": "$5,678", "purpose": "counter step 4 over branding-sticker footage", "eventType": "measured-cut", "classification": "measured" },
+        { "startSec": 7.5, "endSec": 9.25, "durationSec": 1.75, "caption": "$45,678", "purpose": "counter step 5 over faceless character-intro footage", "eventType": "measured-cut", "classification": "measured" },
+        { "startSec": 9.25, "endSec": 11.0, "durationSec": 1.75, "caption": "$345,678", "purpose": "counter step 6 over chart/screen footage", "eventType": "measured-cut", "classification": "measured" },
+        { "startSec": 11.0, "endSec": 12.583, "durationSec": 1.583, "caption": "$234,567.8", "purpose": "counter step 7 over branding-sticker footage", "eventType": "measured-cut", "classification": "measured" },
+        { "startSec": 12.583, "endSec": 15.068, "durationSec": 2.485, "caption": "$1,234,567.8", "purpose": "counter payoff over faceless character-intro footage (closing hold)", "eventType": "measured-cut", "classification": "measured" }
+      ],
+      "text": {
+        "anchor": { "x": 0.499, "y": 0.495 },
+        "measuredInk1080x1920": {
+          "centerXPx": 539,
+          "dollarTopPx": 893,
+          "digitTopPx": 901,
+          "digitBottomPx": 999,
+          "commaBottomPx": 1019,
+          "digitHeightPx": 98,
+          "longestCaption": "$1,234,567.8",
+          "longestCaptionWidthPx": 713,
+          "shortCaptionCheck": "$5,678",
+          "shortCaptionWidthPx": 373
+        },
+        "color": "#FFFFFF",
+        "stroke": "none",
+        "shadow": "none",
+        "weight": 700,
+        "note": "Pure white bold sans, no stroke/shadow, horizontally centered on the measured center (not necessarily canvas center). The eyeline y-band is locked: choose footage that avoids it, never move the text."
+      },
+      "fontFit": {
+        "method": "Measure glyph ink width and digit height on the reference for at least the longest and one short caption; for each candidate bold sans compute size-from-width and size-from-height; pick the font+size minimizing their spread, then verify on a render by re-measuring ink bbox (white V>230, S<30; columns with >=40px in the band).",
+        "foundingResult": {
+          "chosen": "Nimbus Sans Bold (URW Helvetica-metric clone), project-local OTF file, size 128px, weight 700",
+          "renderedCheck": "$5,678 width 375px vs ref 373px; $1,234,567.8 width 731px vs ref 713px; digits y902-996 vs ref y901-999; center x539 exact",
+          "rejected": "@fontsource-variable/inter (spread 15.0 vs 8.0 for Nimbus at the two constraints; widths and digit height cannot both match)"
+        }
+      },
+      "audioMap": {
+        "bed": "user-supplied audio file only, from 0s, full timeline; asset audio is discarded (Normalize audio=none on footage)",
+        "onsetsSec": [],
+        "note": "Beat grid measured on the founding sound: 123 BPM, 29 beats, ~0.488s. Reference cut times are authoritative; beats are evidence, not the cut law. Deliverables: with-audio master and silent master with identical picture."
+      },
+      "footageRules": {
+        "noFaces": "zero frontal+profile Haar detections in every sampled frame (5 samples/window) AND no visually visible face; hooded, back-to-camera or cropped-out character framing only. Haar false positives on car panels must be eyeball-checked before rejection.",
+        "noCrowds": "reject shots with many people unless one focus subject dominates the frame",
+        "stickerLegibility": "branding sticker fully inside the frame and outside the caption box; heuristic: dark sticker strokes adjacent to the bright car body inside caption box x353-725/y893-1018 < 400px, and >1500px of sticker strokes elsewhere in frame for sticker shots",
+        "captionBand": "bright-pixel share (gray>170) in y893-1018 < 30% so white text reads; user-supplied exact timings override this and the cost must be reported",
+        "distinctWindows": "no two shots may reuse the same source file window; reordering keeps each clip's in-point, lengths follow the position's timing",
+        "themes": "chart/screen work, branding-sticker focus, faceless character intro (in this founding order per position; a new reference's shot functions replace them)"
+      },
+      "foundingArrangement": {
+        "note": "User-reordered final order (old shot numbers): 8,3,7,2,6,1,4,5 with positions 5 and 8 re-timed by the user (shot5 was6: IMG_8970 2.25-4.00s; shot8 was5: IMG_9002 0.10-2.59s). Exact user timings always win over search results; verify and flag conflicts, never silently substitute."
+      }
+    }
+  ]
+}

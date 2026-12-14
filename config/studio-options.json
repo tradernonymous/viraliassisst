@@ -335,12 +335,13 @@
         {
           "id": "recipe",
           "type": "select",
-          "label": "Recipe (AV-12/AV-13)",
+          "label": "Recipe (AV-12/13/14)",
           "default": "auto",
           "when": {
             "template": [
               "AV-12",
-              "AV-13"
+              "AV-13",
+              "AV-14"
             ]
           },
           "options": [
@@ -371,6 +372,10 @@
             {
               "id": "event-mini-documentary",
               "label": "AV-13 Event Mini-Documentary"
+            },
+            {
+              "id": "payoff-counter",
+              "label": "AV-14 Payoff Counter"
             }
           ]
         }
@@ -441,6 +446,10 @@
             {
               "id": "AV-13",
               "label": "AV-13 Cinematic Lifestyle / Reaction / Event Documentary (Munah Rashid)"
+            },
+            {
+              "id": "AV-14",
+              "label": "AV-14 Payoff Counter / Money Escalation (PlanFomo clone)"
             }
           ]
         },

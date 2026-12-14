@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-14",
+  "hardChecks": [
+    "shot count and cut times match the measured reference exactly (founding sample: 8 shots, cuts 2.417/4.167/5.75/7.50/9.25/11.0/12.583s, total 15.068s)",
+    "caption texts, order, color (#FFFFFF), weight and font character match the reference measurement; font chosen by the width+height fit method and re-measured on the render (founding: center x539, digits y901-999 on 1080x1920)",
+    "caption eyeline never moved to dodge footage; footage windows avoid the caption box instead",
+    "zero visible faces in every shot (Haar frontal+profile clean on sampled frames, eyeball-confirmed; known car-panel false positives documented)",
+    "no crowd shots without one dominant focus; themes present: chart/screen, branding sticker, faceless character intro",
+    "sticker shots: sticker fully in frame and legible outside the caption box (heuristic inBox < 400px unless user exact timings override, flagged)",
+    "no source window reused between shots; reorders keep in-points with their clips and position lengths",
+    "audio bed is the supplied sound file only (asset audio discarded); with-audio and no-audio masters delivered with identical picture, 1080x1920, matching duration",
+    "full-bleed 9:16, no letterbox bars unless the user asks to replicate reference bars",
+    "no intro unless requested; brand outro only when a design system is attached"
+  ],
+  "forbiddenTreatments": [
+    "visible face in any frame",
+    "crowd establishing shots as filler",
+    "caption moved/resized/recolored away from the measured eyeline for convenience",
+    "sticker cropped by frame edge or hidden under the caption box (non-user-directed windows)",
+    "fabricated counter figures or earnings claims beyond the measured reference/user-supplied captions",
+    "asset or reference original audio in the master",
+    "letterbox bars copied from the reference when full-bleed was chosen",
+    "transition/effect spam; cuts detached from the measured reference cuts"
+  ],
+  "subjectiveChecks": [
+    "pacing against the reference cuts and beat evidence",
+    "hook and payoff escalation readability",
+    "sticker and character focus hierarchy",
+    "style fidelity to the reference text treatment"
+  ],
+  "previews": {
+    "required": [
+      "9x16"
+    ],
+    "optional": [
+      "16x9",
+      "1x1",
+      "4x5"
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "AV-14",
+  "name": "Payoff Counter / Money Escalation (PlanFomo clone)",
+  "revision": 1,
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "formats": [
+    {
+      "id": "9x16",
+      "tested": true
+    },
+    {
+      "id": "16x9",
+      "tested": false
+    },
+    {
+      "id": "1x1",
+      "tested": false
+    },
+    {
+      "id": "4x5",
+      "tested": false
+    }
+  ],
+  "capabilities": {
+    "captions": true,
+    "reframing": true,
+    "motion": true,
+    "compositing": true
+  },
+  "defaults": {
+    "mode": "A",
+    "format": "9x16",
+    "durationSec": 15.068,
+    "captions": "payoff-counter",
+    "intensity": "high",
+    "freedom": "balanced"
+  },
+  "primaryFormat": "9x16",
+  "tags": [
+    "payoff-counter",
+    "money-counter",
+    "planfomo",
+    "sticker-branding",
+    "faceless-intro",
+    "sample-studied"
+  ],
+  "recipes": [
+    "payoff-counter"
+  ],
+  "creator": "@planfomo",
+  "researchStatus": {
+    "research": "sample_studied",
+    "audioIdentity": "partial",
+    "implementation": "not_tested",
+    "styleApproval": "pending"
+  },
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-reference",
+    "avs-reference-forensics",
+    "avs-text-fidelity",
+    "avs-beat-sync",
+    "avs-footage-editor",
+    "avs-color-grading",
+    "avs-audio-editor",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa",
+    "avs-payoff-counter"
+  ],
+  "conditionalSkills": [
+    "avs-clipper",
+    "avs-semantic-selection",
+    "avs-shot-matching",
+    "avs-cinematography",
+    "avs-reframing",
+    "avs-velocity",
+    "avs-transitions",
+    "avs-caption-editor",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-bookends",
+    "avs-motion",
+    "avs-product-motion"
+  ],
+  "director": {
+    "provenance": "sample-studied (see recipes.json); founding production 2026-12-14: @planfomo reference cloned onto the user's own Sam footage at the user's direction, iterated and approved by the user",
+    "recipeIds": [
+      "payoff-counter"
+    ],
+    "rule": "Call shape: the user supplies only (1) a reference video, (2) an audio/sound file, (3) an assets path. Measure the reference (cuts, caption texts, caption geometry, font fit), search the assets under the hard constraints in contract.json, lock captions to the measured eyeline, and deliver with-audio + no-audio masters. Footage is always the user's own authorized media."
+  }
+}

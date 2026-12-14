@@ -45,7 +45,7 @@ node scripts/avs.mjs package my-project
 | FFmpeg renderer: multi-clip tracks, transitions, transforms, keyframed zoom/pan, color, captions (ASS), audio chain, ducking, speed | shipped |
 | HyperFrames overlay adapter (HTML/GSAP → clip → composite) | shipped, preview-tested |
 | Analysis: faster-whisper ASR, PySceneDetect shots, Tesseract OCR, OpenCV face boxes, audio events, overlapping window packets, content-addressed cache | shipped |
-| 13 template contracts (AV-01…AV-13; AV-12 @ezekiel_fx and AV-13 @munahrashid are sample-studied with 3 measured recipes each in `recipes.json`), style specs, independent 9:16 + 16:9 layouts, preview renders | shipped |
+| 14 template contracts (AV-01…AV-14; AV-12 @ezekiel_fx and AV-13 @munahrashid sample-studied with 3 measured recipes each; AV-14 @planfomo payoff-counter sample-studied, three-input call: reference video + audio + assets path), style specs, independent 9:16 + 16:9 layouts, preview renders | shipped |
 | Universal brand resolver: neutral, saved, local, DESIGN.md, tokens, GitHub, website | shipped |
 | Reference video analyzer with provenance and measured-vs-inferred separation | shipped |
 | QA gate + delivery package: captions SRT/ASS, thumbnails, OTIO subset, publish.md, receipt | shipped |

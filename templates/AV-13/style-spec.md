@@ -3,7 +3,7 @@
 Reference creator: **@munahrashid**. Three **sample-studied** recipes
 (machine-readable maps in `recipes.json`): `setup-reaction-proof`,
 `lifestyle-montage`, `event-mini-documentary`. This replaces the former
-provisional POV direction entirely. There is no AV-14. Real user footage leads; never recreate people or generate
+provisional POV direction entirely. (AV-14 payoff-counter is a separate template and does not change AV-13.) Real user footage leads; never recreate people or generate
 generic luxury B-roll.
 
 **Status:** `research=sample_studied`, `audio_identity=partial`,

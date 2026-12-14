@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-14",
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "requiredTreatments": [
+    "three-input call: user supplies reference video + audio file + assets path only; everything else is measured or derived by the agent (see skills/avs-payoff-counter/SKILL.md)",
+    "copy the reference exactly: same shot count, same cut times, same caption texts in the same order, same font character (measured fit), same colors; one caption per shot held for the full shot window",
+    "caption eyeline lock: caption ink center at the measured reference center (founding sample x=539/1080, digits y901-999/1920); NEVER move the caption to avoid footage - pick footage that avoids the caption box",
+    "full-bleed 9:16 picture, no letterbox bars (founding-sample user decision overrides replicating the reference bars)",
+    "footage-first: real user footage only, themes cycle chart/screen work, branding-sticker focus, faceless character intro",
+    "two focuses only: the main character and the subject's branding sticker; sticker must stay fully in frame and legible (not cropped by the frame edge, not hidden inside the caption box)",
+    "audio bed is the user-supplied audio file only; asset original audio is never used; deliver final-with-audio and final-no-audio masters with identical picture",
+    "hard cuts on the measured reference cuts; no added transitions, push-ins or effects",
+    "no intro unless requested; approved brand outro only when a design system is attached (same global rules)"
+  ],
+  "prohibitedTreatments": [
+    "any visible face in any shot window (frontal or profile); faceless/hooded/back-to-camera character shots only",
+    "crowd or many-people shots unless one focus subject clearly dominates",
+    "moving, resizing or repositioning the caption away from the measured eyeline to dodge bright footage or stickers",
+    "sticker cropped by the frame edge or covered by the caption box (user-supplied exact in/out timings are the only exception, and must be flagged with the readability cost)",
+    "reusing the same source window for two shots (reordered shots keep distinct windows)",
+    "asset original audio, reference-video audio, or any audio other than the supplied sound file",
+    "invented counter figures: caption texts are reproduced from the measured reference or supplied by the user, never fabricated earnings/payout claims",
+    "preview/reference/creator footage as production footage; generated replacement B-roll"
+  ],
+  "assetRoles": [
+    "chart-screen",
+    "branding-sticker",
+    "character-intro",
+    "detail-insert",
+    "music"
+  ],
+  "timingConstraints": {
+    "hookMaxSec": 2.417,
+    "minShotSec": 1.583,
+    "maxShotSec": 2.485,
+    "payoffHoldSec": 1,
+    "transitionFrames": 0,
+    "pushInFrames": 0,
+    "note": "Founding sample: 8 shots, cuts at 0, 2.417, 4.167, 5.75, 7.50, 9.25, 11.0, 12.583, 15.068s (123 BPM bed; reference cuts win over the beat grid). A new reference's measured cuts replace these."
+  },
+  "brandConstraints": [
+    "the branding sticker is filmed subject matter inside the user's footage, not an overlay asset; never add brand overlays, logos or bookends from this template alone",
+    "unapproved brand assets must not render",
+    "saved brand grade may apply to footage only, never to the counter captions"
+  ],
+  "references": {
+    "styleEvidence": [
+      "recipes.json"
+    ],
+    "note": "SAMPLE-STUDIED from 1 reference (@planfomo TikTok 7711367941224287510, sound original-sound-7711368085571128086) cloned in the founding 2026-12-14 production onto IMG_8957..IMG_9004 (Sam assets). Rendered exhibit: previews/AV-14-9x16-preview.mp4 (user's own footage). Exact reference font identity unverified - Nimbus Sans Bold 128px is the measured best fit (see recipes.json fontFit). No creator media, audio or branding copied."
+  }
+}

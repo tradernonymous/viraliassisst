@@ -3,7 +3,7 @@
 Canonical operational states, gates and artifacts for every AVS production,
 regardless of coding agent. Entry skill: `skills/avs-master-editor/SKILL.md`.
 Template director specs: `templates/AV-xx/style-spec.md` (+ `recipes.json`
-for AV-12/AV-13). Requirement traceability: `docs/UPGRADE-V3-TRACKER.md`.
+for AV-12/13/14). Requirement traceability: `docs/UPGRADE-V3-TRACKER.md`.
 
 ## Production dimensions
 
@@ -90,12 +90,18 @@ Reference: run reference forensics — provenance, shot map, text fingerprint,
 transition/velocity evidence, audio map, grade look, rights, confidence.
 Distinguish measured vs estimated vs authored reconstruction; keep raw
 candidates separate from confirmed edits. Template: load the one selected
-template's contract/style-spec (and `recipes.json` recipe for AV-12/AV-13).
+template's contract/style-spec (and `recipes.json` recipe for AV-12/13/14).
 Never use previews or creator files as production footage; preview-sourced
 media fails ingest.
 
 Artifacts: `references/reference.style.json` (+ findings), or template lock
 in resolved-production.
+
+**AV-14 payoff-counter:** call with reference video + audio + assets path only.
+Measure the reference cuts/captions/font, search assets under the template's
+hard rules (no faces/crowds, eyeline-locked captions, sticker legibility,
+distinct windows), and deliver with-audio + no-audio masters. Procedure:
+`skills/avs-payoff-counter/SKILL.md`; measurements: `templates/AV-14/recipes.json`.
 
 ### 6. BRAND RESOLVE
 
@@ -164,7 +170,7 @@ brand history.
 |---|---|---|
 | avs-master-editor, avs-handoff | every production | resolved decisions, plan digest |
 | avs-media-analysis, avs-clipper, avs-semantic-selection | every ingest; clipper on `clip` | hashed analysis, candidate ledger |
-| avs-reference, avs-reference-forensics, avs-shot-matching, avs-text-fidelity | reference treatment / AV-12/13 recipes | shot/typography/audio maps + provenance |
+| avs-reference, avs-reference-forensics, avs-shot-matching, avs-text-fidelity | reference treatment / AV-12/13/14 recipes | shot/typography/audio maps + provenance |
 | avs-footage-editor, avs-hook-editor, avs-narrative-editor | all footage-led edits | rough cut, proof, shot plan |
 | avs-cinematography, avs-reframing, avs-velocity, avs-transitions | shot plan requires | ROI/ease/retime/cut maps (rendered fixtures) |
 | avs-audio-editor, avs-beat-sync, avs-caption-editor | audio/captions selected | cue sheet, stem policy, sync maps |

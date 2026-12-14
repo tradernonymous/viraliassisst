@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-14 Payoff Counter · 9:16</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .scene { position: absolute; inset: 0;
+    background:
+      radial-gradient(90% 40% at 50% 30%, color-mix(in srgb, var(--avs-accent) 18%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, #0d0f14 0%, #0a0b0e 60%, #101114 100%); }
+  .car { position: absolute; left: 18%; right: 6%; top: 12%; height: 52%;
+    border: 3px solid rgba(255,255,255,0.35); border-radius: 18% 22% 12% 14% / 10%;
+    background: linear-gradient(160deg, rgba(240,240,240,0.16), rgba(240,240,240,0.03) 55%); }
+  .sticker { position: absolute; left: 34%; top: 26%; font: 800 9vw/1 var(--avs-sans, sans-serif);
+    color: rgba(10,10,12,0.85); letter-spacing: -0.02em; transform: rotate(-4deg); }
+  .counter { position: absolute; left: 0; right: 0; top: 46.5%; text-align: center;
+    font: 700 6.2vw/1.18 var(--avs-sans, sans-serif); color: #FFFFFF; }
+  .tc { position: absolute; right: 7%; top: 5%; font: 600 1.2vw var(--avs-mono); color: var(--avs-muted); letter-spacing: 0.12em; }
+  .foot { position: absolute; left: 7%; right: 7%; bottom: 6%; text-align: center;
+    font-size: 1.3vw; color: var(--avs-muted); letter-spacing: 0.18em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-14-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="15.068">
+  <div class="scene anim-fade-in">
+    <div class="car"></div>
+    <div class="sticker">SAM</div>
+  </div>
+  <div class="tc anim-fade-in d2">AV-14 · 9:16 · full-bleed</div>
+  <div class="counter anim-fade-in d2">$1,234,567.8</div>
+  <div class="foot">payoff counter · caption eyeline locked · no bars</div>
+</div>
+</body>
+</html>

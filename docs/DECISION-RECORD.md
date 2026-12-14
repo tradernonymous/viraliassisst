@@ -59,7 +59,7 @@ are sample-studied from authorized uploads: `templates/AV-xx/recipes.json`
 carries shot maps, audio onsets, tempo candidates, text geometry, grade trials
 and explicit unknowns. Statuses: `research=sample_studied`,
 `audio_identity=partial`, `implementation=not_tested` (until user approval),
-`style_approval=pending`. There is no AV-14.
+`style_approval=pending`. AV-14 was added later (DR-11).
 
 **Why.** The V3 master handoff supersedes earlier provisional briefs; measured
 evidence replaces creator guesses. Exact fonts/LUTs/retiming and most music
@@ -109,3 +109,26 @@ verified).
 **Boundary.** Opacity fades RGB toward black (fade-effect semantics), it does
 not alpha-composite. Speech speed curves still require pitch-preserving
 atempo (already the audio path) and caption remapping by the same map.
+
+
+## DR-11: AV-14 payoff-counter template (three-input clone call)
+
+**Decision.** AV-14 (@planfomo payoff-counter, `templates/AV-14/`) is added
+at the user's request from the founding 2026-12-14 production, superseding
+DR-7's "no AV-14" line (which referred to the discarded provisional
+direction). Call shape: the user supplies only a reference video, an audio
+file and an assets path (`skills/avs-payoff-counter/SKILL.md`); the agent
+measures cuts/captions/font, searches footage under hard constraints (no
+faces, no crowds, caption-eyeline lock, sticker legibility, distinct
+windows), and delivers with-audio + no-audio masters. User-dictated timings
+and reorders always win, with conflicts flagged, never silently substituted.
+
+**Why.** The founding clone was iterated and approved by the user shot by
+shot (exact reference cuts, eyeline-locked counter captions, measured
+Nimbus Sans Bold 128px fit, full-bleed 9:16 by user choice over reference
+bars). Codifying it makes every future call a three-input job.
+
+**Boundary.** Sample-studied from one reference; `implementation=not_tested`
+until an AVS-native (`edit.json`) render passes, `style_approval=pending`.
+Counter captions are reproduced from the measured reference or supplied by
+the user — never invented earnings claims. No creator media/audio copied.

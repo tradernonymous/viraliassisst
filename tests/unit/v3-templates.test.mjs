@@ -8,8 +8,8 @@ import { normalizeProduction, resolveProduction, validateProduction, groupProduc
 
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
 
-test("all 13 templates validate and carry V3 director routing", () => {
-  for (let i = 1; i <= 13; i++) {
+test("all 14 templates validate and carry V3 director routing", () => {
+  for (let i = 1; i <= 14; i++) {
     const id = `AV-${String(i).padStart(2, "0")}`;
     const tpl = read(`templates/${id}/template.json`);
     assert.deepEqual(validateAgainstSchema("template.schema.json", tpl), [], `${id} schema`);
@@ -51,7 +51,7 @@ test("AV-12 is Ezekiel FX with three measured recipes; AV-13 is Munah, not POV",
   assert.ok(!/POV/i.test(tpl13.name));
 });
 
-test("no active AV-14 or Billsricci production references remain", () => {
+test("no Billsricci production references remain", () => {
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(d =>
     d.isDirectory() ? (d.name === "node_modules" || d.name === "projects" ? [] : walk(path.join(dir, d.name))) : [path.join(dir, d.name)]);
   const offenders = [];
@@ -60,10 +60,36 @@ test("no active AV-14 or Billsricci production references remain", () => {
     if (f.includes("UPGRADE-V3-TRACKER") || f.endsWith("v3-templates.test.mjs")) continue;
     const txt = fs.readFileSync(f, "utf8");
     if (/billsricci/i.test(txt) && !f.includes("DECISION-RECORD")) offenders.push(f);
-    const badAv14Line = txt.split("\n").some(l => /AV-14/.test(l) && !/no AV-14/i.test(l));
-    if (badAv14Line) offenders.push(f);
   }
   assert.deepEqual(offenders.map(f => path.relative(ROOT, f)), []);
+});
+
+test("AV-14 is PlanFomo payoff-counter with measured eyeline recipe, three-input call", () => {
+  const tpl = read("templates/AV-14/template.json");
+  assert.match(tpl.name, /Payoff Counter/);
+  assert.equal(tpl.creator, "@planfomo");
+  assert.deepEqual(tpl.recipes, ["payoff-counter"]);
+  assert.ok(tpl.requiredSkills.includes("avs-payoff-counter"), "AV-14 routes to its skill");
+  const recipes = read("templates/AV-14/recipes.json");
+  assert.equal(recipes.creator, "@planfomo");
+  assert.equal(recipes.recipes.length, 1);
+  const r = recipes.recipes[0];
+  assert.equal(r.id, "payoff-counter");
+  assert.equal(r.shotMap.length, 8, "reference shot count copied exactly");
+  let prev = -1;
+  for (const s of r.shotMap) {
+    assert.ok(s.startSec > prev, "shot starts monotonic");
+    assert.ok(s.endSec > s.startSec);
+    assert.match(s.caption, /^\$[0-9,\.]+$/, "counter caption per shot");
+    prev = s.startSec;
+  }
+  assert.ok(Math.abs(r.text.anchor.x - 0.499) < 0.01, "eyeline center x locked");
+  assert.equal(r.text.measuredInk1080x1920.centerXPx, 539);
+  assert.equal(r.footageRules.noFaces.includes("zero"), true);
+  const spec = fs.readFileSync(path.join(ROOT, "templates/AV-14/style-spec.md"), "utf8");
+  for (const need of ["reference video", "audio", "assets path", "eyeline", "final-no-audio"]) {
+    assert.ok(spec.toLowerCase().includes(need), `style-spec documents ${need}`);
+  }
 });
 
 test("Studio intake resolves operation/treatment/recipe with reasons", () => {

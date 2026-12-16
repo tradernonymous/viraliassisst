@@ -11,7 +11,7 @@
   "formats": [
     {
       "id": "9x16",
-      "tested": false
+      "tested": true
     },
     {
       "id": "16x9",

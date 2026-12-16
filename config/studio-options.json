@@ -335,13 +335,14 @@
         {
           "id": "recipe",
           "type": "select",
-          "label": "Recipe (AV-12/13/14)",
+          "label": "Recipe (AV-12/13/14/15)",
           "default": "auto",
           "when": {
             "template": [
               "AV-12",
               "AV-13",
-              "AV-14"
+              "AV-14",
+              "AV-15"
             ]
           },
           "options": [
@@ -376,6 +377,10 @@
             {
               "id": "payoff-counter",
               "label": "AV-14 Payoff Counter"
+            },
+            {
+              "id": "fib-golden-zone",
+              "label": "AV-15 Fibonacci Golden Zone"
             }
           ]
         }
@@ -450,6 +455,10 @@
             {
               "id": "AV-14",
               "label": "AV-14 Payoff Counter / Money Escalation (PlanFomo clone)"
+            },
+            {
+              "id": "AV-15",
+              "label": "AV-15 Fibonacci Golden Zone Entry (TradingView education clone)"
             }
           ]
         },

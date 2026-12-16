@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-15",
+  "creator": "unknown (YouTube Shorts _5lXFWL5xdM, supplied by the user)",
+  "name": "Fibonacci Golden Zone Entry (TradingView education clone)",
+  "researchStatus": {
+    "research": "sample_studied",
+    "audioIdentity": "unknown",
+    "implementation": "not_tested",
+    "styleApproval": "pending"
+  },
+  "evidenceNote": "Sample-studied from 1 authorized reference supplied by the user (YouTube Short _5lXFWL5xdM, 608x1080 download of a 9:16 short, 30 fps, 29.608s, music only, no narration). Frame-measured 2026-12-16 at 1fps plus 2-10fps windows around every event: flash-forward hook, chroma-keyed pointing meme, purple arc + zigzag + SUPPORT ZONE annotation build, ENTRY SHORT pill, 100% measured-move arrow, TARGET line, TradingView short-position tool with percent labels, pink PDF-style notes card twice, TP hit, 3D perspective tilt finale. Beat boundaries below are that measurement rounded to a 30.0s timeline. A new reference is re-measured the same way; these values are the method's worked example, not constants. No reference frames, cartoons, music or branding are copied.",
+  "recipes": [
+    {
+      "id": "fib-golden-zone",
+      "name": "Fibonacci Golden Zone Entry",
+      "sourceSample": {
+        "id": "AV15-01",
+        "file": "youtube-shorts-_5lXFWL5xdM.webm",
+        "durationSec": 29.608,
+        "fps": 30.0,
+        "resolution": "608x1080 (scaled download of the 9:16 original)"
+      },
+      "status": {
+        "research": "sample_studied",
+        "audioIdentity": "unknown",
+        "implementation": "not_tested",
+        "styleApproval": "pending"
+      },
+      "structure": {
+        "shotCount": 11,
+        "cutSec": [0, 0.6, 3.0, 8.0, 11.0, 15.0, 17.8, 23.0, 26.0, 28.0, 29.2, 30.0],
+        "beatBpm": null,
+        "beatNote": "Reference carries a music bed with no verified BPM; the measured scene boundaries are the timing law. Narration lines are written to land inside their beat windows."
+      },
+      "shotMap": [
+        { "startSec": 0.0, "endSec": 0.6, "durationSec": 0.6, "beat": "flash-hook", "purpose": "flash-forward of the finished setup (ENTRY / STOP-LOSS / TARGET + percent) then torn-paper snap to the bare white chart", "narration": "Fibonacci retracement - ni cara Sam entry.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 0.6, "endSec": 3.0, "durationSec": 2.4, "beat": "meme-in", "purpose": "green-screen pointing meme chroma-keyed bottom-right; swing high/low markers appear", "narration": "Tengok. Sam ajar satu setup.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 3.0, "endSec": 8.0, "durationSec": 5.0, "beat": "fib-build", "purpose": "fib drawn swing high to swing low; levels 0.382 / 0.50 / 0.618 draw in; gold band 0.50-0.68; white swing path", "narration": "Tarik dari swing high ke swing low. Zon 0.50 sampai 0.68 - golden zone.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 8.0, "endSec": 11.0, "durationSec": 3.0, "beat": "confluence", "purpose": "descending trendline drawn; price retraces into fib zone + trendline; two-color support/zone labels", "narration": "Fib satu je tak cukup. Tengok trendline - dua-dua kata sell. Itu confluence.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 11.0, "endSec": 15.0, "durationSec": 4.0, "beat": "trade-plan", "purpose": "confirmation candle circled; gold ENTRY pill; stop line above swing; 100% measured-move arrow; TARGET line; position box with TP percent + arrow", "narration": "Tunggu candle confirm. Entry sini, stop loss atas swing. Target 11 percent - risk reward satu tiga.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 15.0, "endSec": 17.8, "durationSec": 2.8, "beat": "notes-card-1", "purpose": "PDF-style notes card slides in (fib rules), pointer hand; authored-fresh card art", "narration": "Ni notes korang - simpan. Tarik fib: 0.382, 0.50, 0.618.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 17.8, "endSec": 23.0, "durationSec": 5.2, "beat": "price-playout", "purpose": "price plays forward, candles retrace through the golden zone toward target", "narration": "Price dah masuk zone. Sabar, biar candle decide.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 23.0, "endSec": 26.0, "durationSec": 3.0, "beat": "notes-card-2", "purpose": "notes card slides in a second time (entry checklist)", "narration": "Checklist: trendline, fib, candle confirm. Baru entry.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 26.0, "endSec": 28.0, "durationSec": 2.0, "beat": "tp-hit", "purpose": "candles drive down and hit TARGET; percent flashes; white arrow marks the touch", "narration": "TP kena! 11 percent.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 28.0, "endSec": 29.2, "durationSec": 1.2, "beat": "tilt-3d", "purpose": "the whole scene tilts into a 3D perspective card as price reverses right after TP", "narration": "Price terus reverse. Sam keluar. Jangan tamak.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 29.2, "endSec": 30.0, "durationSec": 0.8, "beat": "hold-end", "purpose": "3D card holds to the end; approved outro only if a design system is attached", "narration": "Faham? Follow Sam.", "eventType": "measured-beat", "classification": "measured" }
+      ],
+      "text": {
+        "anchor": { "x": 0.5, "y": 0.35 },
+        "color": "#11151D",
+        "accent": "#D4AF37",
+        "weight": 700,
+        "note": "Chart annotation labels are authored per element (pills, level tags, TP percent) rather than one locked caption eyeline; the hook flash text sits centered at y0.35. Labels never overlap the top-left monogram zone (x < 0.16, y < 0.06)."
+      },
+      "palette": {
+        "chartBackground": "#FFFFFF",
+        "grid": "#E9EDF3",
+        "axisText": "#64748B",
+        "candleBull": "#26A69A",
+        "candleBear": "#EF5350",
+        "drawingBullish": "#D4AF37",
+        "drawingBearish": "#11151D",
+        "note": "Exactly two drawing colors (gold bullish, graphite bearish); candle green/red is chart data, not a drawing. No third annotation color anywhere."
+      },
+      "audioMap": {
+        "bed": "ElevenLabs narration (voice Adli Halim, ms-MY, ~90 words) from 0s across the full timeline, plus a light licensed beat ducked under the VO; the reference's own music is not copied",
+        "onsetsSec": [0.6, 3.0, 8.0, 11.0, 15.0, 17.8, 23.0, 26.0, 28.0, 29.2],
+        "music": { "identification": "unknown", "licenseStatus": "unverified", "note": "Reference bed unidentified; production uses a licensed/local bed, never the reference audio." },
+        "note": "Narration lines are fixed to their beat windows (see shotMap); TTS is generated once and trimmed to fit, never stretched past 1.05x. Deliverables: with-narration master and music-only master with identical picture."
+      },
+      "meme": {
+        "role": "hook",
+        "windowSec": [0.6, 3.0],
+        "treatment": "green-screen source keyed with the chromakey effect from config/effects.json, placed bottom-right, never covering chart labels or the monogram",
+        "source": "licensed/authorized chart-pointing meme clip supplied or approved by the user; never a frame of the reference video"
+      },
+      "footageRules": {
+        "chartSources": "user-authorized screen recordings of the user's own charts, or agent-authored chart frames from user-supplied market data; never reference frames",
+        "notesCardArt": "authored fresh (gold header, Sam-brand line art); never the reference's cartoons or pixel layout",
+        "branding": "top-left monogram only, static, full duration; no other brand overlays; no intro",
+        "noReferenceMedia": "zero frames, audio, fonts-as-identities, cartoons or logos taken from the reference video",
+        "distinctWindows": "if real footage windows are used, no two beats reuse the same source window"
+      }
+    }
+  ]
+}

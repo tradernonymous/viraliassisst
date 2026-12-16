@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-15",
+  "hardChecks": [
+    "11 beats at the measured windows: cuts 0.6/3.0/8.0/11.0/15.0/17.8/23.0/26.0/28.0/29.2s, total 30.0s (reference 29.608s rounded)",
+    "chart background is white (#FFFFFF) with grid #E9EDF3 and axis #64748B; candles standard TradingView #26A69A / #EF5350",
+    "exactly two drawing colors present (#D4AF37 bullish, #11151D bearish); pixel-sample every annotation and fail on a third hue",
+    "top-left sambanggold monogram present full duration, ~5% frame width, no label overlapping the keep-out zone (x<0.16, y<0.06)",
+    "flash-forward hook shows the finished setup for <=0.6s before the snap to the bare chart",
+    "TP displays the percent number plus an arrow; notes card appears twice (15.0-17.8s, 23.0-26.0s) and is authored fresh (gold header, Sam art)",
+    "3D perspective tilt runs 28.0-29.2s and holds to 30.0s",
+    "meme is chroma-keyed (chromakey effect) only in 0.6-3.0s, bottom-right, not covering labels or the monogram; no reference frames anywhere",
+    "narration is ElevenLabs ms-MY (Adli Halim or user-cloned Sam voice), lines land inside their beat windows, no clipping or >1.05x stretch",
+    "drawings inventory complete and nothing extra: fib levels, 0.50-0.68 band, one trendline, swing path, entry/stop/target lines, one position box",
+    "no reference audio, cartoons or logos in any master; with-narration and music-only masters share identical picture, 1080x1920",
+    "no intro; brand outro only when a design system is attached and approved"
+  ],
+  "forbiddenTreatments": [
+    "a third annotation color on the chart",
+    "dark chart background copied from the reference",
+    "reference frames, cartoons, music or branding reused",
+    "labels covering the monogram or TP percent",
+    "narration drift outside its beat window or fabricated trading claims beyond the taught setup",
+    "captions-on by default (reference carries none)",
+    "transition/effect spam; beats detached from the measured windows"
+  ],
+  "subjectiveChecks": [
+    "pacing against the measured beat windows",
+    "hook immediacy and payoff readability of the TP percent",
+    "hierarchy: fib zone > trendline > labels",
+    "narration sounds like Sam's casual Malay style, not read-aloud",
+    "style fidelity to the reference scene grammar"
+  ],
+  "previews": {
+    "required": [
+      "9x16"
+    ],
+    "optional": [
+      "16x9",
+      "1x1",
+      "4x5"
+    ]
+  }
+}

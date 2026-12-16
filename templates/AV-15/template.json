@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "AV-15",
+  "name": "Fibonacci Golden Zone Entry (TradingView education clone)",
+  "revision": 1,
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "formats": [
+    {
+      "id": "9x16",
+      "tested": false
+    },
+    {
+      "id": "16x9",
+      "tested": false
+    },
+    {
+      "id": "1x1",
+      "tested": false
+    },
+    {
+      "id": "4x5",
+      "tested": false
+    }
+  ],
+  "capabilities": {
+    "captions": true,
+    "reframing": false,
+    "motion": true,
+    "compositing": true,
+    "selective3d": true
+  },
+  "defaults": {
+    "mode": "A",
+    "format": "9x16",
+    "durationSec": 30.0,
+    "captions": "off",
+    "intensity": "high",
+    "freedom": "balanced"
+  },
+  "primaryFormat": "9x16",
+  "tags": [
+    "fibonacci",
+    "golden-zone",
+    "tradingview",
+    "trading-education",
+    "chart-annotation",
+    "chromakey-meme",
+    "notes-card",
+    "malay-narration",
+    "sambanggold",
+    "sample-studied"
+  ],
+  "recipes": [
+    "fib-golden-zone"
+  ],
+  "creator": "unknown (YouTube Shorts _5lXFWL5xdM, supplied by the user)",
+  "researchStatus": {
+    "research": "sample_studied",
+    "audioIdentity": "unknown",
+    "implementation": "not_tested",
+    "styleApproval": "pending"
+  },
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-media-analysis",
+    "avs-reference",
+    "avs-reference-forensics",
+    "avs-text-fidelity",
+    "avs-beat-sync",
+    "avs-motion",
+    "avs-audio-editor",
+    "avs-brand",
+    "avs-brand-memory",
+    "avs-editor",
+    "avs-anti-slop",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-clipper",
+    "avs-semantic-selection",
+    "avs-shot-matching",
+    "avs-caption-editor",
+    "avs-bookends",
+    "avs-product-motion",
+    "avs-color-grading"
+  ],
+  "director": {
+    "provenance": "sample-studied (see recipes.json); reference measured frame-by-frame 2026-12-16 from the YouTube Short the user supplied; plan approved by the user before build",
+    "recipeIds": [
+      "fib-golden-zone"
+    ],
+    "rule": "Rebuild the reference's editing grammar (flash-forward hook, chroma-keyed meme, annotation build, trade plan with %, PDF-style notes cards, TP play-out, 3D tilt finale) on a WHITE chart with exactly two drawing colors, Sam's brand tokens (SAMBANGGOLD gold), a top-left mini monogram, and ElevenLabs Malay narration in Sam's speaking style. All chart content, drawings and notes-card art are authored fresh; no reference frames, cartoons or audio are copied. Footage/media is always the user's own authorized sources."
+  }
+}

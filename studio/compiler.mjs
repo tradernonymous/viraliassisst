@@ -48,7 +48,7 @@ const TEMPLATE_OBJECTIVE = {
   "AV-03": "education", "AV-09": "education", "AV-11": "education",
   "AV-04": "viral-montage", "AV-05": "viral-montage", "AV-07": "viral-montage",
   "AV-13": "viral-montage", "AV-06": "silent-music", "AV-12": "viral-montage", "AV-14": "viral-montage",
-  "AV-08": "product-cinematic"
+  "AV-15": "education", "AV-08": "product-cinematic"
 };
 
 export function listTemplates() {

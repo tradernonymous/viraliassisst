@@ -8,8 +8,8 @@ import { normalizeProduction, resolveProduction, validateProduction, groupProduc
 
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
 
-test("all 14 templates validate and carry V3 director routing", () => {
-  for (let i = 1; i <= 14; i++) {
+test("all 15 templates validate and carry V3 director routing", () => {
+  for (let i = 1; i <= 15; i++) {
     const id = `AV-${String(i).padStart(2, "0")}`;
     const tpl = read(`templates/${id}/template.json`);
     assert.deepEqual(validateAgainstSchema("template.schema.json", tpl), [], `${id} schema`);
@@ -90,6 +90,39 @@ test("AV-14 is PlanFomo payoff-counter with measured eyeline recipe, three-input
   for (const need of ["reference video", "audio", "assets path", "eyeline", "final-no-audio"]) {
     assert.ok(spec.toLowerCase().includes(need), `style-spec documents ${need}`);
   }
+});
+
+test("AV-15 is Fibonacci Golden Zone with a measured 11-beat map and two-color rule", () => {
+  const tpl = read("templates/AV-15/template.json");
+  assert.match(tpl.name, /Fibonacci Golden Zone/);
+  assert.equal(tpl.researchStatus.research, "sample_studied");
+  assert.deepEqual(tpl.recipes, ["fib-golden-zone"]);
+  assert.ok(tpl.requiredSkills.includes("avs-master-editor"), "AV-15 routes to master editor");
+  assert.ok(tpl.requiredSkills.includes("avs-brand"), "AV-15 carries brand");
+  assert.equal(tpl.director.provenance.includes("sample-studied"), true);
+  const recipes = read("templates/AV-15/recipes.json");
+  assert.equal(recipes.recipes.length, 1);
+  const r = recipes.recipes[0];
+  assert.equal(r.id, "fib-golden-zone");
+  assert.equal(r.shotMap.length, 11, "11 measured beats");
+  let prev = -1;
+  for (const s of r.shotMap) {
+    assert.ok(s.startSec > prev, "beat starts monotonic");
+    assert.ok(s.endSec > s.startSec);
+    assert.ok(s.narration && s.narration.length > 0, "narration per beat");
+    prev = s.startSec;
+  }
+  assert.ok(Math.abs(r.shotMap.at(-1).endSec - 30.0) < 0.001, "30.0s timeline");
+  assert.equal(r.palette.drawingBullish, "#D4AF37");
+  assert.equal(r.palette.drawingBearish, "#11151D");
+  assert.equal(r.palette.chartBackground, "#FFFFFF");
+  const spec = fs.readFileSync(path.join(ROOT, "templates/AV-15/style-spec.md"), "utf8");
+  for (const need of ["golden zone", "chroma", "adli halim", "white chart", "monogram", "3d"]) {
+    assert.ok(spec.toLowerCase().includes(need), `style-spec documents ${need}`);
+  }
+  const opts = read("config/studio-options.json");
+  const flat = JSON.stringify(opts);
+  assert.ok(flat.includes("fib-golden-zone") && flat.includes("AV-15"), "studio options expose AV-15");
 });
 
 test("Studio intake resolves operation/treatment/recipe with reasons", () => {

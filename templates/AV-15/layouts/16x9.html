@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AV-15 Fibonacci Golden Zone · 16:9</title>
+<link rel="stylesheet" href="../../_shared/preview.css">
+<style>
+  .scene { position: absolute; inset: 0; background: #FFFFFF; overflow: hidden; }
+  .grid { position: absolute; inset: 0;
+    background-image:
+      linear-gradient(#E9EDF3 1px, transparent 1px),
+      linear-gradient(90deg, #E9EDF3 1px, transparent 1px);
+    background-size: 6% 10%; opacity: 0.9; }
+  .logo { position: absolute; left: 3%; top: 5%; width: 3%; aspect-ratio: 1;
+    background: radial-gradient(circle at 50% 45%, #F5D76E 0 38%, #D4AF37 39% 100%);
+    border-radius: 50%; }
+  .band { position: absolute; left: 8%; right: 30%; top: 44%; height: 14%;
+    background: rgba(212,175,55,0.18); border-top: 2px dashed #D4AF37; border-bottom: 2px dashed #D4AF37; }
+  .band .tag { position: absolute; right: 2%; top: -1.9em; font: 700 1vw/1 var(--avs-sans, sans-serif); color: #D4AF37; letter-spacing: 0.04em; }
+  .trend { position: absolute; left: 9%; top: 18%; width: 58%; height: 30%;
+    border-bottom: 3px solid #11151D; transform: rotate(13deg); transform-origin: left bottom; }
+  .level { position: absolute; left: 8%; right: 30%; border-top: 1px solid #11151D; opacity: 0.55; }
+  .level span { position: absolute; left: 0; top: -1.6em; font: 600 0.9vw/1 var(--avs-mono); color: #64748B; }
+  .l382 { top: 36%; } .l50 { top: 44%; } .l618 { top: 52%; }
+  .pill { position: absolute; left: 26%; top: 60%; padding: 0.5em 1.1em;
+    background: #D4AF37; color: #11151D; border-radius: 999px;
+    font: 800 1.1vw/1 var(--avs-sans, sans-serif); letter-spacing: 0.06em; }
+  .tp { position: absolute; right: 32%; top: 70%; text-align: right;
+    font: 800 1.6vw/1.1 var(--avs-sans, sans-serif); color: #11151D; }
+  .tp small { display: block; font-size: 0.75vw; color: #64748B; letter-spacing: 0.14em; }
+  .card { position: absolute; right: 4%; top: 22%; width: 24%; background: #FFFFFF;
+    border: 2px solid #E9EDF3; border-radius: 10px; box-shadow: 0 8px 24px rgba(17,21,29,0.12); overflow: hidden; }
+  .card header { background: #D4AF37; color: #11151D; padding: 0.5em 0.9em;
+    font: 800 1vw/1.2 var(--avs-sans, sans-serif); }
+  .card p { margin: 0.6em 0.9em 0.8em; font: 500 0.8vw/1.5 var(--avs-sans, sans-serif); color: #11151D; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center;
+    font-size: 0.8vw; color: #64748B; letter-spacing: 0.16em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="AV-15-16x9" data-start="0" data-width="1920" data-height="1080" data-duration="30">
+  <div class="scene anim-fade-in">
+    <div class="grid"></div>
+    <div class="logo"></div>
+    <div class="trend"></div>
+    <div class="level l382"><span>0.382</span></div>
+    <div class="level l50"><span>0.50</span></div>
+    <div class="level l618"><span>0.618</span></div>
+    <div class="band"><span class="tag">GOLDEN ZONE 0.50–0.68</span></div>
+    <div class="pill anim-fade-in d2">ENTRY SHORT</div>
+    <div class="tp anim-fade-in d2">+11.2%<small>TARGET · R:R 1:3</small></div>
+    <div class="card anim-fade-in d3">
+      <header>Fib Notes — Golden Zone</header>
+      <p>0.382 · 0.50 · 0.618 — tarik dari swing high ke swing low. Confluence: fib + trendline.</p>
+    </div>
+  </div>
+  <div class="foot">AV-15 · 16:9 · white chart · two drawing colors</div>
+</div>
+</body>
+</html>

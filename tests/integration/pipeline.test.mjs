@@ -17,7 +17,7 @@ test("full local pipeline: project -> handoff -> edit -> render -> qa -> package
     await addSource(project, media, "primary");
     const fresh = loadProject(slug);
 
-    const values = normalizeProduction({ template: "AV-01", aspect: "16x9", platform: "youtube", captions: "kinetic" });
+    const values = normalizeProduction({ template: "AV-12", aspect: "16x9", platform: "youtube", captions: "kinetic" });
     const { files, production } = compileHandoff(fresh, values);
     const hdir = path.join(projectDir(slug), "handoff");
     fs.mkdirSync(hdir, { recursive: true });
@@ -27,7 +27,7 @@ test("full local pipeline: project -> handoff -> edit -> render -> qa -> package
 
     const edit = baseEdit(media);
     edit.project.id = slug;
-    edit.template = { id: "AV-01", revision: 1, mode: "auto-clipper" };
+    edit.template = { id: "AV-12", revision: 1, mode: "auto-clipper" };
     fs.writeFileSync(path.join(projectDir(slug), "edits", "edit.json"), JSON.stringify(edit, null, 2));
 
     const check = validateCommand(slug);

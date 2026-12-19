@@ -288,7 +288,9 @@ export function compileEdit(edit, opts = {}) {
     const curveSegs = speedCurveSegments(clip, FPS, srcDur);
     if (!curveSegs) {
       if (speed !== 1) filters.push(`setpts=PTS/${speed}`);
-      filters.push(`trim=end_frame=${clip.durationFrames}`, "setpts=PTS-STARTPTS", "setsar=1");
+      // Pad any shortfall (EOF / seek rounding) with cloned last frames so the
+      // trim below always yields exactly durationFrames; trim only drops.
+      filters.push(`tpad=stop_mode=clone:stop_duration=${(clip.durationFrames / FPS).toFixed(3)}`, `trim=end_frame=${clip.durationFrames}`, "setpts=PTS-STARTPTS", "setsar=1");
       chains.push(`[${idx}:v]${filters.join(",")}[${vLabel}]`);
       return { label: vLabel, srcDur, speed };
     }
@@ -306,7 +308,7 @@ export function compileEdit(edit, opts = {}) {
     curveSegs.forEach((seg, i) => {
       chains.push(`[vs${tag}${i}]trim=start_frame=${seg.srcStartFrame}:end_frame=${seg.srcEndFrame},setpts=(PTS-STARTPTS)/${seg.speed.toFixed(6)},fps=${fpsArg},trim=end_frame=${seg.outFrames},setpts=PTS-STARTPTS[vseg${tag}${i}]`);
     });
-    chains.push(`${curveSegs.map((_, i) => `[vseg${tag}${i}]`).join("")}concat=n=${curveSegs.length}:v=1:a=0,trim=end_frame=${clip.durationFrames},setpts=PTS-STARTPTS,setsar=1[${vLabel}]`);
+    chains.push(`${curveSegs.map((_, i) => `[vseg${tag}${i}]`).join("")}concat=n=${curveSegs.length}:v=1:a=0,tpad=stop_mode=clone:stop_duration=${(clip.durationFrames / FPS).toFixed(3)},trim=end_frame=${clip.durationFrames},setpts=PTS-STARTPTS,setsar=1[${vLabel}]`);
     return { label: vLabel, srcDur, speed };
   };
 
@@ -426,7 +428,11 @@ export function compileEdit(edit, opts = {}) {
     if (trans) {
       const ts = trans / FPS;
       const offset = (baseDur - trans) / FPS;
-      chains.push(`[${baseV}][${v.label}]xfade=transition=${clip.transitionIn.params?.transition || "fade"}:duration=${ts.toFixed(4)}:offset=${offset.toFixed(4)}[x${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
+      // xfade refuses inputs whose frame-rate metadata was lost downstream of
+      // trim/setpts/tpad; re-assert fps and a common timebase on both sides.
+      chains.push(`[${baseV}]fps=${fpsArg},settb=AVTB[xb${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
+      chains.push(`[${v.label}]fps=${fpsArg},settb=AVTB[xi${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
+      chains.push(`[xb${clip.id.replace(/[^a-zA-Z0-9]/g, "")}][xi${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]xfade=transition=${clip.transitionIn.params?.transition || "fade"}:duration=${ts.toFixed(4)}:offset=${offset.toFixed(4)}[x${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
       baseV = `x${clip.id.replace(/[^a-zA-Z0-9]/g, "")}`;
       if (baseA && a) {
         chains.push(`[${baseA}][${a}]acrossfade=d=${ts.toFixed(4)}:c1=tri:c2=tri[ax${clip.id.replace(/[^a-zA-Z0-9]/g, "")}]`);
@@ -512,8 +518,11 @@ export function compileEdit(edit, opts = {}) {
         "asetpts=PTS-STARTPTS",
         `volume=${clip.gainDb ?? 0}dB`,
         `adelay=${Math.round(start * 1000)}|${Math.round(start * 1000)}`,
-        `apad`,
-        `atrim=end=${totalFrames / FPS}`
+        // Bounded pad to the timeline length. Bare `apad` + `atrim` corrupts
+        // content and truncates early on this ffmpeg build (verified 2026-12-18:
+        // a 17.6 s clip padded to 88 s came out 64.3 s with its audio silenced);
+        // apad=whole_dur is exact and finite.
+        `apad=whole_dur=${(totalFrames / FPS).toFixed(4)}`
       ];
       for (const eff of clip.effects || []) {
         const p = eff.params || {};
@@ -537,7 +546,11 @@ export function compileEdit(edit, opts = {}) {
   }
 
   // ---- master audio ----
-  let master = baseA;
+  // The video track's own chain is silence whenever every clip is muted (or the
+  // sources carry no audio). Mixing narration into that silent stream with
+  // duration=first would clamp the whole mix to the silent chain's length, so
+  // when the base carries no real audio the narration track becomes the master.
+  let master = anyRealAudio || !musicLabels.length ? baseA : null;
   if (musicLabels.length) {
     const musicMix = musicLabels.length > 1
       ? musicLabels.map(l => `[${l}]`).join("") + `amix=inputs=${musicLabels.length}:duration=longest:normalize=0[musicmix]`
@@ -573,7 +586,14 @@ export function compileEdit(edit, opts = {}) {
       else if (id === "eq") masterChain.push("equalizer=f=180:t=q:w=1:g=2");
       else if (id === "compress") masterChain.push("acompressor=threshold=-18dB:ratio=3:attack=10:release=250");
       else if (id === "loudnorm") {
-        if (!audioIsSilent) masterChain.push(`loudnorm=I=${edit.output.loudness?.targetLufs ?? -16}:TP=${edit.output.loudness?.truePeakDb ?? -1.5}:LRA=11`);
+        if (!audioIsSilent) {
+          const tpDb = edit.output.loudness?.truePeakDb ?? -1.5;
+          masterChain.push(`loudnorm=I=${edit.output.loudness?.targetLufs ?? -16}:TP=${tpDb}:LRA=11`);
+          // Dynamic loudnorm can overshoot the declared true peak on
+          // transient-heavy material; a limiter after it guarantees the ceiling.
+          const tpLinear = Math.pow(10, tpDb / 20).toFixed(4);
+          masterChain.push(`alimiter=limit=${tpLinear}:level=false`);
+        }
       }
     }
     masterChain.push(`atrim=end=${totalSec.toFixed(4)}`, "asetpts=PTS-STARTPTS");

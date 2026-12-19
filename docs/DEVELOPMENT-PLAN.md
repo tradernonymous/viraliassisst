@@ -14,7 +14,7 @@ This plan implements the attached `AGENTIC-VIDEO-STUDIO-AGENT-SPEC.md`. Where th
 - The coding agent does creative execution; the user directs.
 - Originals are immutable. All writes go to project work directories.
 - FFmpeg + HyperFrames are the primary render engines.
-- Eleven templates (AV-01…AV-11) with independently composed 9:16 and 16:9 layouts; 1:1 / 4:5 only when tested.
+- Four templates (AV-12…AV-15) with independently composed 9:16 and 16:9 layouts; 1:1 / 4:5 only when tested.
 - No parity claims with CapCut/Premiere/After Effects until a capability is implemented and tested.
 - EzyMap repositories are **read-only inspiration** and were not modified. No EzyMap branding is carried over.
 
@@ -171,9 +171,9 @@ engines/
   hyperframes/ adapter.mjs compositions/ recipes/
   adapters/  otio.mjs brand.mjs reference.mjs
 templates/
-  AV-01/ template.json contract.json style-spec.md qa.json
+  AV-12/ template.json contract.json style-spec.md qa.json recipes.json
         layouts/9x16.html layouts/16x9.html previews/
-  ... AV-11
+  ... AV-15
 brands/
   neutral/ DESIGN.md brand.json tokens.json motion.json asset-manifest.json
 references/
@@ -205,7 +205,7 @@ Option IDs are stable strings; labels come from `config/studio-options.json`. De
 | | Aspect | `auto` `9x16` `16x9` `1x1` `4x5` |
 | | Target duration | `auto` `custom` `15` `30` `45` `60` `90` |
 | | Clip count (clipper) | `auto` `1` `3` `5` `10` `custom` |
-| Template | Template | `auto` `AV-01`…`AV-11` |
+| Template | Template | `auto` `AV-12`…`AV-15` |
 | | Template source | `builtin` `template+reference` `reference-first` |
 | | Reference | URL or local path (shown only for the last two) |
 | Creative | Freedom | `balanced` `strict` `experimental` |
@@ -288,7 +288,7 @@ JSON Schema 2020-12 at `config/schemas/edit.schema.json`; Ajv validates in Node.
     "audioRate": 48000, "loudness": { "targetLufs": -16, "truePeakDb": -1.5 }
   },
   "brand": { "id": "neutral", "lockDigest": "…" },
-  "template": { "id": "AV-01", "revision": 1, "mode": "auto-clipper" },
+  "template": { "id": "AV-12", "revision": 1, "mode": "auto-clipper" },
   "media": [
     { "id": "m01", "path": "/abs/source.mp4", "fingerprint": "sha256:…",
       "streams": [{ "kind": "video", "index": 0, "w": 1920, "h": 1080, "fps": { "n": 30000, "d": 1001 } },
@@ -387,21 +387,22 @@ Content routes (tagged when the agent can tell): podcast/interview, education/tu
 
 ---
 
-## 10. Templates AV-01 … AV-11
+## 10. Templates AV-12 … AV-15
 
 Each template directory:
 
 ```
-template.json     # id, name, modes A/B/C, formats, capabilities, defaults, tiers
+template.json     # id, name, modes, formats, capabilities, defaults, tiers
 contract.json     # required/prohibited treatments, asset roles, timing constraints
 style-spec.md     # grammar: narrative, type, motion, camera, sound, references
 qa.json           # template-specific hard checks
+recipes.json      # measured recipes (shot maps, text geometry, grade trials, music status)
 layouts/9x16.html # independently composed
 layouts/16x9.html
-previews/         # short 720p preview renders, plus 1:1/4:5 only if tested
+previews/         # short 720p preview renders
 ```
 
-The eleven grammars follow the spec table (AV-01 talking head, AV-02 podcast, AV-03 motion explainer, AV-04 high-energy entertainment, AV-05 gameplay/event, AV-06 cinematic lifestyle, AV-07 UGC/direct response, AV-08 premium product, AV-09 product/UI demo, AV-10 documentary, AV-11 minimalist conceptual). Reference studies inform grammar; no reference footage, logos, music or assets are copied into the repo. Fidelity claims are limited to what the rendered previews actually show.
+The four sample-studied templates (AV-12 @ezekiel_fx, AV-13 @munahrashid, AV-14 @planfomo, AV-15 Fibonacci Golden Zone) each carry measured recipes in `recipes.json`. Reference studies inform grammar; no reference footage, logos, music or assets are copied into the repo. Fidelity claims are limited to what the rendered previews actually show.
 
 Freedom levels: `strict` locks core grammar; `balanced` allows new compositions/motion inside the grammar; `experimental` explores with separate approval before a template revision is promoted. Brand semantic constraints remain mandatory in all three.
 

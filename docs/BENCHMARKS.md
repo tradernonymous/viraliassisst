@@ -80,7 +80,7 @@ renders are downscaled (406x720 / 1280x720); finals are delivery size.
 | AV-12 before-after-proof FINAL 9:16 (2 clips from 4K HEVC, 4 HyperFrames alpha overlays, loudnorm) | 1080x1920 | 225 (7.5 s) | **56.8 s** (0.13x realtime), parent RSS 1.93 GiB |
 | AV-12 rapid-contrast draft 9:16 (26 clips, 20x 0.33s montage cuts, 2 overlays) | draft | 354 (11.8 s) | ~60-90 s incl. overlay renders |
 | Six recipe previews x 2 aspects (12 draft renders, user 4K footage) | draft | 81.5 s content per aspect set | completed sequentially, no OOM with thread caps |
-| 26 template-format smokes (AV-01..13 x 9:16/16:9, 2x1s clips, draft) | draft | 26 x 60 | all rendered; ~5-10 s each |
+| 26 template-format smokes (AV-12..15 x 9:16/16:9, 2x1s clips, draft) | draft | 26 x 60 | all rendered; ~5-10 s each |
 | `npm test` after V3 (72 tests incl. render-level engine proofs) | - | - | ~15 s |
 | Analysis import smoke (`uv run python` all workers) | - | - | OK |
 

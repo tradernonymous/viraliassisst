@@ -2,30 +2,36 @@
   "schemaVersion": 1,
   "templateId": "AV-01",
   "hardChecks": [
-    "captions mapped to words",
-    "no double captions over burned-in subtitles",
-    "speaker face not occluded"
+    "Duration within 85-95 seconds (target 90s)",
+    "All 4 acts present: Hook (0-15s), Story (15-45s), Loss (45-65s), Handover (65-90s)",
+    "Captions do not occlude speaker face",
+    "Key numbers emphasized: $100 and $10,000 with oversized text",
+    "Music bed level below -12dB (dialogue priority)",
+    "Output fully decodable, no frozen frames",
+    "Loudness within -16 ±1 LUFS, true peak below -1 dBTP",
+    "Opening cuts average 1-2s (fast hook pacing)",
+    "Caption CPS does not exceed 22",
+    "Brand assets only from approved lock"
   ],
   "forbiddenTreatments": [
-    "perpetual zoom",
-    "an effect on every word",
-    "captions covering the speaker's face",
-    "fabricated B-roll or claims"
+    "Perpetual zoom without narrative purpose",
+    "Captions covering speaker face",
+    "Overly dramatic cinematic music",
+    "Slow pacing in opening hook (first 15s)",
+    "Fabricated B-roll or false claims",
+    "Heavy text overlays throughout (selective emphasis only)",
+    "Formal or corporate tone"
   ],
   "subjectiveChecks": [
-    "pacing",
-    "visual hierarchy",
-    "hook and payoff",
-    "style fidelity"
+    "Humorous tone maintained throughout",
+    "Emotional beats land effectively",
+    "Pacing feels natural (fast opening, slower closing)",
+    "Captions readable and well-timed to speech",
+    "Brand integration feels organic",
+    "Story arc clear and engaging"
   ],
   "previews": {
-    "required": [
-      "9x16",
-      "16x9"
-    ],
-    "optional": [
-      "1x1",
-      "4x5"
-    ]
+    "required": ["9x16"],
+    "optional": ["16x9"]
   }
 }

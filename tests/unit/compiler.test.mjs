@@ -14,7 +14,7 @@ test("canonical JSON sorts keys and ends with a newline", () => {
 });
 
 test("the same configuration compiles to the same handoff digest", () => {
-  const values = normalizeProduction({ platform: "shorts", template: "AV-01" });
+  const values = normalizeProduction({ platform: "shorts", template: "AV-12" });
   const one = compileHandoff(project, values);
   const two = compileHandoff(project, values);
   assert.equal(one.digest, two.digest);
@@ -22,13 +22,13 @@ test("the same configuration compiles to the same handoff digest", () => {
 });
 
 test("different configurations produce different digests", () => {
-  const a = compileHandoff(project, normalizeProduction({ template: "AV-01" }));
-  const b = compileHandoff(project, normalizeProduction({ template: "AV-02" }));
+  const a = compileHandoff(project, normalizeProduction({ template: "AV-12" }));
+  const b = compileHandoff(project, normalizeProduction({ template: "AV-13" }));
   assert.notEqual(a.digest, b.digest);
 });
 
 test("explicit choices are never substituted", () => {
-  const { production } = compileHandoff(project, normalizeProduction({ template: "AV-01", duration: "45", captions: "none" }));
+  const { production } = compileHandoff(project, normalizeProduction({ template: "AV-12", duration: "45", captions: "none" }));
   assert.equal(production.resolved.duration, "45");
   assert.equal(production.resolved.captions, "none");
 });
@@ -40,9 +40,9 @@ test("auto choices are resolved with reasons", () => {
   assert.ok(production.reasons.aspect.includes("16x9"));
 });
 
-test("incompatible template and mode are rejected", () => {
-  const values = normalizeProduction({ template: "AV-08", mode: "auto-clipper" });
-  assert.throws(() => compileHandoff(project, values), /does not support mode/);
+test("incompatible template and aspect are rejected", () => {
+  const values = normalizeProduction({ template: "AV-14", aspect: "16x9" });
+  assert.throws(() => compileHandoff(project, values), /does not test/);
 });
 
 test("reference modes require a reference", () => {
@@ -59,11 +59,11 @@ test("defaults cover every picker", () => {
 });
 
 test("all templates load with contracts and tested formats", () => {
-  for (let i = 1; i <= 11; i++) {
+  for (let i = 12; i <= 15; i++) {
     const id = `AV-${String(i).padStart(2, "0")}`;
     const t = loadTemplate(id);
     assert.equal(t.id, id);
-    assert.ok(t.formats.filter(f => f.tested).length >= 2);
+    assert.ok(t.formats.filter(f => f.tested).length >= 1);
     assert.ok(t.contract.requiredTreatments.length > 0);
   }
 });

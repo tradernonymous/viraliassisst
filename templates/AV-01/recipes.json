@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-01",
+  "creator": "@edghazaliefendi (reference study) + user brief",
+  "recipes": [
+    {
+      "id": "the-100-dollar-car",
+      "name": "The $100 Car",
+      "status": {
+        "research": "sample_studied",
+        "implementation": "not_tested",
+        "styleApproval": "pending"
+      },
+      "durationSec": 90,
+      "aspect": "9x16",
+      "tone": "humorous",
+      "structure": {
+        "acts": [
+          {
+            "id": "hook",
+            "name": "The Stakes",
+            "startSec": 0,
+            "endSec": 15,
+            "purpose": "Grab attention, establish the $100 loss and car stake",
+            "shots": [
+              { "startSec": 0, "endSec": 3, "type": "text-card", "content": "Black screen + 'I lost by $100...'", "cutSec": 3 },
+              { "startSec": 3, "endSec": 8, "type": "quick-cuts", "content": "Trading screens, NFP charts", "cutSec": 1.5 },
+              { "startSec": 8, "endSec": 12, "type": "medium", "content": "Host reaction, 'vs Sam'", "cutSec": 4 },
+              { "startSec": 12, "endSec": 15, "type": "text-card", "content": "'...and it cost me my car'", "cutSec": 3 }
+            ]
+          },
+          {
+            "id": "story",
+            "name": "The Story",
+            "startSec": 15,
+            "endSec": 45,
+            "purpose": "Build emotional connection, explain car significance",
+            "shots": [
+              { "startSec": 15, "endSec": 25, "type": "b-roll", "content": "Car glamour shots, 'My first $10K achievement'", "cutSec": 5 },
+              { "startSec": 25, "endSec": 35, "type": "flashback", "content": "Challenge footage, 'The promise'", "cutSec": 5 },
+              { "startSec": 35, "endSec": 45, "type": "tension", "content": "Close calls, reactions", "cutSec": 4 }
+            ]
+          },
+          {
+            "id": "loss",
+            "name": "The Loss",
+            "startSec": 45,
+            "endSec": 65,
+            "purpose": "Dramatic reveal of $100 difference",
+            "shots": [
+              { "startSec": 45, "endSec": 50, "type": "reveal", "content": "Results screen, '$100 difference'", "cutSec": 5 },
+              { "startSec": 50, "endSec": 60, "type": "reaction", "content": "Aish + Sam reactions", "cutSec": 3 },
+              { "startSec": 60, "endSec": 65, "type": "text-emphasis", "content": "'$100 = $10,000 car'", "cutSec": 5 }
+            ]
+          },
+          {
+            "id": "handover",
+            "name": "The Handover",
+            "startSec": 65,
+            "endSec": 90,
+            "purpose": "Resolution, car wrapping, emotional payoff",
+            "shots": [
+              { "startSec": 65, "endSec": 75, "type": "process", "content": "Car wrapping modification", "cutSec": 5 },
+              { "startSec": 75, "endSec": 85, "type": "reveal", "content": "Sam's name on car", "cutSec": 5 },
+              { "startSec": 85, "endSec": 90, "type": "closing", "content": "Aish with car, 'A promise is a promise'", "cutSec": 5 }
+            ]
+          }
+        ]
+      },
+      "captions": {
+        "style": "kinetic",
+        "animation": "slide-up-fade",
+        "position": "lower-third",
+        "cps": 22,
+        "minDurationSec": 0.3,
+        "keyPhrases": [
+          { "text": "$100", "timeSec": 0, "emphasis": "oversized" },
+          { "text": "$10,000 car", "timeSec": 60, "emphasis": "oversized" },
+          { "text": "My first achievement", "timeSec": 20, "emphasis": "emotional" },
+          { "text": "A promise is a promise", "timeSec": 87, "emphasis": "closing" }
+        ]
+      },
+      "audio": {
+        "music": {
+          "style": "casual-vlog",
+          "levelDb": -18,
+          "acts": [
+            { "act": "hook", "mood": "tense-building" },
+            { "act": "story", "mood": "emotional-reflective" },
+            { "act": "loss", "mood": "dramatic-hit" },
+            { "act": "handover", "mood": "bittersweet" }
+          ]
+        },
+        "dialogue": {
+          "priorityDb": -6,
+          "style": "natural-conversational"
+        },
+        "sfx": [
+          { "type": "trading-sounds", "act": "hook" },
+          { "type": "car-ambient", "act": "story" },
+          { "type": "impact-hit", "act": "loss", "timeSec": 45 }
+        ]
+      },
+      "textOverlays": [
+        { "text": "I lost by $100...", "timeSec": 0, "durationSec": 3, "style": "dramatic" },
+        { "text": "...and it cost me my car", "timeSec": 12, "durationSec": 3, "style": "reveal" },
+        { "text": "$100", "timeSec": 45, "durationSec": 2, "style": "oversized" },
+        { "text": "$10,000 car", "timeSec": 60, "durationSec": 2, "style": "oversized" },
+        { "text": "A promise is a promise", "timeSec": 87, "durationSec": 3, "style": "closing" }
+      ],
+      "shotMap": [
+        { "startSec": 0, "endSec": 3, "type": "text-card", "caption": "I lost by $100..." },
+        { "startSec": 3, "endSec": 4.5, "type": "quick-cut", "caption": "Trading screen" },
+        { "startSec": 4.5, "endSec": 6, "type": "quick-cut", "caption": "NFP chart" },
+        { "startSec": 6, "endSec": 8, "type": "quick-cut", "caption": "Challenge announcement" },
+        { "startSec": 8, "endSec": 12, "type": "medium", "caption": "Host reaction vs Sam" },
+        { "startSec": 12, "endSec": 15, "type": "text-card", "caption": "...cost me my car" },
+        { "startSec": 15, "endSec": 20, "type": "b-roll", "caption": "Car glamour shot 1" },
+        { "startSec": 20, "endSec": 25, "type": "b-roll", "caption": "Car glamour shot 2" },
+        { "startSec": 25, "endSec": 30, "type": "flashback", "caption": "Challenge footage" },
+        { "startSec": 30, "endSec": 35, "type": "flashback", "caption": "The promise" },
+        { "startSec": 35, "endSec": 40, "type": "tension", "caption": "Close call" },
+        { "startSec": 40, "endSec": 45, "type": "tension", "caption": "Reaction" },
+        { "startSec": 45, "endSec": 50, "type": "reveal", "caption": "$100 difference" },
+        { "startSec": 50, "endSec": 55, "type": "reaction", "caption": "Aish reaction" },
+        { "startSec": 55, "endSec": 60, "type": "reaction", "caption": "Sam reaction" },
+        { "startSec": 60, "endSec": 65, "type": "text-emphasis", "caption": "$100 = $10,000 car" },
+        { "startSec": 65, "endSec": 70, "type": "process", "caption": "Wrapping prep" },
+        { "startSec": 70, "endSec": 75, "type": "process", "caption": "Wrapping application" },
+        { "startSec": 75, "endSec": 80, "type": "reveal", "caption": "Name reveal part 1" },
+        { "startSec": 80, "endSec": 85, "type": "reveal", "caption": "Name reveal part 2" },
+        { "startSec": 85, "endSec": 90, "type": "closing", "caption": "A promise is a promise" }
+      ],
+      "audioMap": {
+        "onsetsSec": [0, 3, 8, 12, 15, 25, 35, 45, 50, 60, 65, 75, 85],
+        "beats": [],
+        "tempo": null,
+        "note": "Music bed continuous, dialogue-driven pacing"
+      },
+      "grade": {
+        "base": "natural-slightly-desaturated",
+        "emphasis": "brand-accent-only",
+        "lut": null
+      },
+      "footageRules": {
+        "primarySource": "user-provided clips from /mnt/hdd/storage/downloads/aish's content/psg sticker sam/",
+        "noFabricatedBroll": true,
+        "preserveOriginals": true,
+        "note": "Use actual footage only, no AI-generated replacement"
+      }
+    }
+  ]
+}

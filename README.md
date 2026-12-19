@@ -45,7 +45,7 @@ node scripts/avs.mjs package my-project
 | FFmpeg renderer: multi-clip tracks, transitions, transforms, keyframed zoom/pan, color, captions (ASS), audio chain, ducking, speed | shipped |
 | HyperFrames overlay adapter (HTML/GSAP → clip → composite) | shipped, preview-tested |
 | Analysis: faster-whisper ASR, PySceneDetect shots, Tesseract OCR, OpenCV face boxes, audio events, overlapping window packets, content-addressed cache | shipped |
-| 14 template contracts (AV-01…AV-14; AV-12 @ezekiel_fx and AV-13 @munahrashid sample-studied with 3 measured recipes each; AV-14 @planfomo payoff-counter sample-studied, three-input call: reference video + audio + assets path), style specs, independent 9:16 + 16:9 layouts, preview renders | shipped |
+| 4 template contracts (AV-12…AV-15; all sample-studied with measured recipes), style specs, independent 9:16 + 16:9 layouts, preview renders | shipped |
 | Universal brand resolver: neutral, saved, local, DESIGN.md, tokens, GitHub, website | shipped |
 | Reference video analyzer with provenance and measured-vs-inferred separation | shipped |
 | QA gate + delivery package: captions SRT/ASS, thumbnails, OTIO subset, publish.md, receipt | shipped |
@@ -64,27 +64,18 @@ node scripts/avs.mjs package my-project
 
 ## Templates
 
-| ID | Style | Modes |
+| ID | Style | Notes |
 |---|---|---|
-| AV-01 | High-Retention Talking Head | A/B/C |
-| AV-02 | Premium Podcast | A/B/C |
-| AV-03 | Premium Motion Explainer | A/B/C |
-| AV-04 | High-Energy Entertainment | A/B/C |
-| AV-05 | Gameplay & Event Highlights | A/B/C |
-| AV-06 | Cinematic Lifestyle | A/B/C |
-| AV-07 | Viral UGC & Direct Response | A/B/C |
-| AV-08 | Premium Product Cinematic | B/C |
-| AV-09 | Product & UI Demonstration | A/B/C |
-| AV-10 | Documentary Storytelling | A/B/C |
-| AV-11 | Minimalist Conceptual | B/C |
-| AV-12 | Cinematic Discipline / Perseverance — Ezekiel FX (sample-studied; recipes: rapid-contrast, lyric-perseverance, before-after-proof) | A/B/C |
-| AV-13 | Cinematic Lifestyle / Reaction / Event Documentary — Munah Rashid (sample-studied; recipes: setup-reaction-proof, lifestyle-montage, event-mini-documentary) | A/B/C |
+| AV-12 | Cinematic Discipline / Perseverance — Ezekiel FX (sample-studied; recipes: rapid-contrast, lyric-perseverance, before-after-proof) | measured recipes |
+| AV-13 | Cinematic Lifestyle / Reaction / Event Documentary — Munah Rashid (sample-studied; recipes: setup-reaction-proof, lifestyle-montage, event-mini-documentary) | measured recipes |
+| AV-14 | Payoff Counter / Money Escalation — PlanFomo clone (sample-studied; recipe: payoff-counter) | measured recipe, three-input call |
+| AV-15 | Fibonacci Golden Zone Entry — TradingView education clone (sample-studied; recipe: fib-golden-zone) | measured 11-beat recipe |
 
-Every template has `template.json`, `contract.json`, `style-spec.md`, `layouts/9x16.html`, `layouts/16x9.html`, `qa.json` and rendered previews. They are editing grammars, not copied creators' work.
+Every template has `template.json`, `contract.json`, `style-spec.md`, `recipes.json`, `layouts/9x16.html`, `layouts/16x9.html`, `qa.json` and rendered previews. They are editing grammars, not copied creators' work.
 
 ## Repo layout
 
-`studio/` single page + server + compiler · `config/` schemas and registries · `instructions/` production rules · `skills/` agent operations · `analysis/` Python workers · `engines/` FFmpeg, HyperFrames and adapters (brand, OTIO, Concat/Shotcraft probes) · `templates/` AV-01…13 · `brands/` brand bundles · `references/` reference docs · `scripts/` CLI · `tests/` · `projects/` (gitignored working data).
+`studio/` single page + server + compiler · `config/` schemas and registries · `instructions/` production rules · `skills/` agent operations · `analysis/` Python workers · `engines/` FFmpeg, HyperFrames and adapters (brand, OTIO, Concat/Shotcraft probes) · `templates/` AV-12…15 · `brands/` brand bundles · `references/` reference docs · `scripts/` CLI · `tests/` · `projects/` (gitignored working data).
 
 ## Docs
 

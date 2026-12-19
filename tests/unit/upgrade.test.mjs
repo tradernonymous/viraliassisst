@@ -46,7 +46,7 @@ test("production schema carries objective and timing", () => {
     schemaVersion: 1,
     media: { sources: [{ path: media, role: "primary" }] },
     production: { mode: "auto-editor", platform: "tiktok", aspect: "9x16", duration: "auto", objective: "speech-led" },
-    template: { template: "AV-02", templateSource: "builtin" },
+    template: { template: "AV-12", templateSource: "builtin" },
     creative: { freedom: "balanced", intensity: "auto", captions: "auto", reframing: "auto", grading: "auto", enhancements: "auto", timing: "speech" },
     brand: { brandSource: "neutral" },
     audio: { audioSource: "preserve", language: "auto", music: "auto", sfx: "auto" },
@@ -71,13 +71,12 @@ test("every objective picker option has a route, and routes declare timing", () 
   }
 });
 
-test("template picker lists AV-12 and AV-13 alongside the legacy eleven", () => {
+test("template picker lists AV-12 through AV-15", () => {
   const options = loadOptions();
   const tpl = options.groups.find(g => g.id === "template").pickers.find(p => p.id === "template");
   const ids = tpl.options.map(o => o.id);
-  for (const id of ["AV-12", "AV-13"]) {
+  for (const id of ["AV-12", "AV-13", "AV-14", "AV-15"]) {
     assert.ok(ids.includes(id), `${id} in picker`);
-    assert.ok(ids.includes("AV-01") && ids.includes("AV-11"), "legacy templates preserved");
   }
 });
 

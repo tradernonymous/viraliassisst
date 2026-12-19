@@ -1,49 +1,180 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>AV-01 High-Retention Talking Head · 16:9</title>
-<link rel="stylesheet" href="../../_shared/preview.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AV-01 StoryShort — 16:9 Layout (untested)</title>
 <style>
-  .subject { left: 4%; top: 8%; width: 44%; bottom: 12%; border-radius: 1.4vw; }
-  .subject .head { position: absolute; left: 50%; top: 22%; width: 22%; aspect-ratio: 1; margin-left: -11%; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--avs-accent) 40%, #444) 0%, #2a2a31 70%); border: 1px solid rgba(255,255,255,0.18); }
-  .subject .shoulders { position: absolute; left: 26%; right: 26%; bottom: 0; height: 32%; border-radius: 50% 50% 0 0 / 30% 30% 0 0;
-    background: linear-gradient(180deg, #33333c 0%, #232329 100%); border: 1px solid rgba(255,255,255,0.12); }
-  .hook { position: absolute; right: 5%; top: 12%; width: 44%; font-weight: 900; font-size: 4.6vw; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
-  .hook span { color: var(--avs-accent); }
-  .proof { position: absolute; right: 5%; top: 46%; width: 44%; height: 22%; border-radius: 1vw; }
-  .proof .bars { position: absolute; inset: 12% 8% 14%; display: flex; align-items: flex-end; gap: 6%; }
-  .proof .bars i { flex: 1; background: color-mix(in srgb, var(--avs-accent) 55%, var(--avs-surface)); border-radius: 0.2vw 0.2vw 0 0; transform-origin: bottom; animation: growBar 0.8s var(--avs-ease) both; }
-  .lower { position: absolute; left: 5%; bottom: 6%; width: 62%; }
-  .lower .caption { font-size: 2.6vw; }
-  .tag { position: absolute; right: 5%; bottom: 6%; }
+  :root {
+    --canvas-w: 1920;
+    --canvas-h: 1080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #000;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .video-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .caption-layer {
+    position: absolute;
+    bottom: 80px;
+    left: 160px;
+    width: 1600px;
+    height: 200px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .caption-word {
+    font-size: 56px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow:
+      -2px -2px 0 #000, 2px -2px 0 #000,
+      -2px  2px 0 #000, 2px  2px 0 #000,
+      0 3px 6px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: captionIn 0.3s ease-out forwards;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .caption-word.emphasis {
+    font-size: 96px;
+    color: #FFD700;
+  }
+
+  @keyframes captionIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .overlay-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .text-overlay {
+    font-size: 120px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow:
+      -4px -4px 0 #000, 4px -4px 0 #000,
+      -4px  4px 0 #000, 4px  4px 0 #000,
+      0 6px 12px rgba(0,0,0,0.7);
+    opacity: 0;
+    transform: scale(0.5);
+    animation: overlayIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    text-align: center;
+  }
+
+  .text-overlay.dramatic { font-size: 160px; color: #FF4444; }
+  .text-overlay.closing { font-size: 80px; font-style: italic; }
+
+  @keyframes overlayIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .hook-card {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s;
+  }
+  .hook-card.hidden { opacity: 0; pointer-events: none; }
+
+  .hook-text {
+    font-size: 80px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 120px;
+  }
+  .hook-text .highlight { color: #FFD700; font-size: 120px; }
 </style>
 </head>
 <body>
-<div id="stage" data-composition-id="AV-01-16x9" data-start="0" data-width="1920" data-height="1080" data-duration="6">
-  <div class="grid-bg"></div>
-  <div class="glow" style="right:-10%; top:-10%"></div>
-  <div class="vignette"></div>
-
-  <div class="plate subject anim-fade-in">
-    <div class="head anim-pop d3"></div>
-    <div class="shoulders anim-fade-up d3"></div>
-    <div class="plate-label">Speaker · wide-safe framing</div>
+  <video class="video-layer" id="video" muted loop playsinline></video>
+  <div class="hook-card" id="hookCard">
+    <div class="hook-text">I lost by<br><span class="highlight">$100</span>...</div>
   </div>
+  <div class="overlay-layer" id="overlayLayer"></div>
+  <div class="caption-layer" id="captionLayer"></div>
 
-  <div class="hook anim-mask d1">Stop editing<br>like it's <span>2019</span>.</div>
-  <div class="plate proof anim-fade-up d2">
-    <div class="bars">
-      <i style="height: 40%; animation-delay: .2s"></i><i style="height: 68%; animation-delay: .3s"></i>
-      <i style="height: 52%; animation-delay: .4s"></i><i style="height: 86%; animation-delay: .5s"></i>
-      <i style="height: 64%; animation-delay: .6s"></i>
-    </div>
-    <div class="plate-label">Proof · data insert</div>
-  </div>
+  <script>
+    const DURATION_SEC = 90;
+    const FPS = 30;
+    const TOTAL_FRAMES = DURATION_SEC * FPS;
 
-  <div class="lower"><div class="caption anim-pop d2">the hook lands <em>before</em> the intro</div></div>
-  <div class="tag chip anim-fade-in d4">AV-01 · 16:9</div>
-</div>
+    const EVENTS = [
+      { frame: 0,    type: 'hook-card-show' },
+      { frame: 90,   type: 'hook-card-hide' },
+      { frame: 90,   type: 'overlay', text: '$100', style: 'dramatic', duration: 60 },
+      { frame: 1350, type: 'overlay', text: '$100', style: 'dramatic', duration: 120 },
+      { frame: 1800, type: 'overlay', text: '$10,000 car', style: 'dramatic', duration: 150 },
+      { frame: 2610, type: 'overlay', text: 'A promise is a promise', style: 'closing', duration: 90 },
+    ];
+
+    function render(frame) {
+      const overlayLayer = document.getElementById('overlayLayer');
+      const captionLayer = document.getElementById('captionLayer');
+      const hookCard = document.getElementById('hookCard');
+      overlayLayer.innerHTML = '';
+      captionLayer.innerHTML = '';
+
+      for (const event of EVENTS) {
+        const eventEnd = event.frame + (event.duration || 90);
+        if (frame < event.frame || frame >= eventEnd) continue;
+        switch (event.type) {
+          case 'hook-card-show': hookCard.classList.remove('hidden'); break;
+          case 'hook-card-hide': hookCard.classList.add('hidden'); break;
+          case 'overlay': {
+            const el = document.createElement('div');
+            el.className = `text-overlay ${event.style || ''}`;
+            el.textContent = event.text;
+            overlayLayer.appendChild(el);
+            break;
+          }
+        }
+      }
+    }
+
+    if (typeof window !== 'undefined') {
+      window.__hyperframes_render = render;
+      window.__hyperframes_duration = TOTAL_FRAMES;
+      window.__hyperframes_fps = FPS;
+    }
+  </script>
 </body>
 </html>

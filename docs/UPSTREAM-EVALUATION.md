@@ -100,11 +100,11 @@ supported ≠ tested.
 | FFmpeg native (canonical executor) | keep as the required free baseline | proven: all V3 renders/QA ran on it |
 | kajisho5 ffmpeg-skill / video-editing-skill patterns | adopt contracts (typed ops, deletion ledger, validation) | patterns adopted in runbook/skills; no extra runtime installed |
 | Concat MCP (`concat --mcp`, AGPL-3.0) | optional external executor, probe-gated | **probe-only still**: availability check exists; no binary verified on this PC in V3, no vendoring |
-| Video Shotcraft (Apache-2.0 recipes, Remotion runtime separate) | optional product-shot route AV-08/09 | **probe-only still**: discovery in adapter; Remotion license/runtime unverified locally |
+| Video Shotcraft (Apache-2.0 recipes, Remotion runtime separate) | optional product-shot route | **probe-only still**: discovery in adapter; Remotion license/runtime unverified locally |
 | rea-video methodology | adopt VIDEO.md discipline (measured/looked-at/inferred) | adopted in avs-reference-forensics |
 | RapidOCR / Chromaprint / librosa / YuNet-MediaPipe | benchmark candidates for OCR/fingerprint/beat/tracking | not installed in V3; existing Tesseract/faster-whisper/spectral-flux/YuNet-mediapipe-1.3.0 pins unchanged; no paid lookup |
 | HyperFrames reverse/style skills | methodology only; no hosted/paid routes | local alpha overlay adapter proven (sam-remember + V3 previews) |
-| video-talkcraft | reference only (commercial permission required upstream) | grammar reimplemented natively for AV-03; not installed |
+| video-talkcraft | reference only (commercial permission required upstream) | grammar reimplemented natively for AV-12/13; not installed |
 
 Free route stays mandatory: every shipped operation works without paid
 accounts, cloud analysis or a second editor UI.

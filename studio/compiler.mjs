@@ -21,10 +21,10 @@ const PLATFORM_FORMAT = {
 };
 
 const CONTENT_TEMPLATE = {
-  podcast: "AV-02", interview: "AV-02", education: "AV-03", tutorial: "AV-09",
-  gaming: "AV-05", sports: "AV-05", lifestyle: "AV-06", vlog: "AV-06",
-  product: "AV-08", "product-demo": "AV-09", ugc: "AV-07", marketing: "AV-07",
-  documentary: "AV-10", "talking-head": "AV-01", minimal: "AV-11", silent: "AV-05",
+  podcast: "AV-12", interview: "AV-12", education: "AV-15", tutorial: "AV-15",
+  gaming: "AV-12", sports: "AV-12", lifestyle: "AV-13", vlog: "AV-13",
+  product: "AV-14", "product-demo": "AV-14", ugc: "AV-12", marketing: "AV-12",
+  documentary: "AV-13", "talking-head": "AV-12", minimal: "AV-13", silent: "AV-12",
   routine: "AV-12", transformation: "AV-12", reaction: "AV-13", pov: "AV-13"
 };
 
@@ -44,11 +44,8 @@ export const ROUTES = {
 
 /** Template family -> default objective when the user did not choose one. */
 const TEMPLATE_OBJECTIVE = {
-  "AV-01": "speech-led", "AV-02": "speech-led", "AV-10": "speech-led",
-  "AV-03": "education", "AV-09": "education", "AV-11": "education",
-  "AV-04": "viral-montage", "AV-05": "viral-montage", "AV-07": "viral-montage",
-  "AV-13": "viral-montage", "AV-06": "silent-music", "AV-12": "viral-montage", "AV-14": "viral-montage",
-  "AV-15": "education", "AV-08": "product-cinematic"
+  "AV-12": "viral-montage", "AV-13": "viral-montage", "AV-14": "viral-montage",
+  "AV-15": "education"
 };
 
 export function listTemplates() {
@@ -85,7 +82,7 @@ const MODE_TOKEN = { "auto-clipper": "A", "auto-editor": "B", "advanced-creative
  * ctx: { template, contentTypes, project, hasFaces, brandId }
  */
 export function resolveProduction(values, ctx = {}) {
-  const template = ctx.template || loadTemplate(values.template === "auto" ? "AV-06" : values.template);
+  const template = ctx.template || loadTemplate(values.template === "auto" ? "AV-12" : values.template);
   const resolved = structuredClone(values);
   const auto = [];
   const reasons = {};
@@ -113,11 +110,11 @@ export function resolveProduction(values, ctx = {}) {
   if (values.template === "auto") {
     const types = ctx.contentTypes || [];
     const hit = types.map(t => CONTENT_TEMPLATE[t]).find(Boolean);
-    resolved.template = hit || "AV-06";
+    resolved.template = hit || "AV-12";
     auto.push("template");
     reasons.template = hit
       ? `Content type ${types.find(t => CONTENT_TEMPLATE[t])} maps to ${hit}.`
-      : "No content type evidence yet; AV-06 Cinematic Lifestyle is the neutral default. Re-select after analysis if the evidence disagrees.";
+      : "No content type evidence yet; AV-12 is the neutral default. Re-select after analysis if the evidence disagrees.";
     ctx.template = loadTemplate(resolved.template);
   }
 

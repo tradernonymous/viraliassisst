@@ -8,9 +8,8 @@ import { normalizeProduction, resolveProduction, validateProduction, groupProduc
 
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
 
-test("all 15 templates validate and carry V3 director routing", () => {
-  for (let i = 1; i <= 15; i++) {
-    const id = `AV-${String(i).padStart(2, "0")}`;
+test("all remaining templates validate and carry V3 director routing", () => {
+  for (const id of ["AV-12", "AV-13", "AV-14", "AV-15"]) {
     const tpl = read(`templates/${id}/template.json`);
     assert.deepEqual(validateAgainstSchema("template.schema.json", tpl), [], `${id} schema`);
     assert.ok(Array.isArray(tpl.requiredSkills) && tpl.requiredSkills.includes("avs-master-editor"), `${id} requiredSkills`);
@@ -126,10 +125,10 @@ test("AV-15 is Fibonacci Golden Zone with a measured 11-beat map and two-color r
 });
 
 test("Studio intake resolves operation/treatment/recipe with reasons", () => {
-  const clip = resolveProduction(normalizeProduction({ template: "AV-06", mode: "auto-clipper" }));
+  const clip = resolveProduction(normalizeProduction({ template: "AV-12", mode: "auto-clipper" }));
   assert.equal(clip.resolved.operation, "clip");
   assert.equal(clip.resolved.treatment, "template");
-  assert.equal(clip.resolved.recipe, "none");
+  assert.equal(clip.resolved.recipe, "rapid-contrast");
   assert.ok(clip.auto.includes("operation") && clip.auto.includes("treatment"));
 
   const av12 = resolveProduction(normalizeProduction({ template: "AV-12", mode: "auto-editor" }));
@@ -142,7 +141,7 @@ test("Studio intake resolves operation/treatment/recipe with reasons", () => {
 
   assert.throws(() => resolveProduction(normalizeProduction({ template: "AV-12", mode: "auto-editor", recipe: "lifestyle-montage" })), /does not belong/);
   assert.ok(validateProduction(normalizeProduction({ template: "AV-12", mode: "auto-editor", recipe: "lifestyle-montage" })).some(e => e.field === "recipe"));
-  assert.ok(validateProduction(normalizeProduction({ template: "AV-06", treatment: "reference" })).some(e => e.field === "reference"));
+  assert.ok(validateProduction(normalizeProduction({ template: "AV-12", treatment: "reference" })).some(e => e.field === "reference"));
 
   const grouped = groupProduction(normalizeProduction({ template: "AV-12", mode: "auto-clipper" }), [{ path: "/tmp/x.mp4", role: "primary", kind: "video" }]);
   assert.equal(grouped.production.operation, "auto");

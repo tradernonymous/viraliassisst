@@ -22,11 +22,11 @@ test("Studio renders every group and reveals conditional pickers", async ({ page
 
 test("an incompatible template + mode is reported, not silently fixed", async ({ page }) => {
   await page.goto("/");
-  await page.selectOption("#f-template", "AV-08");
-  await page.selectOption("#f-mode", "auto-clipper");
+  await page.selectOption("#f-template", "AV-14");
+  await page.selectOption("#f-aspect", "16x9");
   await page.click("#btn-validate");
   await expect(page.locator("#status")).toContainText("Fix", { timeout: 15000 });
-  await expect(page.locator("#errors li").first()).toContainText("AV-08");
+  await expect(page.locator("#errors li").first()).toContainText("AV-14");
 });
 
 test("Export handoff writes files and enables prompt copy", async ({ page }) => {
@@ -34,7 +34,7 @@ test("Export handoff writes files and enables prompt copy", async ({ page }) => 
   await page.fill("#slug", "ui-test");
   await page.fill("#source-path", "/tmp/opencode/avs-fixtures/test.mp4");
   await page.click(".source-row button");
-  await page.selectOption("#f-template", "AV-01");
+  await page.selectOption("#f-template", "AV-12");
   await page.selectOption("#f-aspect", "9x16");
   await page.click("#btn-handoff");
   await expect(page.locator("#status")).toContainText("Handoff exported", { timeout: 30000 });

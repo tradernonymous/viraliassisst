@@ -1,92 +1,43 @@
 {
   "schemaVersion": 1,
   "id": "AV-01",
-  "name": "High-Retention Talking Head",
-  "revision": 2,
-  "modes": [
-    "A",
-    "B",
-    "C"
-  ],
+  "name": "StoryShort — Humorous Vlog",
+  "revision": 1,
+  "creator": "@edghazaliefendi (reference study)",
+  "researchStatus": {
+    "research": "sample_studied",
+    "implementation": "not_tested",
+    "styleApproval": "pending"
+  },
+  "modes": ["A", "B", "C"],
   "formats": [
-    {
-      "id": "9x16",
-      "tested": true
-    },
-    {
-      "id": "16x9",
-      "tested": true
-    },
-    {
-      "id": "1x1",
-      "tested": false
-    },
-    {
-      "id": "4x5",
-      "tested": false
-    }
+    { "id": "9x16", "tested": true },
+    { "id": "16x9", "tested": false }
   ],
+  "primaryFormat": "9x16",
   "capabilities": {
     "captions": true,
     "reframing": true,
     "motion": true,
-    "compositing": false
+    "compositing": false,
+    "selective3d": false
   },
   "defaults": {
     "mode": "A",
     "format": "9x16",
-    "durationSec": 30,
+    "durationSec": 90,
     "captions": "kinetic",
     "intensity": "moderate",
     "freedom": "balanced"
   },
-  "primaryFormat": "9x16",
-  "tags": [
-    "talking-head",
-    "education",
-    "shorts"
-  ],
-  "requiredSkills": [
-    "avs-handoff",
-    "avs-master-editor",
-    "avs-media-analysis",
-    "avs-semantic-selection",
-    "avs-hook-editor",
-    "avs-footage-editor",
-    "avs-caption-editor",
-    "avs-reframing",
-    "avs-audio-editor",
-    "avs-editor",
-    "avs-anti-slop",
-    "avs-qa"
-  ],
-  "conditionalSkills": [
-    "avs-motion",
-    "avs-brand",
-    "avs-brand-memory",
-    "avs-bookends",
-    "avs-color-grading"
-  ],
+  "tags": ["storyshort", "vlog", "humorous", "storytelling", "challenge"],
+  "recipes": ["the-100-dollar-car"],
+  "requiredSkills": ["avs-master-editor", "avs-brand"],
   "director": {
-    "provenance": "proposed-default (V3 §17, not sample-studied)",
-    "shotPlan": [
-      "Strongest complete spoken sentence as hook (0-2s genuine hook, no generic greeting/intro)",
-      "2-8s context, then claim/proof beats and payoff; retain natural breaths",
-      "Trim retakes/repeated fillers with a reviewed deletion ledger",
-      "Punch-ins 1.04-1.12 only on meaningful claim change; real cutaway/screen capture to substantiate"
-    ],
-    "text": [
-      "Anchor 9:16 x=.50 y=.72-.79 (adjustable); 16:9 bottom-centered y~.86",
-      "Cap height ~.033-.047 frame width, 2-5 words/phrase, max 2 lines, <=20 chars/sec",
-      "Bold condensed/semibold, semantic keyword accent only, 80-140ms ease-out pop where appropriate",
-      "Burned-in captions present -> keep/crop/rebuild decision, never double burn"
-    ],
-    "audio": [
-      "Voice master, speech at 1.0x, optional ducked bed",
-      "J/L cuts + room-tone continuity; align cuts to words/thought boundaries"
-    ],
-    "acceptance": [
-      "Test: retake removal, caption alignment, face crop, no-caption speech preservation"
-    ]
+    "provenance": "sample-studied from TikTok reference + user brief",
+    "referenceVideo": "https://www.tiktok.com/@edghazaliefendi/video/7689392619620715797",
+    "referenceDuration": 416.867,
+    "referenceResolution": "720x1280",
+    "referenceLanguage": "ms"
   }
 }

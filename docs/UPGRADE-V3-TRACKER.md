@@ -12,7 +12,7 @@ unverified. No row is marked shipped from documentation alone.
 |---|---|---|
 | Generic editor in `viraliassisst` only, no EzyMap writes | shipped | all changes in this repo; brand isolation tests (demo-alpha/beta + brand-memory unit tests) |
 | CapCut/Premiere-like editing, Concat or equivalent | shipped (Concat path smoke-proven) | native trims/speed curves (incl. piecewise `speedCurve`), keyframed scale/x/y/**rotate/opacity**, transitions, J/L dedicated-input audio — render-proven in `tests/unit/engine-v3.test.mjs`. **Concat 0.2.13 verified on this PC 2026-12-11**: `concat --smoke` pass, MCP headless `initialize` + `tools/list` (50 tools), and a full loop project_create → media_import → clip_add → project_save → export_start → export_wait → done (320x180, 8.0s, ffprobe-verified, isolated project at `/home/jack/concat-smoke/`). AVS keeps `edit.json` canonical; Concat is an external executor option (AGPL, never vendored) |
-| Shotcraft product route AV-08/09, hybrid AV-03/10/11 | partial | director specs + `avs-product-motion` skill define the route into canonical `edit.json`; Shotcraft checkout verified present (`~/.claude/skills/video-shotcraft`, Apache-2.0 LICENSE, `references/` recipes; AVS probe reports available) and **Remotion render proven 2026-12-11**: `npx remotion still` in its `template/` rendered real Ink Press content (frames 0 and 120 inspected). AVS does not vendor it; recipes map into canonical `edit.json` per project. A full AV-08 production through Shotcraft remains untested |
+| Shotcraft product route | partial | director specs + `avs-product-motion` skill define the route into canonical `edit.json`; Shotcraft checkout verified present (`~/.claude/skills/video-shotcraft`, Apache-2.0 LICENSE, `references/` recipes; AVS probe reports available) and **Remotion render proven 2026-12-11**: `npx remotion still` in its `template/` rendered real Ink Press content (frames 0 and 120 inspected). AVS does not vendor it; recipes map into canonical `edit.json` per project. A full product-cinematic production through Shotcraft remains untested |
 | Maximize relevant design-system elements | shipped (policy+specs) | per-template director blocks require shot-motivated assets; anti-slop skill rejects blanket overlays |
 | Reference follows text/visual style exactly | shipped (mechanism) | precedence fix (DR-8); `text-style` schema; AV-12/13 measured text geometry in recipes; reference typography invariance is a tested policy (brand-memory `referenceTextPolicy` const) |
 | Same brand remembers LUT/assets/outro across sessions | shipped | `studio/brand-memory.mjs` + schema + CLI (`avs brand memory show/save/propose`); tests: persistence, isolation, project-only override, LUT mismatch→fallback, source-changed. **Approved 2026-12-11 by user** for sambanggold (local store `projects/sam-remember/brands/sambanggold/memory/`, revision 2, status locked; grade fallback eq 1.08/0.90, outro enabled 36f @30fps, assetId still null — outro asset creation pending user assets/approval) |
@@ -21,7 +21,7 @@ unverified. No row is marked shipped from documentation alone.
 | Focus right shot, proper zoom, smooth transitions | shipped | ROI/tracking keyframes (zoompan), rotate/opacity keyframes, transition handles; render tests prove pixel changes |
 | AV-12 Ezekiel FX + AV-13 Munah Rashid only, six recipes | shipped (specs+previews) | `templates/AV-12/recipes.json` (26/18/4 candidate shots), `templates/AV-13/recipes.json` (12/16/55); 12 draft recipe renders inspected; 1 final render QA-passed (see Shipped renders) |
 | BGM/TikTok sound/beat/speed | partial | onset/tempo candidates imported per recipe; Waka Waka = composition match only (exact sound ID/remix/offset unverified); `music-cue-sheet` schema shipped; **no track identities invented**. Speed: constant + piecewise curves implemented/tested. **pending-user/licensing**: licensed BGM selection per production |
-| All templates + AGENTS/runbook/skills control production | shipped | 13 director specs (AV-01–11 proposed-default, AV-12/13 sample-studied); `docs/PRODUCTION-RUNBOOK.md`; `avs-master-editor` + 20 stage skills; AGENTS.md §10 |
+| All templates + AGENTS/runbook/skills control production | shipped | 4 director specs (AV-12/13/14/15 sample-studied); `docs/PRODUCTION-RUNBOOK.md`; `avs-master-editor` + 20 stage skills; AGENTS.md §10 |
 | No AI slop, footage-first, compelling clips | shipped (policy+previews) | `avs-anti-slop`; previews use only user footage; preview-source guard is policy + recipe rules (ingest hash rejection of preview media is **partial**: previews live in gitignored `projects/`, production media must come from project sources) |
 | Free tools/MCP on modest Linux PC | shipped (baseline) | preflight all-pass; thread caps; no new installs in V3; Concat/Shotcraft honest probe-only |
 | Consistent workflow across agents | partial | canonical runbook/AGENTS/skills; cross-agent check: OpenCode (this session) + Antigravity `agy` (read §10/master-editor, ran `template check AV-12/13` → pass, correct recipes). Claude/Codex/Cursor CLIs exist but were not separately driven in V3 |
@@ -38,7 +38,7 @@ via extracted frames; music-free — no licensed BGM on this machine):
 - template preview mp4s refreshed on disk (gitignored `*.mp4` artifacts, regenerated by `scripts/render-previews.mjs`): `templates/AV-12/previews/` (rapid-contrast), `templates/AV-13/previews/` (lifestyle-montage), both aspects
 
 Template-format smokes (render-path proof, synthetic source, not editorial
-fidelity): `projects/v3-smoke/renders/smokes/AV-01..13-{9x16,16x9}.mp4` —
+fidelity): `projects/v3-smoke/renders/smokes/AV-12..15-{9x16,16x9}.mp4` —
 26/26 rendered, exact 2.000s durations, correct aspects.
 
 Reviews performed by the agent on extracted frames (setup/pivot/montage,
@@ -131,5 +131,5 @@ Pins added: `config/engines.json` (rapidocr-onnxruntime 1.4.4, librosa
    masters); provide exact TikTok sound pages if you want identity verification.
 4. ~~Install Concat / verify Shotcraft~~ **Done 2026-12-11**: Concat 0.2.13 MCP
    edit+export loop proven; Shotcraft Remotion still-render proven. Remaining:
-   run one full AV-08 production through Shotcraft recipes when needed;
+   run one full product-cinematic production through Shotcraft recipes when needed;
    ~~`sudo apt install chromaprint`~~ **Done 2026-12-11** (`libchromaprint-tools`).

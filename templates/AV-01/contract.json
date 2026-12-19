@@ -1,42 +1,62 @@
 {
   "schemaVersion": 1,
   "templateId": "AV-01",
-  "modes": [
-    "A",
-    "B",
-    "C"
-  ],
+  "modes": ["A", "B", "C"],
   "requiredTreatments": [
-    "speech-led hook in the first 2 s",
-    "word-synced bold captions",
-    "selective emphasis (punch-in or caption highlight), not every word",
-    "dead air cut without damaging speech",
-    "supporting proof or B-roll where available"
+    "4-act narrative structure: Hook (0-15s), Story (15-45s), Loss Reveal (45-65s), Handover (65-90s)",
+    "Heavy kinetic captions: word-by-word or phrase-by-phrase, animated entrance",
+    "Humorous tone with emotional undertones",
+    "Host-centered framing with environmental context",
+    "Fast opening cuts (1-2s) transitioning to explanatory pace (3-5s)",
+    "Text overlays for key numbers ($100, $10,000) with dramatic emphasis",
+    "Casual vlog-style music bed (low level, not overpowering)",
+    "Natural dialogue preserved with ambient sound",
+    "Lower-third caption placement avoiding face occlusion",
+    "Brand accent colors for key moments only"
   ],
   "prohibitedTreatments": [
-    "perpetual zoom",
-    "an effect on every word",
-    "captions covering the speaker's face",
-    "fabricated B-roll or claims"
+    "Perpetual zoom without purpose",
+    "Captions covering the speaker's face",
+    "Overly dramatic cinematic music (keep casual/vlog)",
+    "Slow pacing in opening hook (must be fast cuts)",
+    "Fabricated B-roll or claims",
+    "Heavy text overlays throughout (use selectively for emphasis)",
+    "Formal/corporate tone (must stay casual and humorous)"
   ],
   "assetRoles": [
-    "primary-speaker",
-    "broll",
-    "proof-image",
-    "screen-capture"
+    "primary-host",
+    "car-footage",
+    "trading-screens",
+    "reaction-shots",
+    "wrapping-process",
+    "name-reveal"
   ],
   "timingConstraints": {
-    "hookMaxSec": 2,
-    "captionMaxCps": 20,
-    "maxPunchInsPerMinute": 12,
-    "deadAirMinSec": 0.35
+    "hookMaxSec": 15,
+    "openingCutMaxSec": 2,
+    "middleCutAvgSec": 4,
+    "captionMaxCps": 22,
+    "captionMinDurationSec": 0.3,
+    "keyTextHoldSec": 2,
+    "musicBedLevelDb": -18,
+    "dialoguePriorityDb": -6
   },
   "brandConstraints": [
-    "semantic brand roles are mandatory; do not hardcode a brand palette",
-    "unapproved brand assets must not render"
+    "Semantic brand roles are mandatory; do not hardcode a brand palette",
+    "Unapproved brand assets must not render",
+    "Brand accent colors only for key emphasis moments",
+    "Typography must remain readable against all footage"
   ],
   "references": {
-    "styleEvidence": [],
-    "note": "Reference studies require recorded provenance; no reference assets are stored in this repository."
+    "styleEvidence": [
+      "Reference: TikTok @edghazaliefendi video 7689392619620715797",
+      "Duration: 416.867s, Resolution: 720x1280, 30fps",
+      "Style: Handheld documentary/vlog, host-centered tour format",
+      "Pacing: 118 scenes detected, avg 3.5s per scene",
+      "Audio: Continuous Malay narration, conversational tone",
+      "Text: No burned-in captions in reference (template adds kinetic captions)",
+      "Adaptation: Condensed to 90s with 4-act structure, humorous tone, heavy captions"
+    ],
+    "note": "Template adapts reference's documentary style into condensed humorous storyshort format"
   }
 }

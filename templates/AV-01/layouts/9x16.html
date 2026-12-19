@@ -1,49 +1,320 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>AV-01 High-Retention Talking Head · 9:16</title>
-<link rel="stylesheet" href="../../_shared/preview.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AV-01 StoryShort — 9:16 Layout</title>
 <style>
-  .stage-pad { position: absolute; inset: 0; }
-  .subject { left: 6%; right: 6%; top: 8%; bottom: 26%; border-radius: 2.4vw; }
-  .subject .head { position: absolute; left: 50%; top: 24%; width: 26%; aspect-ratio: 1; margin-left: -13%; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--avs-accent) 40%, #444) 0%, #2a2a31 70%); border: 1px solid rgba(255,255,255,0.18); }
-  .subject .shoulders { position: absolute; left: 24%; right: 24%; bottom: 0; height: 30%; border-radius: 50% 50% 0 0 / 30% 30% 0 0;
-    background: linear-gradient(180deg, #33333c 0%, #232329 100%); border: 1px solid rgba(255,255,255,0.12); }
-  .hook { position: absolute; left: 7%; right: 7%; top: 6%; font-weight: 900; font-size: 7.4vw; line-height: 0.98; letter-spacing: -0.03em; text-transform: uppercase; }
-  .hook span { color: var(--avs-accent); }
-  .lower { position: absolute; left: 7%; right: 7%; bottom: 7%; }
-  .lower .caption { font-size: 4.6vw; }
-  .progress { position: absolute; left: 7%; right: 7%; bottom: 3.2%; height: 0.7vh; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; }
-  .progress i { display: block; height: 100%; width: 46%; background: var(--avs-accent); }
-  .tag { position: absolute; right: 7%; top: 3%; }
+  :root {
+    --canvas-w: 1080;
+    --canvas-h: 1920;
+    --safe-top: 120;
+    --safe-bottom: 200;
+    --caption-zone-h: 300;
+    --face-safe-y: 200;
+    --face-safe-h: 600;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #000;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Video layer — full canvas */
+  .video-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  /* Safe zones overlay (debug only) */
+  .safe-zones {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .safe-zones.visible { opacity: 0.3; }
+  .face-safe {
+    position: absolute;
+    top: 200px; left: 140px;
+    width: 800px; height: 600px;
+    border: 2px dashed red;
+  }
+  .caption-safe {
+    position: absolute;
+    bottom: 200px; left: 60px;
+    width: 960px; height: 300px;
+    border: 2px dashed cyan;
+  }
+
+  /* Caption layer — kinetic typography */
+  .caption-layer {
+    position: absolute;
+    bottom: 200px;
+    left: 60px;
+    width: 960px;
+    height: 300px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .caption-word {
+    font-size: 72px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow:
+      -3px -3px 0 #000,
+       3px -3px 0 #000,
+      -3px  3px 0 #000,
+       3px  3px 0 #000,
+       0    4px 8px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: captionIn 0.3s ease-out forwards;
+    line-height: 1.1;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .caption-word.emphasis {
+    font-size: 120px;
+    color: #FFD700;
+    text-shadow:
+      -4px -4px 0 #000,
+       4px -4px 0 #000,
+      -4px  4px 0 #000,
+       4px  4px 0 #000,
+       0    6px 12px rgba(0,0,0,0.6);
+  }
+
+  .caption-word.closing {
+    font-size: 64px;
+    font-style: italic;
+    color: #fff;
+  }
+
+  @keyframes captionIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Text overlay layer — key numbers and act titles */
+  .overlay-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .text-overlay {
+    font-size: 144px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow:
+      -5px -5px 0 #000,
+       5px -5px 0 #000,
+      -5px  5px 0 #000,
+       5px  5px 0 #000,
+       0    8px 16px rgba(0,0,0,0.7);
+    opacity: 0;
+    transform: scale(0.5);
+    animation: overlayIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .text-overlay.dramatic {
+    font-size: 180px;
+    color: #FF4444;
+  }
+
+  .text-overlay.reveal {
+    font-size: 120px;
+    color: #fff;
+  }
+
+  .text-overlay.closing {
+    font-size: 96px;
+    font-style: italic;
+    color: #fff;
+  }
+
+  @keyframes overlayIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Brand accent bar (optional) */
+  .brand-accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: var(--brand-accent, #FFD700);
+    z-index: 15;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .brand-accent.visible { opacity: 1; }
+
+  /* Hook text card (black background) */
+  .hook-card {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.5s;
+  }
+  .hook-card.hidden { opacity: 0; pointer-events: none; }
+
+  .hook-text {
+    font-size: 96px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 80px;
+  }
+
+  .hook-text .highlight {
+    color: #FFD700;
+    font-size: 144px;
+  }
 </style>
 </head>
 <body>
-<div id="stage" data-composition-id="AV-01-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="6">
-  <div class="grid-bg"></div>
-  <div class="glow" style="left:-20%; top:5%"></div>
-  <div class="vignette"></div>
 
-  <div class="plate subject anim-fade-in">
-    <div class="head anim-pop d3"></div>
-    <div class="shoulders anim-fade-up d3"></div>
-    <div class="plate-label">Speaker · tracked framing</div>
+  <!-- Video background -->
+  <video class="video-layer" id="video" muted loop playsinline></video>
+
+  <!-- Safe zone debug overlay -->
+  <div class="safe-zones" id="safeZones">
+    <div class="face-safe"></div>
+    <div class="caption-safe"></div>
   </div>
 
-  <div class="hook anim-mask d1">Stop editing<br>like it's <span>2019</span>.</div>
-  <div class="tag chip anim-fade-in d4">AV-01 · hook beat</div>
-
-  <div class="lower">
-    <div class="caption anim-pop d2">the hook lands <em>before</em> the intro</div>
+  <!-- Hook card (first 3 seconds) -->
+  <div class="hook-card" id="hookCard">
+    <div class="hook-text">
+      I lost by<br><span class="highlight">$100</span>...
+    </div>
   </div>
-  <div class="progress anim-fade-in d4"><i></i></div>
-</div>
-<script>
-  // Preview scaffold: CSS animations are seekable by the HyperFrames CSS adapter.
-  // Agent-authored productions replace this with a paused GSAP timeline registered
-  // on window.__timelines[compositionId].
-</script>
+
+  <!-- Text overlay layer -->
+  <div class="overlay-layer" id="overlayLayer"></div>
+
+  <!-- Kinetic caption layer -->
+  <div class="caption-layer" id="captionLayer"></div>
+
+  <!-- Brand accent bar -->
+  <div class="brand-accent" id="brandAccent"></div>
+
+  <script>
+    // HyperFrames paused timeline contract
+    // All animations driven by absolute frame seeks, no Date.now() or rAF state
+    const DURATION_SEC = 90;
+    const FPS = 30;
+    const TOTAL_FRAMES = DURATION_SEC * FPS;
+
+    // Timeline events (frame-accurate)
+    const EVENTS = [
+      // Act 1: Hook (0-15s, frames 0-450)
+      { frame: 0,    type: 'hook-card-show',  text: 'I lost by $100...' },
+      { frame: 90,   type: 'hook-card-hide' },
+      { frame: 90,   type: 'overlay', text: '$100', style: 'dramatic', duration: 60 },
+      { frame: 240,  type: 'overlay', text: 'vs Sam', style: 'reveal', duration: 90 },
+      { frame: 360,  type: 'overlay', text: '...cost me my car', style: 'reveal', duration: 90 },
+
+      // Act 2: Story (15-45s, frames 450-1350)
+      { frame: 450,  type: 'caption', words: ['My', 'first', '$10K', 'achievement'] },
+      { frame: 750,  type: 'caption', words: ['The', 'promise:', 'loser', 'gives', 'their', 'car'] },
+
+      // Act 3: Loss (45-65s, frames 1350-1950)
+      { frame: 1350, type: 'overlay', text: '$100', style: 'dramatic', duration: 120 },
+      { frame: 1500, type: 'overlay', text: 'difference', style: 'reveal', duration: 90 },
+      { frame: 1800, type: 'overlay', text: '$10,000 car', style: 'dramatic', duration: 150 },
+
+      // Act 4: Handover (65-90s, frames 1950-2700)
+      { frame: 2250, type: 'caption', words: ['A', 'promise', 'is', 'a', 'promise'], style: 'closing' },
+      { frame: 2610, type: 'overlay', text: 'A promise is a promise', style: 'closing', duration: 90 },
+    ];
+
+    // Render function called by HyperFrames each frame
+    function render(frame) {
+      const overlayLayer = document.getElementById('overlayLayer');
+      const captionLayer = document.getElementById('captionLayer');
+      const hookCard = document.getElementById('hookCard');
+
+      // Clear dynamic content
+      overlayLayer.innerHTML = '';
+      captionLayer.innerHTML = '';
+
+      for (const event of EVENTS) {
+        const eventEnd = event.frame + (event.duration || 90);
+        if (frame < event.frame || frame >= eventEnd) continue;
+
+        switch (event.type) {
+          case 'hook-card-show':
+            hookCard.classList.remove('hidden');
+            break;
+          case 'hook-card-hide':
+            hookCard.classList.add('hidden');
+            break;
+          case 'overlay': {
+            const el = document.createElement('div');
+            el.className = `text-overlay ${event.style || ''}`;
+            el.textContent = event.text;
+            overlayLayer.appendChild(el);
+            break;
+          }
+          case 'caption': {
+            const words = event.words || [];
+            const wordsPerLine = 3;
+            for (let i = 0; i < words.length; i += wordsPerLine) {
+              const line = words.slice(i, i + wordsPerLine).join(' ');
+              const el = document.createElement('div');
+              el.className = `caption-word${event.style ? ' ' + event.style : ''}`;
+              el.textContent = line;
+              el.style.animationDelay = `${(i / wordsPerLine) * 0.15}s`;
+              captionLayer.appendChild(el);
+            }
+            break;
+          }
+        }
+      }
+    }
+
+    // Export for HyperFrames
+    if (typeof window !== 'undefined') {
+      window.__hyperframes_render = render;
+      window.__hyperframes_duration = TOTAL_FRAMES;
+      window.__hyperframes_fps = FPS;
+    }
+  </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /**
  * Render committed template previews with HyperFrames.
- * Usage: node scripts/render-previews.mjs [--templates AV-01,AV-02] [--formats 9x16,16x9] [--scale 0.5] [--duration 4]
+ * Usage: node scripts/render-previews.mjs [--templates AV-12,AV-13] [--formats 9x16,16x9] [--scale 0.5] [--duration 4]
  * Previews are short and small on purpose; the layouts stay full resolution.
  */
 import fs from "node:fs";

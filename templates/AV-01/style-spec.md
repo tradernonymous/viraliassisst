@@ -1,74 +1,248 @@
-# AV-01 - High-Retention Talking Head
+# AV-01 StoryShort — Humorous Vlog Style Specification
 
-Editing grammar for speech-led education and commentary. Reference direction: high-retention talking-head shorts (Hormozi-inspired), executed with the selected brand, never copied.
+## Overview
 
-## When it fits
+AV-01 is a 90-second vertical storyshort template for humorous, vlog-style storytelling. Based on a reference study of @edghazaliefendi's TikTok content (416s documentary-style farm tour), this template condenses narrative into a tight 4-act structure with heavy kinetic captions and a casual, humorous tone.
 
-One speaker on camera, dense spoken value, optional proof inserts. Mode A (clip a long talk), B (polish raw footage) or C (add motion graphics).
+**Reference:** TikTok video 7689392619620715797
+**Adaptation:** Documentary tour → condensed humorous storyshort
+**Duration:** 90 seconds
+**Aspect:** 9:16 vertical (1080x1920)
+**Tone:** Casual, humorous, with emotional undertones
 
-## Narrative grammar
+---
 
-1. **Hook (0-2 s):** the strongest spoken claim or question, no intro, no "hey guys".
-2. **Context (2-8 s):** one sentence that makes the hook standalone.
-3. **Proof beats:** one claim per beat, supported by a punch-in, a proof image, a screen capture or B-roll. Never leave a claim on screen longer than its evidence.
-4. **Payoff:** the concrete result, number or lesson.
-5. **Close:** a single line, CTA only if approved.
+## Narrative Structure (4 Acts)
 
-## Type and captions
+### Act 1: The Hook (0-15s)
+**Purpose:** Grab attention, establish stakes
 
-- Bold word-synced captions, 2-5 words per phrase, high contrast plate or outline.
-- Highlight only the semantic keyword of each phrase (accent token), never every word.
-- Max 20 characters per second, max 2 lines, captions never cover the eyes or mouth.
-- Titles are rare; lower thirds only when a name or source is grounded.
+- **0-3s:** Black screen + dramatic text "I lost by $100..."
+- **3-8s:** Quick cuts of trading screens, charts, NFP announcement
+- **8-12s:** Medium shot of host reaction, "vs [opponent]"
+- **12-15s:** Text card reveal "...and it cost me my car"
 
-## Motion
+**Editing:**
+- Fast cuts: 1-2s per shot
+- High energy, quick transitions
+- Text animations: Slide-in, typewriter effect
+- Music: Tense, building (casual vlog style, not cinematic)
 
-- Meaningful punch-ins on claim changes (scale 1.04-1.12), not perpetual zoom.
-- Caption pop-in 80-140 ms, easeOut; no bounce spam.
-- One accent motion per beat maximum.
+**Captions:**
+- Heavy kinetic: Every word animated
+- Position: Lower third
+- Style: Bold, high contrast
 
-## Camera and framing
+### Act 2: The Story (15-45s)
+**Purpose:** Build emotional connection, explain stakes
 
-- 9:16: subject fills the frame, eye line in the upper third, captions in the lower safe band. Reframe with tracked subject, stable wide fallback.
-- 16:9: subject on one third, proof/board on the other; captions bottom-centered.
-- Cut on sentence boundaries; remove dead air without clipping consonants.
+- **15-25s:** B-roll of the car (glamour shots), text "My first $10K trading achievement"
+- **25-35s:** Flashback style, challenge footage, "The promise: loser gives their car"
+- **35-45s:** Tension building, close calls, reactions
 
-## Sound
+**Editing:**
+- Medium pace: 3-5s per shot
+- Mix of host-centered and subject shots
+- Smooth transitions between locations
+- Music: Emotional, reflective (still casual)
 
-- Voice is the mix. Music only if licensed and ducked under speech (`-18 dB` bed), SFX only on real transitions or emphasis.
-- Loudness target -16 LUFS integrated, true peak -1.5 dBTP.
+**Captions:**
+- Key phrases emphasized
+- Emotional beats get full-screen text moments
+- Maintain readability over varied footage
 
-## Anti-patterns
+### Act 3: The Loss (45-65s)
+**Purpose:** Dramatic reveal, emotional peak
 
-Perpetual zooms, an effect on every word, captions over the face, fabricated B-roll, stock "shocked face" thumbnails, fake urgency.
+- **45-50s:** Results screen reveal, "$100 difference"
+- **50-60s:** Host reactions (both parties)
+- **60-65s:** Text emphasis "$100 = $10,000 car"
 
-## QA focus
+**Editing:**
+- Dramatic pause before reveal
+- Reaction shots: 2-3s each
+- Text overlays: Oversized numbers, dramatic entrance
+- Music: Brief dramatic hit, then back to casual
 
-Caption-to-word mapping, no double captions over burned-in subtitles, face not occluded, hook present in the first 2 s, dead-air cuts do not damage words.
+**Captions:**
+- "$100" oversized, dramatic animation
+- "$10,000 car" contrast emphasis
+- Slower caption pace for emotional weight
 
-## V3 Director Specification (proposed starting preset)
+### Act 4: The Handover (65-90s)
+**Purpose:** Resolution, emotional payoff
 
-Provenance: current AVS editorial grammar updated per ViralAssist V3 handoff §17. These are proposed defaults for template mode, not measured creator studies. Reference mode overrides text style/positions with the measured reference fingerprint.
+- **65-75s:** Car wrapping modification process
+- **75-85s:** Name reveal on car, emotional moment
+- **85-90s:** Closing shot, "A promise is a promise"
 
-### Shot plan
-- Strongest complete spoken sentence as hook (0-2s genuine hook, no generic greeting/intro)
-- 2-8s context, then claim/proof beats and payoff; retain natural breaths
-- Trim retakes/repeated fillers with a reviewed deletion ledger
-- Punch-ins 1.04-1.12 only on meaningful claim change; real cutaway/screen capture to substantiate
+**Editing:**
+- Slower pace for emotional beats: 4-6s per shot
+- Close-ups of details (wrapping, name)
+- Final shot: Host with car, direct to camera
+- Music: Bittersweet resolution
 
-### Type
-- Anchor 9:16 x=.50 y=.72-.79 (adjustable); 16:9 bottom-centered y~.86
-- Cap height ~.033-.047 frame width, 2-5 words/phrase, max 2 lines, <=20 chars/sec
-- Bold condensed/semibold, semantic keyword accent only, 80-140ms ease-out pop where appropriate
-- Burned-in captions present -> keep/crop/rebuild decision, never double burn
+**Captions:**
+- "A promise is a promise" — final text card
+- Minimal captions in closing (let moment breathe)
 
-### Sound
-- Voice master, speech at 1.0x, optional ducked bed
-- J/L cuts + room-tone continuity; align cuts to words/thought boundaries
+---
 
-### Skills
-- required: avs-handoff, avs-master-editor, avs-media-analysis, avs-semantic-selection, avs-hook-editor, avs-footage-editor, avs-caption-editor, avs-reframing, avs-audio-editor, avs-editor, avs-anti-slop, avs-qa
-- conditional: avs-motion, avs-brand, avs-brand-memory, avs-bookends, avs-color-grading
+## Visual Grammar
 
-### Acceptance
-- Test: retake removal, caption alignment, face crop, no-caption speech preservation
+### Framing
+- **Primary:** Host-centered, rule of thirds
+- **Secondary:** Environmental context (wide shots)
+- **Detail:** Close-ups of key objects (car, trading screens, wrapping)
+- **Vertical composition:** 9:16, subject in upper/middle third
+
+### Camera Movement
+- **Handheld:** Documentary/vlog aesthetic
+- **Following:** Camera follows host movement
+- **Static:** For text cards and dramatic moments
+- **Avoid:** Smooth gimbal shots (too polished for vlog style)
+
+### Transitions
+- **Primary:** Hard cuts (90% of transitions)
+- **Secondary:** Quick crossfades (0.3-0.5s) for emotional beats
+- **Text transitions:** Slide-in, fade-in for overlays
+- **Avoid:** Fancy transitions (spins, zooms, wipes)
+
+### Color & Grade
+- **Base:** Natural, slightly desaturated
+- **Emphasis:** Brand accent colors for key moments only
+- **Text:** High contrast (white/black with accent outline)
+- **Avoid:** Heavy LUTs or stylized grades
+
+---
+
+## Caption System
+
+### Style: Heavy Kinetic
+- **Animation:** Word-by-word or phrase-by-phrase reveal
+- **Entrance:** Slide up + fade (0.2-0.3s)
+- **Exit:** Fade out (0.2s)
+- **Duration:** 0.3-0.5s per word minimum
+- **Position:** Lower 20% of frame, avoiding face
+
+### Typography
+- **Font:** Bold sans-serif (from brand system)
+- **Size:** Large enough for mobile readability
+- **Color:** White with black outline (or brand accent for emphasis)
+- **Emphasis:** Oversized for key numbers ($100, $10,000)
+
+### Timing
+- **CPS (characters per second):** Max 22
+- **Min duration:** 0.3s per caption
+- **Key text hold:** 2s for important numbers/phrases
+- **Sync:** Match caption to speech rhythm
+
+---
+
+## Audio Strategy
+
+### Music
+- **Style:** Casual vlog background music
+- **Level:** -18dB (low, not overpowering dialogue)
+- **Tone:** Matches act mood (tense → emotional → dramatic → bittersweet)
+- **Avoid:** Cinematic orchestral, overly dramatic
+
+### Sound Design
+- **Trading sounds:** Keyboard clicks, notifications (Act 1)
+- **Car sounds:** Engine, ambient (Act 2, 4)
+- **Transitions:** Subtle whooshes (optional)
+- **Emphasis:** Impact hits for key reveals
+
+### Dialogue
+- **Priority:** -6dB (always above music)
+- **Style:** Natural, conversational
+- **Processing:** Light compression, noise reduction
+- **Preserve:** Ambient sound for authenticity
+
+---
+
+## Motion Graphics
+
+### Text Overlays
+- **Key numbers:** Oversized, animated entrance
+- **Act titles:** Minimal, only if needed
+- **Emphasis:** Brand accent color
+- **Duration:** 2s hold for important text
+
+### Animations
+- **Text:** Slide-in, typewriter, scale-up
+- **Graphics:** Minimal, functional only
+- **Avoid:** Decorative animations without meaning
+
+---
+
+## Technical Specifications
+
+### Output
+- **Resolution:** 1080x1920 (9:16)
+- **Frame Rate:** 30fps
+- **Codec:** H.264
+- **Audio:** AAC, 48kHz
+- **Loudness:** -16 LUFS target, -1.5 dBTP true peak
+
+### Rendering
+- **Engine:** FFmpeg primary
+- **Overlays:** HyperFrames for text/animations
+- **Captions:** ASS subtitle burn-in
+- **Grade:** FFmpeg color filters
+
+---
+
+## Brand Integration
+
+### Authorized Fields
+- **Grade:** Brand LUT applied to footage (if approved)
+- **Assets:** Brand logos, approved graphics only
+- **Outro:** Brand bookend (if approved)
+
+### Constraints
+- Brand colors only for emphasis moments
+- Typography must remain readable
+- No brand intro without explicit request
+- Reference typography protected (if reference mode)
+
+---
+
+## Quality Checks
+
+### Hard Checks
+- [ ] Duration within 85-95s range
+- [ ] All 4 acts present with correct timing
+- [ ] Captions do not occlude face
+- [ ] Key numbers ($100, $10,000) emphasized
+- [ ] Music level below dialogue
+- [ ] Output decodes fully, no frozen frames
+- [ ] Loudness within -16 ±1 LUFS
+
+### Subjective Checks
+- [ ] Humorous tone maintained
+- [ ] Emotional beats land
+- [ ] Pacing feels right (fast opening, slower closing)
+- [ ] Captions readable and well-timed
+- [ ] Brand integration feels natural
+
+---
+
+## Reference Notes
+
+**Original Reference:**
+- Creator: @edghazaliefendi
+- Duration: 416.867s
+- Resolution: 720x1280
+- Style: Documentary farm tour
+- Language: Malay
+- Scenes: 118 detected (avg 3.5s)
+- Text overlays: None in original
+
+**Template Adaptation:**
+- Condensed 416s → 90s
+- Added 4-act narrative structure
+- Added heavy kinetic captions
+- Shifted tone to humorous
+- Maintained vlog aesthetic
+- Vertical 9:16 format

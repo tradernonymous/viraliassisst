@@ -490,9 +490,21 @@
               "enum": [
                 "fade",
                 "wipeleft",
+                "wiperight",
+                "wipeup",
+                "wipedown",
                 "slideup",
+                "slidedown",
                 "circleopen",
-                "dissolve"
+                "circleclose",
+                "dissolve",
+                "pixelize",
+                "squeezeh",
+                "squeezev",
+                "hblur",
+                "fadeblack",
+                "fadewhite",
+                "radial"
               ]
             }
           }
@@ -547,7 +559,11 @@
                 "required": ["frame", "speed"],
                 "properties": {
                   "frame": { "type": "integer", "minimum": 0 },
-                  "speed": { "type": "number", "exclusiveMinimum": 0 }
+                  "speed": { "type": "number", "exclusiveMinimum": 0 },
+                  "easing": {
+                    "enum": ["linear", "easeIn", "easeOut", "easeInOut", "easeOutCubic"],
+                    "description": "Easing used from this point to the next (default linear)."
+                  }
                 }
               }
             }
@@ -709,6 +725,38 @@
               "alpha": {
                 "type": "boolean",
                 "description": "Render this HTML overlay with an alpha channel (ProRes 4444 .mov) so it composites over footage instead of covering it."
+              },
+              "motion": {
+                "type": "array",
+                "description": "Named motion recipes applied to this composition by the HyperFrames adapter (registry effect gsap-timeline). Recipes are additive to the overlay's own paused timeline.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["recipe"],
+                  "properties": {
+                    "recipe": {
+                      "enum": ["reveal", "slide-in", "draw-path", "count-up", "mask-wipe", "card-tilt"]
+                    },
+                    "target": {
+                      "type": "string",
+                      "description": "CSS selector inside the composition. Omit for the whole stage."
+                    },
+                    "atFrame": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Composition-relative start frame (default 0)."
+                    },
+                    "durationFrames": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Recipe length in frames (default 12)."
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Recipe params: reveal/slide-in {from:'left|right|up|down', distancePx}, draw-path {length}, count-up {from,to,decimals,suffix}, mask-wipe {direction}, card-tilt {tiltX,tiltY,rotate,scale}."
+                    }
+                  }
+                }
               }
             }
           }

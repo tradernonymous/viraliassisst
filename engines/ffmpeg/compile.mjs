@@ -27,7 +27,7 @@ export function loadEffectRegistry(root) {
  * Semantic validation beyond JSON Schema.
  * @returns {string[]} errors
  */
-export function validateEdit(edit, { effects = new Map(), mediaExists = () => true } = {}) {
+export function validateEdit(edit, { effects = new Map(), mediaExists = () => true, contract = null } = {}) {
   const errors = [];
   const fps = fpsOf(edit);
   if (!(fps > 0)) errors.push("output.fps must be positive");
@@ -74,6 +74,46 @@ export function validateEdit(edit, { effects = new Map(), mediaExists = () => tr
     }
   }
   if ((edit.captions?.cues || []).some(c => c.endFrame <= c.startFrame)) errors.push("caption cues must have endFrame > startFrame");
+  errors.push(...validateTiming(edit, { contract }));
+  return errors;
+}
+
+/**
+ * Template timing law (V3 upgrade): when the edit names a template whose
+ * contract ships `timingConstraints`, the video track's cut points must sit
+ * on the contract's beat grid (seconds, tolerance in output frames, default 1).
+ * Contract `cutSec`/`beatSec` wins; absent contract = no constraint, never a
+ * silent pass dressed as a check.
+ */
+export function validateTiming(edit, { contract = null, toleranceFrames = 1 } = {}) {
+  const tc = contract?.timingConstraints;
+  if (!tc) return [];
+  const fps = fpsOf(edit);
+  const track = (edit.tracks || []).find(t => t.type === "video");
+  if (!track) return [];
+  const tol = (tc.toleranceFrames ?? toleranceFrames) / fps;
+  const clips = [...track.clips].sort((a, b) => a.outputStartFrame - b.outputStartFrame);
+  const errors = [];
+  if (tc.minShotSec || tc.maxShotSec) {
+    for (const c of clips) {
+      const sec = c.durationFrames / fps;
+      if (tc.minShotSec && sec < tc.minShotSec - tol) errors.push(`timing: clip ${c.id} is ${sec.toFixed(2)}s, below the contract minimum ${tc.minShotSec}s`);
+      if (tc.maxShotSec && sec > tc.maxShotSec + tol) errors.push(`timing: clip ${c.id} is ${sec.toFixed(2)}s, above the contract maximum ${tc.maxShotSec}s`);
+    }
+  }
+  // Beat grid lives either on the contract or inside timingConstraints (AV-15).
+  // Element 0 is the timeline origin, not a cut: only interior boundaries are
+  // compared against clip starts.
+  const raw = contract.cutSec || tc.cutSec;
+  const grid = raw?.length > 2 ? raw.slice(1, -1) : [];
+  if (!grid?.length) return errors;
+  const cutFrames = clips.slice(1).map(c => c.outputStartFrame);
+  const expectedFrames = grid.map(s => Math.round(s * fps));
+  const n = Math.min(cutFrames.length, expectedFrames.length);
+  for (let i = 0; i < n; i++) {
+    const drift = Math.abs(cutFrames[i] - expectedFrames[i]) / fps;
+    if (drift > tol) errors.push(`timing: cut ${i + 1} at frame ${cutFrames[i]} (${(cutFrames[i] / fps).toFixed(2)}s) drifts ${drift.toFixed(2)}s from the contract grid (${(expectedFrames[i] / fps).toFixed(2)}s, tolerance ${(tol * 1000).toFixed(0)}ms)`);
+  }
   return errors;
 }
 
@@ -133,7 +173,7 @@ export function speedCurveSegments(clip, fps, srcDurSec) {
       const a = sorted[i], b = sorted[i + 1];
       if (f >= a.frame && f <= b.frame) {
         const span = Math.max(1, b.frame - a.frame);
-        return a.speed + (b.speed - a.speed) * ((f - a.frame) / span);
+        return a.speed + (b.speed - a.speed) * easeAt(b.easing || a.easing, (f - a.frame) / span);
       }
     }
     return sorted[sorted.length - 1].speed;
@@ -143,7 +183,12 @@ export function speedCurveSegments(clip, fps, srcDurSec) {
   let srcCum = 0;
   for (let i = 0; i < bounds.length - 1; i++) {
     const f0 = bounds[i], f1 = bounds[i + 1];
-    const speed = (speedAt(f0) + speedAt(f1)) / 2;
+    // Average speed over the segment: sample the eased curve, not just its two
+    // endpoints, so `easing` actually changes the segment map.
+    const SAMPLES = 16;
+    let acc = 0;
+    for (let s = 0; s <= SAMPLES; s++) acc += speedAt(f0 + ((f1 - f0) * s) / SAMPLES);
+    const speed = acc / (SAMPLES + 1);
     const srcFrames = Math.max(1, Math.round((f1 - f0) * speed));
     segs.push({ outStart: f0, outFrames: f1 - f0, srcStartFrame: srcCum, srcEndFrame: srcCum + srcFrames, speed });
     srcCum += srcFrames;
@@ -153,6 +198,18 @@ export function speedCurveSegments(clip, fps, srcDurSec) {
     throw Object.assign(new Error(`clip ${clip.id}: speedCurve needs ${srcCum} source frames but the clip window has ${windowFrames} (extend sourceOut or soften the curve)`), { code: 3 });
   }
   return segs;
+}
+
+/** Scalar easing for speed points: same names the FFmpeg expressions use. */
+function easeAt(name, p) {
+  const t = Math.max(0, Math.min(1, p));
+  switch (name) {
+    case "easeIn": return t * t;
+    case "easeOut": return 1 - (1 - t) ** 2;
+    case "easeInOut": return t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2;
+    case "easeOutCubic": return 1 - (1 - t) ** 3;
+    default: return t;
+  }
 }
 
 /* ---------------------------------- compiler ---------------------------------- */
@@ -270,7 +327,26 @@ export function compileEdit(edit, opts = {}) {
     // per-pixel cost; same-input determinism is unaffected. Applied last so
     // grading operations run on opaque pixels first.
     const opacityKfs = kfs.filter(k => k.prop === "opacity");
-    if (opacityKfs.length) {
+    // All-linear ramps compile to the cheap `fade` filter; geq alpha stays for
+    // curves (per-pixel cost). Two linear keyframes at clip edges is the
+    // common case, so this removes the expensive path from most edits.
+    const linearRamp = (() => {
+      if (!opacityKfs.length) return null;
+      const s = [...opacityKfs].sort((a, b) => a.frame - b.frame);
+      // Only a plain linear ramp qualifies; any named easing keeps geq.
+      if (s.some(k => k.easing && k.easing !== "linear")) return null;
+      const a = s[0], b = s[s.length - 1];
+      const rising = b.value > a.value;
+      if (a.frame !== 0 && s.length > 2) return null;
+      if (rising && a.value !== 0) return null;
+      if (!rising && b.value !== 0) return null;
+      if (Math.abs(b.value - a.value) < 0.999) return null;
+      return { startFrame: a.frame, durationFrames: b.frame - a.frame, type: rising ? "in" : "out" };
+    })();
+    if (linearRamp) {
+      const st = linearRamp.startFrame / FPS, d = Math.max(1, linearRamp.durationFrames) / FPS;
+      filters.push(`fade=t=${linearRamp.type}:st=${st.toFixed(4)}:d=${d.toFixed(4)}`);
+    } else if (opacityKfs.length) {
       const sorted = [...opacityKfs].sort((a, b) => a.frame - b.frame);
       let factor = String(sorted[sorted.length - 1].value);
       for (let i = sorted.length - 2; i >= 0; i--) {

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "engine": "hyperframes",
+  "note": "Named deterministic motion recipes (registry effect gsap-timeline). Each recipe body is GSAP code run against `tl` (the composition's paused timeline), `root` (the target element) and `fps`. No wall-clock, no unseeded randomness, no network. Durations are in seconds computed from frames so the seek is frame-exact.",
+  "recipes": {
+    "reveal": {
+      "version": 1,
+      "defaults": { "durationFrames": 12, "from": "up", "distancePx": 40 },
+      "code": "var d=df/fps, p=params, ax={left:['x',-1],right:['x',1],up:['y',1],down:['y',-1]}[p.from||'up']; tl.from(root,{opacity:0,[ax[0]]:ax[1]*(p.distancePx||40),duration:d,ease:'power3.out'},at)"
+    },
+    "slide-in": {
+      "version": 1,
+      "defaults": { "durationFrames": 15, "from": "right", "distancePx": 1000 },
+      "code": "var d=df/fps, p=params, dist=p.distancePx||1000, ax=p.from==='left'?{x:-dist}:p.from==='up'?{y:-dist}:p.from==='down'?{y:dist}:{x:dist}; tl.from(root,Object.assign({opacity:0,duration:d,ease:'power3.out'},ax),at)"
+    },
+    "draw-path": {
+      "version": 1,
+      "defaults": { "durationFrames": 24, "length": 1000 },
+      "code": "var d=df/fps, L=params.length||(root.getTotalLength?root.getTotalLength():1000); tl.fromTo(root,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:d,ease:params.ease||'power2.inOut'},at)"
+    },
+    "count-up": {
+      "version": 1,
+      "defaults": { "durationFrames": 20, "from": 0, "to": 100, "decimals": 0, "suffix": "" },
+      "code": "var d=df/fps, p=params, o={v:p.from||0}; var dec=p.decimals||0, suf=p.suffix||''; tl.to(o,{v:p.to==null?100:p.to,duration:d,ease:'power2.out',onUpdate:function(){root.textContent=o.v.toFixed(dec)+suf;}},at)"
+    },
+    "mask-wipe": {
+      "version": 1,
+      "defaults": { "durationFrames": 15, "direction": "up" },
+      "code": "var d=df/fps, dir=params.direction||'up'; var from={left:'inset(0 100% 0 0)',right:'inset(0 0 0 100%)',up:'inset(100% 0 0 0)',down:'inset(0 0 100% 0)'}[dir]||'inset(100% 0 0 0)'; tl.fromTo(root,{clipPath:from},{clipPath:'inset(0 0 0 0)',duration:d,ease:'power2.inOut'},at)"
+    },
+    "card-tilt": {
+      "version": 1,
+      "defaults": { "durationFrames": 36, "tiltX": 14, "tiltY": -16, "rotate": -2, "scale": 0.94 },
+      "code": "var d=df/fps, p=params; root.style.transformStyle='preserve-3d'; root.style.transformOrigin='50% 45%'; tl.to(root,{rotationX:p.tiltX==null?14:p.tiltX,rotationY:p.tiltY==null?-16:p.tiltY,rotation:p.rotate==null?-2:p.rotate,scale:p.scale==null?0.94:p.scale,duration:d,ease:p.ease||'power2.out'},at)"
+    }
+  }
+}

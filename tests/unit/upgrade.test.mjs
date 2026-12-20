@@ -135,8 +135,12 @@ test("effect registry carries honest capability flags", () => {
   assert.ok(SUPPORTED_EFFECTS.has("freeze"), "freeze compiled by ffmpeg");
   for (const [id, entry] of registry) {
     assert.ok(["supported", "optional", "planned"].includes(entry.capability), `${id} capability`);
+    // HyperFrames effects are applied at overlay pre-render time by the adapter
+    // (motion recipes); anything HyperFrames-side that is NOT wired there must
+    // still say so.
     if (entry.engine === "hyperframes") {
-      assert.equal(entry.capability, "planned", `${id} clip-level application is not implemented`);
+      assert.equal(entry.capability, "supported", `${id} is applied by engines/hyperframes/adapter.mjs`);
     }
   }
+  assert.equal(registry.get("gsap-timeline").capability, "supported");
 });

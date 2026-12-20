@@ -34,7 +34,7 @@
         "beatNote": "Reference carries a music bed with no verified BPM; the measured scene boundaries are the timing law. Narration lines are written to land inside their beat windows."
       },
       "shotMap": [
-        { "startSec": 0.0, "endSec": 0.6, "durationSec": 0.6, "beat": "flash-hook", "purpose": "flash-forward of the finished setup (ENTRY / STOP-LOSS / TARGET + percent) then torn-paper snap to the bare white chart", "narration": "Fibonacci retracement - ni cara Sam entry.", "eventType": "measured-beat", "classification": "measured" },
+        { "startSec": 0.0, "endSec": 0.6, "durationSec": 0.6, "beat": "flash-hook", "purpose": "flash-forward of the finished setup (ENTRY / STOP-LOSS / TARGET + percent) then torn-paper snap to the bare white chart", "narration": "Fibonacci retracement - ni cara Sam entry.", "eventType": "measured-beat", "classification": "measured", "expect": "static" },
         { "startSec": 0.6, "endSec": 3.0, "durationSec": 2.4, "beat": "meme-in", "purpose": "green-screen pointing meme chroma-keyed bottom-right; swing high/low markers appear", "narration": "Tengok. Sam ajar satu setup.", "eventType": "measured-beat", "classification": "measured" },
         { "startSec": 3.0, "endSec": 8.0, "durationSec": 5.0, "beat": "fib-build", "purpose": "fib drawn swing high to swing low; levels 0.382 / 0.50 / 0.618 draw in; gold band 0.50-0.68; white swing path", "narration": "Tarik dari swing high ke swing low. Zon 0.50 sampai 0.68 - golden zone.", "eventType": "measured-beat", "classification": "measured" },
         { "startSec": 8.0, "endSec": 11.0, "durationSec": 3.0, "beat": "confluence", "purpose": "descending trendline drawn; price retraces into fib zone + trendline; two-color support/zone labels", "narration": "Fib satu je tak cukup. Tengok trendline - dua-dua kata sell. Itu confluence.", "eventType": "measured-beat", "classification": "measured" },
@@ -44,7 +44,7 @@
         { "startSec": 23.0, "endSec": 26.0, "durationSec": 3.0, "beat": "notes-card-2", "purpose": "notes card slides in a second time (entry checklist)", "narration": "Checklist: trendline, fib, candle confirm. Baru entry.", "eventType": "measured-beat", "classification": "measured" },
         { "startSec": 26.0, "endSec": 28.0, "durationSec": 2.0, "beat": "tp-hit", "purpose": "candles drive down and hit TARGET; percent flashes; white arrow marks the touch", "narration": "TP kena! 11 percent.", "eventType": "measured-beat", "classification": "measured" },
         { "startSec": 28.0, "endSec": 29.2, "durationSec": 1.2, "beat": "tilt-3d", "purpose": "the whole scene tilts into a 3D perspective card as price reverses right after TP", "narration": "Price terus reverse. Sam keluar. Jangan tamak.", "eventType": "measured-beat", "classification": "measured" },
-        { "startSec": 29.2, "endSec": 30.0, "durationSec": 0.8, "beat": "hold-end", "purpose": "3D card holds to the end; approved outro only if a design system is attached", "narration": "Faham? Follow Sam.", "eventType": "measured-beat", "classification": "measured" }
+        { "startSec": 29.2, "endSec": 30.0, "durationSec": 0.8, "beat": "hold-end", "purpose": "3D card holds to the end; approved outro only if a design system is attached", "narration": "Faham? Follow Sam.", "eventType": "measured-beat", "classification": "measured", "expect": "static" }
       ],
       "text": {
         "anchor": { "x": 0.5, "y": 0.35 },

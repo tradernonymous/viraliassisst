@@ -272,10 +272,11 @@
       "engine": "hyperframes",
       "params": {
         "recipe": "string",
-        "params": "object"
+        "params": "object",
+        "target": "css selector or null (whole composition)"
       },
-      "capability": "planned",
-      "description": "Declared for HyperFrames compositions, but clip-level application is not implemented: motion is authored directly in the overlay HTML/CSS. Do not claim this as a working clip effect."
+      "capability": "supported",
+      "description": "Applies a named, deterministic motion recipe from engines/hyperframes/recipes.json to an overlay composition's target element (or the whole stage). The overlay's own paused GSAP timeline stays authoritative; recipes add one focal move per beat on top of it. Supported recipes: reveal, slide-in, draw-path, count-up, mask-wipe, card-tilt. Compiled by engines/hyperframes/adapter.mjs at overlay pre-render time."
     },
     {
       "id": "freeze",

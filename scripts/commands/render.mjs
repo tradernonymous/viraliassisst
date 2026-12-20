@@ -20,7 +20,8 @@ export function loadAndValidateEdit(slug, flags = {}) {
   const effects = loadEffectRegistry(ROOT);
   const semantic = schemaErrors.length ? [] : validateEdit(edit, {
     effects,
-    mediaExists: (p) => { try { return fs.existsSync(p); } catch { return false; } }
+    mediaExists: (p) => { try { return fs.existsSync(p); } catch { return false; } },
+    contract: loadTemplateContract(edit.template?.id)
   });
   const errors = [...schemaErrors, ...semantic.map(m => ({ field: "edit", message: m }))];
   return { project, edit, editPath, errors };
@@ -30,6 +31,13 @@ export function validateCommand(slug, flags = {}) {
   const { edit, editPath, errors } = loadAndValidateEdit(slug, flags);
   if (errors.length) throw cliError(`edit.json is invalid:\n` + errors.map(e => `  ${e.field}: ${e.message}`).join("\n"), 3, { errors });
   return { ok: true, file: editPath, clips: edit.tracks.reduce((n, t) => n + t.clips.length, 0), durationFrames: edit.tracks.find(t => t.type === "video")?.clips.reduce((n, c, i) => i ? n + c.durationFrames - (c.transitionIn?.durationFrames || 0) : c.durationFrames, 0) };
+}
+
+/** Template contract (with cutSec) when the edit names a known template; null otherwise. */
+export function loadTemplateContract(templateId) {
+  if (!templateId) return null;
+  const file = path.join(ROOT, "templates", templateId, "contract.json");
+  return fs.existsSync(file) ? readJson(file) : null;
 }
 
 export async function renderCommand(slug, flags = {}) {

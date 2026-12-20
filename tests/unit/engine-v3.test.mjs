@@ -80,7 +80,9 @@ test("opacity keyframes fade pixels to black (actual render)", () => {
       { frame: 59, prop: "opacity", value: 0, easing: "linear" }
     ];
   });
-  assert.match(compileEdit(edit, { workDir: "/tmp/opencode/avs-compile" }).filter, /geq=/);
+  // Linear ramps compile to the cheap `fade` filter (V3 upgrade #5); the render
+  // assertion below is what proves the pixels still darken.
+  assert.match(compileEdit(edit, { workDir: "/tmp/opencode/avs-compile" }).filter, /fade=t=out/);
   const receipt = renderEdit(edit, { outFile: OUT("fade"), workDir: "/tmp/opencode/avs-work", draft: true });
   assert.equal(receipt.durationFrames, 60);
   const start = frameMean(OUT("fade"), 2);

@@ -11,6 +11,7 @@ import { loadProject, projectDir } from "../../studio/project.mjs";
 import { probeMedia } from "../../engines/ffmpeg/probe.mjs";
 import { buildAss } from "../../engines/ffmpeg/captions.mjs";
 import { loadAndValidateEdit } from "./render.mjs";
+import { checkBeatMotion, beatsFromShotMap } from "../../engines/ffmpeg/motion-qa.mjs";
 
 function run(cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, ...opts });
@@ -48,6 +49,29 @@ function exceptionsFor(project) {
   const file = path.join(projectDir(project.id), "qa-exceptions.json");
   if (!fs.existsSync(file)) return [];
   return readJson(file).exceptions || [];
+}
+
+/** First recipe's measured shot map for a template, or [] when none ships. */
+function loadRecipeBeats(templateId) {
+  if (!templateId) return [];
+  const file = path.join(ROOT, "templates", templateId, "recipes.json");
+  if (!fs.existsSync(file)) return [];
+  const recipe = readJson(file).recipes?.[0];
+  return recipe?.shotMap || [];
+}
+
+/**
+ * A beat's expected motion comes from the recipe (`expect: "static"` on a hold,
+ * or a name containing hold/static). `beatsFromShotMap` already reads `expect`;
+ * this stays as the name-based fallback for recipes that only name the beat.
+ */
+function recipeStaticBeats(templateId) {
+  const map = {};
+  for (const b of loadRecipeBeats(templateId)) {
+    if (b.expect) map[b.beat] = b.expect;
+    else if (/\b(hold|static)\b/i.test(b.beat)) map[b.beat] = "static";
+  }
+  return map;
 }
 
 export async function qaCommand(slug, flags = {}) {
@@ -148,6 +172,18 @@ export async function qaCommand(slug, flags = {}) {
   } else add("template-compatibility", "unchecked", "edit has no known template id");
 
   // 8. subjective
+  // 7b. per-beat motion: only for templates whose recipe ships a shot map.
+  // A beat that claims to animate must move; a hold may not be a static fail.
+  const recipeBeats = loadRecipeBeats(edit.template?.id);
+  if (recipeBeats.length) {
+    const expect = recipeStaticBeats(edit.template?.id);
+    const results = checkBeatMotion(file, beatsFromShotMap(recipeBeats, expect));
+    const bad = results.filter(r => r.status === "fail");
+    add("beat-motion", bad.length ? "fail" : results.some(r => r.status === "unchecked") ? "unchecked" : "pass",
+      bad.length ? bad.map(b => `${b.beat}: ${b.detail}`).join("; ")
+        : results.map(r => `${r.beat} ${r.status}`).join(", ").slice(0, 400));
+  } else add("beat-motion", "unchecked", "template ships no measured beat map");
+
   for (const name of ["standalone meaning", "visual hierarchy", "pacing", "hook and payoff", "style fidelity", "audio comfort"]) {
     add("subjective:" + name, "unchecked", "requires a viewer; a non-vision agent must not claim it");
   }

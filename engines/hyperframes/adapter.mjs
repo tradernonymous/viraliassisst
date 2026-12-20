@@ -7,6 +7,35 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { ROOT } from "../../scripts/paths.mjs";
+import { applyMotion } from "./motion.mjs";
+
+/**
+ * Inline local relative `<script src>` and `<link rel=stylesheet href>` from
+ * anywhere on disk. The renderer serves the composition directory only, so an
+ * overlay that reaches up into `templates/_shared/` would 404; inlining keeps
+ * one shared component set without copying it into every template.
+ * Remote (http/https) references are left alone and rejected by the caller's
+ * offline rule.
+ */
+export function inlineLocalAssets(html, htmlDir) {
+  const readLocal = (ref) => {
+    if (/^(https?:)?\/\//i.test(ref) || ref.startsWith("data:")) return null;
+    const file = path.resolve(htmlDir, ref);
+    if (!fs.existsSync(file)) return null;
+    return fs.readFileSync(file, "utf8");
+  };
+  let out = html.replace(/<script\s+src="([^"]+)"\s*><\/script>/gi, (m, ref) => {
+    const code = readLocal(ref);
+    // A script's own `</script>` (in a string or comment) would close the tag
+    // early and corrupt the rest of the document - escape it.
+    return code == null ? m : `<script>\n${code.replace(/<\/script>/gi, "<\\/script>")}\n</script>`;
+  });
+  out = out.replace(/<link\s+rel="stylesheet"\s+href="([^"]+)"\s*\/?>/gi, (m, ref) => {
+    const css = readLocal(ref);
+    return css == null ? m : `<style>\n${css}\n</style>`;
+  });
+  return out;
+}
 
 export function hyperframesPin() {
   const reg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "engines.json"), "utf8"));
@@ -81,15 +110,17 @@ export async function prerenderOverlays(edit, { workDir, projectSlug } = {}) {
     // keeps the transparent background; opaque overlays stay on mp4.
     const wantsAlpha = clip.alpha === true;
     const target = path.join(workDir, "overlays", `${clip.id}.${wantsAlpha ? "mov" : "mp4"}`);
+    let html = inlineLocalAssets(fs.readFileSync(htmlPath, "utf8"), path.dirname(htmlPath));
+    const compositionId = (html.match(/data-composition-id="([^"]+)"/) || [])[1] || null;
+    html = applyMotion(html, clip.motion, { fps, compositionId });
     renderComposition({
-      html: fs.readFileSync(htmlPath, "utf8"),
+      html,
       htmlDir: path.dirname(htmlPath),
       outFile: target,
       workDir,
       format: wantsAlpha ? "mov" : undefined
     });
     out[clip.id] = target;
-    void fps;
   }
   return out;
 }

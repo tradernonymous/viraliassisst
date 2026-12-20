@@ -2,59 +2,243 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AV-15 Fibonacci Golden Zone · 9:16</title>
-<link rel="stylesheet" href="../../_shared/preview.css">
+<title>AV-15 Fibonacci Golden Zone · production overlay 9:16</title>
+<!--
+  AV-15 production overlay (9:16). One file, two modes:
+    ?mode=preview  (default when loaded in a browser)  - plays the timeline
+    ?mode=render   (HyperFrames)                       - paused timeline, seeked by frame
+  Geometry follows the measured beat grid in recipes.json. Annotations come from
+  templates/_shared/annotations.js so every element is a declarative tween.
+  Nothing here copies reference frames, cartoons, fonts or audio.
+-->
 <style>
-  .scene { position: absolute; inset: 0; background: #FFFFFF; overflow: hidden; }
+  :root {
+    --avs-chart: #FFFFFF; --avs-grid: #E9EDF3; --avs-axis: #64748B;
+    --avs-bull: #26A69A; --avs-bear: #EF5350;
+    --avs-gold: #D4AF37; --avs-graphite: #11151D;
+    --avs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html, body { margin: 0; background: var(--avs-chart); overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; background: var(--avs-chart);
+           perspective: 1500px; perspective-origin: 50% 45%; overflow: hidden; }
+  #scene { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 45%; }
   .grid { position: absolute; inset: 0;
-    background-image:
-      linear-gradient(#E9EDF3 1px, transparent 1px),
-      linear-gradient(90deg, #E9EDF3 1px, transparent 1px);
-    background-size: 9% 6%; opacity: 0.9; }
-  .logo { position: absolute; left: 4%; top: 3%; width: 5%; aspect-ratio: 1;
-    background: radial-gradient(circle at 50% 45%, #F5D76E 0 38%, #D4AF37 39% 100%);
+    background-image: linear-gradient(var(--avs-grid) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--avs-grid) 1px, transparent 1px);
+    background-size: 9% 6%; }
+  .monogram { position: absolute; left: 43px; top: 58px; width: 54px; aspect-ratio: 1;
+    background: radial-gradient(circle at 50% 45%, #F5D76E 0 38%, var(--avs-gold) 39% 100%);
     border-radius: 50%; }
-  .band { position: absolute; left: 10%; right: 6%; top: 46%; height: 12%;
-    background: rgba(212,175,55,0.18); border-top: 2px dashed #D4AF37; border-bottom: 2px dashed #D4AF37; }
-  .band .tag { position: absolute; right: 2%; top: -1.9em; font: 700 1.5vw/1 var(--avs-sans, sans-serif); color: #D4AF37; letter-spacing: 0.04em; }
-  .trend { position: absolute; left: 12%; top: 22%; width: 74%; height: 26%;
-    border-bottom: 3px solid #11151D; transform: rotate(14deg); transform-origin: left bottom; }
-  .level { position: absolute; left: 10%; right: 6%; border-top: 1px solid #11151D; opacity: 0.55; }
-  .level span { position: absolute; left: 0; top: -1.5em; font: 600 1.2vw/1 var(--avs-mono); color: #64748B; }
-  .l382 { top: 38%; } .l50 { top: 46%; } .l618 { top: 54%; }
-  .pill { position: absolute; left: 30%; top: 58%; padding: 0.5em 1.1em;
-    background: #D4AF37; color: #11151D; border-radius: 999px;
-    font: 800 1.7vw/1 var(--avs-sans, sans-serif); letter-spacing: 0.06em; }
-  .tp { position: absolute; right: 8%; top: 74%; text-align: right;
-    font: 800 2.4vw/1.1 var(--avs-sans, sans-serif); color: #11151D; }
-  .tp small { display: block; font-size: 1.1vw; color: #64748B; letter-spacing: 0.14em; }
-  .card { position: absolute; left: 8%; right: 8%; bottom: 10%; background: #FFFFFF;
-    border: 2px solid #E9EDF3; border-radius: 10px; box-shadow: 0 8px 24px rgba(17,21,29,0.12); overflow: hidden; }
-  .card header { background: #D4AF37; color: #11151D; padding: 0.5em 0.9em;
-    font: 800 1.5vw/1.2 var(--avs-sans, sans-serif); }
-  .card p { margin: 0.6em 0.9em 0.8em; font: 500 1.2vw/1.5 var(--avs-sans, sans-serif); color: #11151D; }
-  .foot { position: absolute; left: 0; right: 0; bottom: 3%; text-align: center;
-    font-size: 1.1vw; color: #64748B; letter-spacing: 0.16em; text-transform: uppercase; }
+  #title { position: absolute; left: 0; width: 1080px; top: 150px; text-align: center;
+    font: 400 64px/1.05 "DejaVu Sans", sans-serif; color: var(--avs-graphite); letter-spacing: 0.03em; opacity: 0; }
+  .candle { position: absolute; width: 8px; }
+  .wick { position: absolute; width: 2px; }
+  /* Full-bleed layer: clip-path on a zero-height box would clip every child. */
+  #candles { position: absolute; inset: 0; }
+  #ann { position: absolute; inset: 0; }
+  #footer { position: absolute; left: 70px; top: 1838px; font: 500 24px/1.4 "DejaVu Sans", sans-serif;
+    color: var(--avs-axis); letter-spacing: 0.14em; white-space: nowrap; }
+  #card { position: absolute; left: 90px; top: 500px; width: 900px; height: 640px; background: #FFFFFF;
+    border: 4px solid var(--avs-graphite); opacity: 0; z-index: 9; }
+  #card header { height: 110px; background: var(--avs-gold); display: flex; align-items: center;
+    padding: 0 30px; font: 400 52px/1 "DejaVu Sans", sans-serif; color: var(--avs-graphite); letter-spacing: 0.04em; }
+  #card ul { margin: 26px 44px; padding: 0; list-style: none; font: 700 38px/1.5 "DejaVu Sans", sans-serif; color: var(--avs-graphite); }
+  #card li { display: flex; gap: 20px; align-items: baseline; }
+  #card li b { width: 48px; flex: none; background: var(--avs-graphite); color: var(--avs-gold); text-align: center; font: 400 30px/48px "DejaVu Sans", sans-serif; }
 </style>
 </head>
 <body>
-<div id="stage" data-composition-id="AV-15-9x16" data-start="0" data-width="1080" data-height="1920" data-duration="30">
-  <div class="scene anim-fade-in">
+<div id="stage" data-composition-id="av15" data-start="0" data-width="1080" data-height="1920" data-duration="30">
+  <div id="scene">
     <div class="grid"></div>
-    <div class="logo"></div>
-    <div class="trend"></div>
-    <div class="level l382"><span>0.382</span></div>
-    <div class="level l50"><span>0.50</span></div>
-    <div class="level l618"><span>0.618</span></div>
-    <div class="band"><span class="tag">GOLDEN ZONE 0.50–0.68</span></div>
-    <div class="pill anim-fade-in d2">ENTRY SHORT</div>
-    <div class="tp anim-fade-in d2">+11.2%<small>TARGET · R:R 1:3</small></div>
-    <div class="card anim-fade-in d3">
-      <header>Fib Notes — Golden Zone</header>
-      <p>0.382 · 0.50 · 0.618 — tarik dari swing high ke swing low. Confluence: fib + trendline. Tunggu candle confirm.</p>
-    </div>
+    <div class="monogram" id="monogram"></div>
+    <div id="title">FIBONACCI GOLDEN ZONE</div>
+    <div id="candles"></div>
+    <div id="ann"></div>
   </div>
-  <div class="foot">AV-15 · 9:16 · white chart · two drawing colors</div>
+  <div id="card">
+    <header>FIB NOTES</header>
+    <ul>
+      <li><b>1</b>0.382 · 0.50 · 0.618</li>
+      <li><b>2</b>Fib + trendline = confluence</li>
+      <li><b>3</b>Candle confirm, then entry</li>
+    </ul>
+  </div>
+  <div id="footer">AV-15 · WHITE CHART · TWO DRAWING COLORS</div>
 </div>
+<script src="../../_shared/seek.js"></script>
+<script src="../../_shared/annotations.js"></script>
+<script>
+(function () {
+  var FPS = 30;
+  var A = window.AVSAnn;
+  var ann = document.getElementById("ann");
+  var candles = document.getElementById("candles");
+  var W = 1080, H = 1920;
+
+  /* ---- chart data: authored, deterministic (seeded walk, no Math.random) ---- */
+  var bars = [], price = 0.62, seed = 7;
+  var rnd = function () { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  for (var i = 0; i < 60; i++) {
+    var open = price;
+    price += (i < 20 ? -0.004 : i < 45 ? -0.0016 : 0.0018) + (rnd() - 0.5) * 0.006;
+    bars.push({ o: open, c: price, hi: Math.max(open, price) + rnd() * 0.003, lo: Math.min(open, price) - rnd() * 0.003 });
+  }
+  var minP = Math.min.apply(null, bars.map(function (b) { return b.lo; }));
+  var maxP = Math.max.apply(null, bars.map(function (b) { return b.hi; }));
+  var top = 380, height = 1180, left = 70, width = 920;
+  var yOf = function (p) { return top + ((maxP - p) / (maxP - minP)) * height; };
+  var xOf = function (k) { return left + (k / (bars.length - 1)) * width; };
+  var visible = 0;
+
+  function drawBars(n) {
+    while (candles.children.length < Math.min(n, bars.length) * 2) {
+      var k = candles.children.length, b = bars[k];
+      // Two elements per bar (body then wick): odd/even index maps to the bar.
+      k = Math.floor(candles.children.length / 2);
+      b = bars[k];
+      var up = b.c >= b.o;
+      var body = A.el(candles, "div", "candle", {
+        position: "absolute", left: (xOf(k) - 4) + "px", width: "8px",
+        top: yOf(Math.max(b.o, b.c)) + "px", height: Math.max(2, Math.abs(yOf(b.o) - yOf(b.c))) + "px",
+        background: up ? "var(--avs-bull)" : "var(--avs-bear)"
+      });
+      void body;
+      A.el(candles, "div", "wick", {
+        position: "absolute", left: (xOf(k) - 1) + "px", width: "2px",
+        top: yOf(b.hi) + "px", height: Math.max(2, yOf(b.lo) - yOf(b.hi)) + "px",
+        background: up ? "var(--avs-bull)" : "var(--avs-bear)"
+      });
+    }
+  }
+  // All bars exist in the DOM up front; the clip-path reveal is what "plays"
+  // price forward, so seeking is exact and nothing is drawn twice.
+  drawBars(bars.length);
+  candles.style.clipPath = "inset(0 " + (W - xOf(0)) + "px 0 0)";
+
+  /* ---- annotations (declarative; timing from the measured beat grid) ---- */
+  var fibLevels = [0.382, 0.5, 0.618].map(function (f) {
+    var y = top + f * height;
+    var line = A.hline(ann, { left: left, top: y, width: width, color: "var(--avs-gold)", height: 3 });
+    var lab = A.label(ann, f.toFixed(3), { left: left + 6, top: y - 40, color: "var(--avs-gold)", cls: "fiblab" });
+    lab.style.font = "700 26px/1.25 'DejaVu Sans', sans-serif";
+    lab.style.background = "rgba(255,255,255,0.92)";
+    lab.style.padding = "3px 10px";
+    return { line: line, lab: lab };
+  });
+  // The measured zone is 0.50-0.618 of the leg (recipe says "0.50-0.68" of the
+  // swing); the band spans the real 0.50..0.618 levels so it lines up with them.
+  var zone = A.band(ann, { left: left, top: top + 0.5 * height, width: width, height: 0.118 * height, fill: "rgba(212,175,55,0.16)", strokeTop: "var(--avs-gold)", strokeBottom: "var(--avs-gold)" });
+  var zoneLab = A.label(ann, "GOLDEN ZONE", { left: left + width - 210, top: top + 0.5 * height - 46, color: "var(--avs-gold)" });
+  zoneLab.style.font = "700 27px/1.3 'DejaVu Sans', sans-serif";
+  zoneLab.style.letterSpacing = "0.06em";
+  var trend = A.segment(ann, { x1: left + 120, y1: top + 120, x2: left + 760, y2: top + 430, color: "var(--avs-graphite)", height: 4 });
+  var trendLab = A.label(ann, "TRENDLINE", { left: left + 760, top: top + 120, color: "var(--avs-graphite)" });
+  trendLab.style.font = "700 30px/1.2 'DejaVu Sans', sans-serif";
+  var entryY = top + 0.5 * height + 0.05 * height;
+  var entryLine = A.hline(ann, { left: left, top: entryY, width: width, color: "var(--avs-gold)", dashed: true });
+  // Stop sits above the swing high: the invalidation is beyond the leg.
+  var stopLine = A.hline(ann, { left: left, top: top + 0.06 * height, width: width, color: "var(--avs-graphite)", dashed: true });
+  var targetLine = A.hline(ann, { left: left, top: top + 0.82 * height, width: width, color: "var(--avs-gold)", dashed: true });
+  var entryPill = A.pill(ann, "ENTRY", { left: 60, top: entryY - 54, bg: "var(--avs-gold)", color: "var(--avs-graphite)" });
+  var stopPill = A.pill(ann, "STOP", { left: 60, top: top + 0.06 * height - 54, bg: "var(--avs-graphite)", color: "var(--avs-gold)" });
+  var targetPill = A.pill(ann, "TARGET", { left: 60, top: top + 0.82 * height - 54, bg: "var(--avs-gold)", color: "var(--avs-graphite)" });
+  // Trade tool sits on the right third, clear of the fib tags on the left.
+  var toolX = left + width - 260;
+  var riskBox = A.box(ann, "", { left: toolX, top: top + 0.06 * height, width: 230, height: entryY - (top + 0.06 * height), fill: "rgba(17,21,29,0.10)" });
+  riskBox.style.border = "2px solid var(--avs-graphite)"; riskBox.style.opacity = "0";
+  var rewardBox = A.box(ann, "", { left: toolX, top: entryY, width: 230, height: top + 0.82 * height - entryY, fill: "rgba(212,175,55,0.16)" });
+  rewardBox.style.border = "2px solid var(--avs-gold)"; rewardBox.style.opacity = "0";
+  var tpLab = A.label(ann, "TAKE PROFIT", { left: toolX + 20, top: entryY + 40, color: "var(--avs-graphite)" });
+  tpLab.style.font = "700 24px/1.2 'DejaVu Sans', sans-serif";
+  tpLab.style.letterSpacing = "0.2em";
+  var tpChip = A.counter(ann, { left: toolX + 20, top: entryY + 74, color: "var(--avs-gold)", cls: "tp", decimals: 1, suffix: "%" });
+  tpChip.style.font = "400 76px/1.05 'DejaVu Sans', sans-serif";
+  var card = document.getElementById("card");
+
+  /* ---- the timeline: measured beat grid 0 / 0.6 / 3 / 8 / 11 / 15 / 17.8 / 23 / 26 / 28 / 29.2 / 30 ---- */
+  var tl = AVSTl.create({ paused: true });
+  var at = function (s) { return s; };
+  var frames = function (s) { return Math.round(s * FPS); };
+
+  // beat 1 (0.0-0.6) flash-hook: the finished setup flashes, then snaps to the
+  // bare chart. The TP number is part of that flash, so it is revealed at 0 and
+  // must be hidden again by the snap - it is not on screen during the build.
+  tl.set(candles, { clipPath: "inset(0 0 0 0)" }, 0);
+  [entryPill, stopPill, targetPill, tpChip, tpLab].forEach(function (n) { tl.set(n, { opacity: 1 }, 0); });
+  tl.set([riskBox, rewardBox], { opacity: 1 }, 0);
+  tl.set(candles, { clipPath: "inset(0 " + (W - xOf(20)) + "px 0 0)" }, 0.6);
+  [entryPill, stopPill, targetPill, tpChip, tpLab].forEach(function (n) { tl.set(n, { opacity: 0 }, 0.6); });
+  tl.set([riskBox, rewardBox], { opacity: 0 }, 0.6);
+  tl.set("#title", { opacity: 0 }, 0.6);
+
+  // beat 2 (0.6-3.0) meme window: chart only, bars reveal (meme is an FFmpeg layer)
+  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(24)) + "px 0 0)", duration: 2.4, ease: "none" }, 0.6);
+
+  // beat 3 (3.0-8.0) fib build
+  tl.to("#title", { opacity: 1, duration: 0.4 }, 3.0);
+  fibLevels.forEach(function (l, k) {
+    A.drawLine(tl, l.line, { at: 3.4 + k * 0.3, frames: frames(0.55), fps: FPS });
+    A.reveal(tl, l.lab, { at: 3.65 + k * 0.3, frames: frames(0.35), fps: FPS });
+  });
+  A.reveal(tl, zone, { at: 4.7, frames: 15, fps: FPS });
+  A.reveal(tl, zoneLab, { at: 5.0, frames: 12, fps: FPS });
+
+  // beat 4 (8.0-11.0) confluence
+  tl.fromTo(trend, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.8, ease: "power2.inOut" }, 8.0);
+  A.reveal(tl, trendLab, { at: 8.9, frames: 11, fps: FPS });
+
+  // beat 5 (11.0-15.0) trade plan
+  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(30)) + "px 0 0)", duration: 0.6, ease: "power1.inOut" }, 11.0);
+  // Beat-5 tweens are explicit fromTo(0 -> 1): the hook used the same elements
+  // at t=0 and snapped them away at 0.6, so a plain `to` would start from the
+  // stale hook state instead of hidden.
+  var show = function (node, at) { tl.fromTo(node, { opacity: 0 }, { opacity: 1, duration: 11 / FPS, ease: "power2.out" }, at); };
+  A.drawLine(tl, entryLine, { at: 11.9, frames: 14, fps: FPS });
+  show(entryPill, 12.05);
+  A.drawLine(tl, stopLine, { at: 12.5, frames: 14, fps: FPS });
+  show(stopPill, 12.65);
+  A.drawLine(tl, targetLine, { at: 13.1, frames: 14, fps: FPS });
+  show(targetPill, 13.25);
+  tl.fromTo(riskBox, { opacity: 0 }, { opacity: 1, duration: 15 / FPS }, 13.5);
+  tl.fromTo(rewardBox, { opacity: 0 }, { opacity: 1, duration: 15 / FPS }, 13.5);
+  show(tpLab, 13.8);
+  A.countUp(tl, tpChip, { at: 13.9, frames: 30, fps: FPS, to: 11.2, decimals: 1, suffix: "%" });
+
+  // beat 6 (15.0-17.8) notes card 1
+  tl.to(card, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 15.0);
+
+  // beat 7 (17.8-23.0) price play-out
+  tl.to(card, { opacity: 0, x: 1000, duration: 0.4, ease: "power2.in" }, 17.8);
+  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(46)) + "px 0 0)", duration: 5.2, ease: "none" }, 17.8);
+
+  // beat 8 (23.0-26.0) notes card 2
+  tl.to(card, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 23.0);
+  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(50)) + "px 0 0)", duration: 2.2, ease: "none" }, 23.0);
+
+  // beat 9 (26.0-28.0) TP hit
+  tl.to(card, { opacity: 0, x: 1000, duration: 0.4, ease: "power2.in" }, 26.0);
+  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(58)) + "px 0 0)", duration: 0.35, ease: "power1.out" }, 26.0);
+  A.flash(tl, tpChip, { at: 26.5, frames: 9, fps: FPS, scale: 1.1 });
+  A.flash(tl, targetPill, { at: 26.5, frames: 8, fps: FPS, scale: 1.14 });
+
+  // beat 10 (28.0-29.2) 3D card tilt - same numbers as the recipe's card-tilt
+  tl.to(candles, { clipPath: "inset(0 0 0 0)", duration: 0.7, ease: "power1.out" }, 28.0);
+  tl.to("#scene", { rotationX: 14, rotationY: -16, rotation: -2, scale: 0.94, duration: 1.2, ease: "power2.out" }, 28.0);
+
+  // beat 11 (29.2-30.0) hold
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["av15"] = tl;
+
+  /* The composition stays wall-clock free: it only registers the paused
+     timeline. Opening it with `?t=12.5` seeks to that second, and
+     _shared/preview.js (never loaded by a renderer) plays it. */
+  if (typeof location !== "undefined") {
+    var m = location.search.match(/[?&]t=([\d.]+)/);
+    if (m) tl.time(Number(m[1]));
+  }
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-02",
+  "fps": 30,
+  "currencyByBrand": { "default": "USD", "aish-capital": "USD", "sambanggold": "MYR" },
+  "knownBrands": {
+    "aish-capital": { "designDir": "design/aish-capital", "note": "Token source folder when the user's design system is mounted; the repo ships brands/aish-capital only after an approved import." },
+    "sambanggold": { "designDir": "design/sambanggold", "note": "Website_sam brand; monogram + Anton font are brand assets used as provided." }
+  },
+  "brandDirFallback": "brands/<brand>",
+  "note": "The element system reads a brand's token files (tokens/*.css in a design folder, or tokens.json in a brand bundle). Both shapes normalize into one theme (see _shared/tokens.mjs). No token is ever invented silently: a missing key is derived from existing tokens and recorded in token-gaps.json."
+}

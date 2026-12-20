@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-02",
+  "hardChecks": [
+    "every color, font family and duration in a generated element or style composition resolves to a brand token (av02.mjs validate reports zero off-token values for the brand)",
+    "one brand per composition: no element or preset reads a second brand's tokens",
+    "generated overlays are seekable: the composition registers a paused window.__timelines entry and renders identically when re-rendered (deterministic params, seeded randomness only)",
+    "9:16 safe zones respected: no text above 10% or below 80% of frame height",
+    "captions keep contrast against any background (token backing plate or stroke from the theme)",
+    "every element in elements/manifest.json generates for 9x16 and passes its params schema; required params missing is a usage error with the field named",
+    "brand assets used as provided (no recolor, stretch or redraw)",
+    "style presets are data: presets.json entries only, no trend name inside a component",
+    "alpha overlays render to ProRes 4444 with alpha (verified: yuva444p12le) when --alpha is requested; opaque renders are MP4",
+    "no AGPL code executed in-tree; external compilers (Concat) only when installed and explicitly requested"
+  ],
+  "forbiddenTreatments": [
+    "hardcoded hex/rgb color, font name or duration outside the theme",
+    "two brands mixed in one composition",
+    "unseeded randomness or wall-clock animation in a composition",
+    "text in the top 10% / bottom 20% safe-zone margins at 9:16",
+    "recolored, stretched or redrawn brand assets",
+    "a trend hardcoded in a component instead of a preset entry",
+    "claiming a 3D glTF/OBJ export when Blender/three.js is not available",
+    "a timeline or canvas editor"
+  ],
+  "subjectiveChecks": [
+    "pacing against the style preset's intent",
+    "caption legibility and hierarchy",
+    "hook immediacy and CTA placement",
+    "motion feels motivated, not decorative",
+    "style fidelity to the preset's description"
+  ],
+  "previews": {
+    "required": ["9x16"],
+    "optional": ["16x9", "1x1", "4x5"]
+  }
+}

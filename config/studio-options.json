@@ -335,10 +335,11 @@
         {
           "id": "recipe",
           "type": "select",
-          "label": "Recipe (AV-12/13/14/15)",
+          "label": "Recipe (AV-02/12/13/14/15)",
           "default": "auto",
           "when": {
             "template": [
+              "AV-02",
               "AV-12",
               "AV-13",
               "AV-14",
@@ -381,6 +382,38 @@
             {
               "id": "fib-golden-zone",
               "label": "AV-15 Fibonacci Golden Zone"
+            },
+            {
+              "id": "fast-cut-talking-head",
+              "label": "AV-02 Fast Cut Talking Head"
+            },
+            {
+              "id": "kinetic-typography",
+              "label": "AV-02 Kinetic Typography"
+            },
+            {
+              "id": "popup-sticker",
+              "label": "AV-02 Popup Sticker"
+            },
+            {
+              "id": "data-finance-explainer",
+              "label": "AV-02 Data Finance Explainer"
+            },
+            {
+              "id": "glitch-hype",
+              "label": "AV-02 Glitch Hype"
+            },
+            {
+              "id": "clean-premium",
+              "label": "AV-02 Clean Premium"
+            },
+            {
+              "id": "split-screen-reaction",
+              "label": "AV-02 Split Screen Reaction"
+            },
+            {
+              "id": "hook-first",
+              "label": "AV-02 Hook First"
             }
           ]
         }
@@ -399,6 +432,10 @@
             {
               "id": "auto",
               "label": "Auto"
+            },
+            {
+              "id": "AV-02",
+              "label": "AV-02 Token-Driven Motion System (element + style presets)"
             },
             {
               "id": "AV-12",

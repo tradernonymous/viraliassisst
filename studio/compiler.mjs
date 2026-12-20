@@ -44,6 +44,7 @@ export const ROUTES = {
 
 /** Template family -> default objective when the user did not choose one. */
 const TEMPLATE_OBJECTIVE = {
+  "AV-02": "viral-montage",
   "AV-12": "viral-montage", "AV-13": "viral-montage", "AV-14": "viral-montage",
   "AV-15": "education"
 };

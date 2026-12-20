@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-02",
+  "note": "Element generator registry. Each element declares its kind, which route renders it (all rendered through HyperFrames overlays today; FFmpeg handles media and composites), the token keys its params may use, and its exports. Params are validated by elements/params.mjs before an overlay is written. Add an element by adding an entry here plus a params schema - no component edits.",
+  "kinds": [
+    "text",
+    "badge",
+    "chart",
+    "3d",
+    "background",
+    "transition"
+  ],
+  "exports": [
+    "html",
+    "png",
+    "clip",
+    "glb",
+    "obj"
+  ],
+  "elements": [
+    {
+      "id": "animated-caption",
+      "kind": "text",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "text",
+        "style",
+        "atSec",
+        "durationSec",
+        "maxChars"
+      ],
+      "tokenKeys": [
+        "captions",
+        "motion"
+      ]
+    },
+    {
+      "id": "lower-third",
+      "kind": "text",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "title",
+        "subtitle",
+        "atSec",
+        "durationSec",
+        "align"
+      ],
+      "tokenKeys": [
+        "colors",
+        "typography",
+        "motion"
+      ]
+    },
+    {
+      "id": "kinetic-text",
+      "kind": "text",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "words",
+        "style",
+        "atSec",
+        "durationSec",
+        "emphasis"
+      ],
+      "tokenKeys": [
+        "colors",
+        "typography",
+        "motion"
+      ]
+    },
+    {
+      "id": "shape-wipe",
+      "kind": "transition",
+      "exports": [
+        "html",
+        "clip"
+      ],
+      "params": [
+        "shape",
+        "direction",
+        "atSec",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors",
+        "motion",
+        "radii"
+      ]
+    },
+    {
+      "id": "sticker-badge",
+      "kind": "badge",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "label",
+        "tone",
+        "atSec",
+        "durationSec",
+        "overshoot"
+      ],
+      "tokenKeys": [
+        "colors",
+        "typography",
+        "motion",
+        "radii"
+      ]
+    },
+    {
+      "id": "progress-bar",
+      "kind": "badge",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "valueMax",
+        "atSec",
+        "durationSec",
+        "tone"
+      ],
+      "tokenKeys": [
+        "colors",
+        "motion",
+        "radii"
+      ]
+    },
+    {
+      "id": "counter",
+      "kind": "badge",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "from",
+        "to",
+        "decimals",
+        "prefix",
+        "suffix",
+        "atSec",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors",
+        "typography",
+        "motion"
+      ]
+    },
+    {
+      "id": "ticker-strip",
+      "kind": "text",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "items",
+        "atSec",
+        "durationSec",
+        "speed"
+      ],
+      "tokenKeys": [
+        "colors",
+        "typography",
+        "motion"
+      ]
+    },
+    {
+      "id": "logo-reveal",
+      "kind": "badge",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "asset",
+        "atSec",
+        "durationSec",
+        "reveal"
+      ],
+      "tokenKeys": [
+        "motion",
+        "colors"
+      ]
+    },
+    {
+      "id": "background-gradient",
+      "kind": "background",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "from",
+        "to",
+        "angle",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors"
+      ]
+    },
+    {
+      "id": "background-grid",
+      "kind": "background",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "cellPercent",
+        "opacity",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors"
+      ]
+    },
+    {
+      "id": "background-noise",
+      "kind": "background",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "seed",
+        "intensity",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors"
+      ]
+    },
+    {
+      "id": "background-particles",
+      "kind": "background",
+      "exports": [
+        "html",
+        "clip"
+      ],
+      "params": [
+        "count",
+        "seed",
+        "speed",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors",
+        "motion"
+      ]
+    },
+    {
+      "id": "bar-chart",
+      "kind": "chart",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "values",
+        "labels",
+        "atSec",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors",
+        "typography",
+        "motion"
+      ]
+    },
+    {
+      "id": "line-chart",
+      "kind": "chart",
+      "exports": [
+        "html",
+        "png",
+        "clip"
+      ],
+      "params": [
+        "values",
+        "labels",
+        "atSec",
+        "durationFrames"
+      ],
+      "tokenKeys": [
+        "colors",
+        "typography",
+        "motion"
+      ]
+    },
+    {
+      "id": "coin-3d",
+      "kind": "3d",
+      "exports": [
+        "html",
+        "png",
+        "clip",
+        "glb",
+        "obj"
+      ],
+      "params": [
+        "radius",
+        "thickness",
+        "material",
+        "turntable",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors",
+        "motion"
+      ]
+    },
+    {
+      "id": "logo-extrude-3d",
+      "kind": "3d",
+      "exports": [
+        "html",
+        "png",
+        "clip",
+        "glb",
+        "obj"
+      ],
+      "params": [
+        "asset",
+        "depth",
+        "material",
+        "turntable",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors",
+        "motion"
+      ]
+    },
+    {
+      "id": "card-3d",
+      "kind": "3d",
+      "exports": [
+        "html",
+        "png",
+        "clip",
+        "glb"
+      ],
+      "params": [
+        "width",
+        "height",
+        "tiltX",
+        "tiltY",
+        "material",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "colors",
+        "radii",
+        "motion"
+      ]
+    },
+    {
+      "id": "text-extrude-3d",
+      "kind": "3d",
+      "exports": [
+        "html",
+        "png",
+        "clip",
+        "glb",
+        "obj"
+      ],
+      "params": [
+        "text",
+        "depth",
+        "material",
+        "turntable",
+        "durationSec"
+      ],
+      "tokenKeys": [
+        "typography",
+        "colors",
+        "motion"
+      ]
+    }
+  ],
+  "materials": {
+    "matte": {
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "glow": false
+    },
+    "glossy": {
+      "roughness": 0.25,
+      "metalness": 0.1,
+      "glow": false
+    },
+    "metallic-gold": {
+      "roughness": 0.35,
+      "metalness": 0.9,
+      "glow": false,
+      "colorToken": "accent"
+    },
+    "glass": {
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.35
+    }
+  },
+  "motionPrimitives": {
+    "enter": [
+      "fade",
+      "slide",
+      "scale-pop",
+      "mask-wipe",
+      "blur-in",
+      "typewriter",
+      "word-by-word",
+      "letter-bounce"
+    ],
+    "emphasis": [
+      "shake",
+      "pulse",
+      "glow-flicker",
+      "underline-sweep"
+    ],
+    "camera": [
+      "punch-in",
+      "whip-pan",
+      "speed-ramp",
+      "parallax-drift",
+      "tilt-3d"
+    ],
+    "transition": [
+      "hard-cut",
+      "flash-cut",
+      "glitch-cut",
+      "swipe",
+      "zoom-through",
+      "shape-mask-reveal"
+    ]
+  }
+}

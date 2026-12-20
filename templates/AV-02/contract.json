@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "templateId": "AV-02",
+  "modes": ["A", "B", "C"],
+  "requiredTreatments": [
+    "tokens-only: every color, font family/weight/size, spacing, radius, shadow/glow and motion duration/easing/spring in an element or style preset comes from the project's brand tokens (handoff/brand-lock.json bundle tokens.json + motion.json); no hex codes, font names, px values or durations outside the theme",
+    "brand isolation: one brand per composition; never mix two design systems",
+    "compile overlays with HyperFrames (in-tree default) or the optional external Concat route; external compilers are probed, never required",
+    "edit clips with FFmpeg (canonical edit.json); HyperFrames inserts for motion overlays; 3D only when the project's capability report says the route is available",
+    "deterministic output: same params produce the same frames (seeded randomness only; no wall-clock animation)",
+    "style presets are data (styles/presets.json) referencing tokens only; adding a trend means adding a preset, never editing a component",
+    "9:16 safe zones for TikTok / Reels / Shorts: no text in the top ~10% or bottom ~20% of the frame",
+    "captions meet contrast against any background (auto backing plate or stroke derived from tokens)",
+    "brand assets (logo, wordmark, mascot) are used exactly as provided: never recolored, stretched or redrawn",
+    "element and template generation is driven by the coding agent through the handoff and element manifest; no separate timeline UI"
+  ],
+  "prohibitedTreatments": [
+    "hardcoded hex colors, font names, px values or durations outside the brand theme",
+    "mixing two brands in one composition",
+    "copying AGPL code (OpenMontage) into this repository; it may run only as a separate user-installed process",
+    "requiring Remotion, Blender, OpenMotion, RE:AE, three.js or any paid/cloud AI as a mandatory path",
+    "using previews, creator files or reference frames as production footage",
+    "unseeded randomness or wall-clock state in a composition",
+    "text inside the top 10% or bottom 20% safe-zone margins at 9:16",
+    "recoloring, stretching or redrawing provided brand assets",
+    "copyrighted music, fonts or footage; only provided brand assets and placeholder media",
+    "trend names hardcoded into components instead of registered as presets",
+    "a timeline/storyboard/canvas editor of any kind"
+  ],
+  "assetRoles": [
+    "brand-logo",
+    "brand-wordmark",
+    "brand-mascot",
+    "brand-font",
+    "background-media",
+    "caption-script",
+    "music",
+    "voiceover",
+    "cta-text"
+  ],
+  "timingConstraints": {
+    "format": "9x16",
+    "widthPx": 1080,
+    "heightPx": 1920,
+    "fps": 30,
+    "hookMaxSec": 3,
+    "fastCutSec": [1, 3],
+    "patternInterruptSec": 3,
+    "ctaMinSec": 1.5,
+    "safeZone": { "keepOutTopPercent": 10, "keepOutBottomPercent": 20 },
+    "note": "Hook-first grammar: 0-3 s big hook text, pattern interrupt at 3 s, CTA end card last. Each style preset declares its own pacing in styles/presets.json; these are the shared bounds."
+  },
+  "brandConstraints": [
+    "brand applies its authorized fields only: grade on footage, compatible assets, approved outro",
+    "a design system's typography, motion and surfaces are read from its token files, never invented",
+    "no added brand intro without request; an attached design system defaults to its approved outro",
+    "brand memory persists per design system (brands/<id>/memory/); a chat override is project-only unless the user says to remember it"
+  ],
+  "references": {
+    "styleEvidence": [],
+    "note": "Proposed-default template built from the user's written system brief (2026-12-21). No reference video is measured, so no reference typography, footage or audio is claimed. implementation stays not_tested until AVS-native renders pass review; style_approval stays pending until the user approves."
+  }
+}

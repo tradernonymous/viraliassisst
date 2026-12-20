@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "AV-02",
+  "name": "Token-Driven Motion System (element + style presets)",
+  "revision": 1,
+  "modes": ["A", "B", "C"],
+  "formats": [
+    { "id": "9x16", "tested": true },
+    { "id": "16x9", "tested": false },
+    { "id": "1x1", "tested": false },
+    { "id": "4x5", "tested": false }
+  ],
+  "capabilities": {
+    "captions": true,
+    "reframing": true,
+    "motion": true,
+    "compositing": true,
+    "selective3d": true
+  },
+  "defaults": {
+    "mode": "C",
+    "format": "9x16",
+    "durationSec": 30,
+    "captions": "kinetic",
+    "intensity": "high",
+    "freedom": "balanced"
+  },
+  "primaryFormat": "9x16",
+  "tags": [
+    "token-driven",
+    "motion-system",
+    "element-generators",
+    "style-presets",
+    "kinetic-typography",
+    "hook-first",
+    "data-explainer",
+    "glitch-hype"
+  ],
+  "recipes": [
+    "fast-cut-talking-head",
+    "kinetic-typography",
+    "popup-sticker",
+    "data-finance-explainer",
+    "glitch-hype",
+    "clean-premium",
+    "split-screen-reaction",
+    "hook-first"
+  ],
+  "creator": null,
+  "researchStatus": {
+    "research": "proposed-default",
+    "audioIdentity": "unknown",
+    "implementation": "not_tested",
+    "styleApproval": "pending"
+  },
+  "requiredSkills": [
+    "avs-handoff",
+    "avs-master-editor",
+    "avs-motion",
+    "avs-brand",
+    "avs-caption-editor",
+    "avs-transitions",
+    "avs-beat-sync",
+    "avs-qa"
+  ],
+  "conditionalSkills": [
+    "avs-product-motion",
+    "avs-color-grading",
+    "avs-bookends",
+    "avs-reframing",
+    "avs-velocity"
+  ],
+  "director": {
+    "provenance": "Proposed default from the user's token-driven Remotion + three.js system brief (2026-12-21). Not sample-studied: no reference video measured yet.",
+    "referenceVideo": null,
+    "referenceDuration": null,
+    "referenceResolution": null,
+    "referenceLanguage": null,
+    "elementSystem": "templates/AV-02/elements/manifest.json",
+    "styleSystem": "templates/AV-02/styles/presets.json"
+  }
+}

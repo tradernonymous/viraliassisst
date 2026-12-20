@@ -20,7 +20,7 @@ Usage: avs <command> [options]
 Media and projects
   init <slug>                     Create projects/<slug>/
   ingest <slug> <path...>          Register media (never copied or modified) [--role primary|supplemental-audio|supplemental-image|broll]
-  analyze <slug>                  Probe, ASR, scenes, audio, tracks (cached) [--stages a,b] [--model small] [--ocr] [--force]
+  analyze <slug>                  Probe, ASR, scenes, audio, tracks (cached) [--stages a,b] [--model small] [--ocr] [--map] [--force]
   plan <slug>                     Resolve auto choices [--values file.json]
   handoff <slug>                  Write handoff/ from the saved preset or --values
   validate <slug>                Validate edit.json [--edit path]

@@ -17,6 +17,9 @@ function stageList(flags) {
   const base = ["probe", "asr", "scenes", "audio", "track"];
   if (flags.ocr) base.push("ocr");
   if (flags.beats) base.push("beats");
+  // video-map composes asr/scenes/ocr/beats itself and adds per-shot pixel
+  // measurements; it is only run on request.
+  if (flags.map) base.push("video-map");
   return base;
 }
 
@@ -66,6 +69,10 @@ export async function analyzeCommand(slug, flags = {}) {
     }
     if (stages.includes("track") && mediaIsVideo) entry.stages.track = runStage("track", source, dir, { sampleSec: 1.5, force: !!flags.force });
     if (stages.includes("ocr") && mediaIsVideo) entry.stages.ocr = runStage("ocr", source, dir, { sampleSec: 3, maxFrames: 60, force: !!flags.force });
+    if (stages.includes("video-map") && mediaIsVideo) {
+      entry.stages.videoMap = runStage("video-map", source, dir, { asrModel: model, threads, force: !!flags.force });
+      entry.videoMap = path.relative(ROOT, path.join(dir, "video-map.json"));
+    }
     if (stages.includes("asr") && fs.existsSync(path.join(dir, "asr.json"))) {
       entry.stages.windows = runStage("windows", source, dir, { transcriptFile: path.join(dir, "asr.json"), force: !!flags.force });
     }

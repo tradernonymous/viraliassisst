@@ -67,6 +67,7 @@
   <div id="footer">AV-15 · WHITE CHART · TWO DRAWING COLORS</div>
 </div>
 <script src="../../_shared/seek.js"></script>
+<script src="chart-data.js"></script>
 <script src="../../_shared/annotations.js"></script>
 <script>
 (function () {
@@ -76,34 +77,36 @@
   var candles = document.getElementById("candles");
   var W = 1080, H = 1920;
 
-  /* ---- chart data: authored, deterministic (seeded walk, no Math.random) ---- */
-  var bars = [], price = 0.62, seed = 7;
-  var rnd = function () { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-  for (var i = 0; i < 60; i++) {
-    var open = price;
-    price += (i < 20 ? -0.004 : i < 45 ? -0.0016 : 0.0018) + (rnd() - 0.5) * 0.006;
-    bars.push({ o: open, c: price, hi: Math.max(open, price) + rnd() * 0.003, lo: Math.min(open, price) - rnd() * 0.003 });
-  }
+  /* ---- chart data: the taught setup, authored deterministically ----
+     The chart has to CONTAIN the setup the narration teaches, or the drawings
+     are fiction: an impulse leg down, a retracement making two lower highs
+     (that is the descending trendline), price falling into the golden zone at
+     their confluence, an entry candle, then the target. Noise is a seeded
+     jitter only; the structure is scripted. */
+  var bars = AV15Chart.bars(7);
   var minP = Math.min.apply(null, bars.map(function (b) { return b.lo; }));
   var maxP = Math.max.apply(null, bars.map(function (b) { return b.hi; }));
   var top = 380, height = 1180, left = 70, width = 920;
-  var yOf = function (p) { return top + ((maxP - p) / (maxP - minP)) * height; };
+  // Price axis: the whole leg would leave the 0.5-0.618 zone and the trade
+  // levels a few dozen pixels apart, so labels collide. Zoom to the trade
+  // window (stop to target, plus margin) the way a real chart does - the leg's
+  // earlier high simply scrolls off the top.
+  // Full-leg price axis: the fib is measured ON that leg, so both ends must stay
+  // visible. Crowding is solved by moving the trade readout out of the price
+  // area (below the chart), not by zooming away the leg it is measured on.
+  var minPz = minP, maxPz = maxP;
+  var yOf = function (p) { return top + ((maxPz - p) / (maxPz - minPz)) * height; };
   var xOf = function (k) { return left + (k / (bars.length - 1)) * width; };
-  var visible = 0;
 
   function drawBars(n) {
     while (candles.children.length < Math.min(n, bars.length) * 2) {
-      var k = candles.children.length, b = bars[k];
-      // Two elements per bar (body then wick): odd/even index maps to the bar.
-      k = Math.floor(candles.children.length / 2);
-      b = bars[k];
+      var k = Math.floor(candles.children.length / 2), b = bars[k];
       var up = b.c >= b.o;
-      var body = A.el(candles, "div", "candle", {
+      A.el(candles, "div", "candle", {
         position: "absolute", left: (xOf(k) - 4) + "px", width: "8px",
         top: yOf(Math.max(b.o, b.c)) + "px", height: Math.max(2, Math.abs(yOf(b.o) - yOf(b.c))) + "px",
         background: up ? "var(--avs-bull)" : "var(--avs-bear)"
       });
-      void body;
       A.el(candles, "div", "wick", {
         position: "absolute", left: (xOf(k) - 1) + "px", width: "2px",
         top: yOf(b.hi) + "px", height: Math.max(2, yOf(b.lo) - yOf(b.hi)) + "px",
@@ -117,43 +120,90 @@
   candles.style.clipPath = "inset(0 " + (W - xOf(0)) + "px 0 0)";
 
   /* ---- annotations (declarative; timing from the measured beat grid) ---- */
-  var fibLevels = [0.382, 0.5, 0.618].map(function (f) {
-    var y = top + f * height;
+  // Fib levels are PRICES on the measured impulse leg, never pixel fractions.
+  var fib = AV15Chart.fib(bars, 20);
+  var fibLevels = fib.levels.map(function (lv) {
+    var y = yOf(lv.price);
     var line = A.hline(ann, { left: left, top: y, width: width, color: "var(--avs-gold)", height: 3 });
-    var lab = A.label(ann, f.toFixed(3), { left: left + 6, top: y - 40, color: "var(--avs-gold)", cls: "fiblab" });
+    // Fib tags sit on the RIGHT edge, so the trade pills own the left margin and
+    // the two label groups can never overlap.
+    var lab = A.label(ann, lv.ratio.toFixed(3), { left: left + width - 96, top: y - 40, color: "var(--avs-gold)", cls: "fiblab" });
     lab.style.font = "700 26px/1.25 'DejaVu Sans', sans-serif";
     lab.style.background = "rgba(255,255,255,0.92)";
     lab.style.padding = "3px 10px";
     return { line: line, lab: lab };
   });
-  // The measured zone is 0.50-0.618 of the leg (recipe says "0.50-0.68" of the
-  // swing); the band spans the real 0.50..0.618 levels so it lines up with them.
-  var zone = A.band(ann, { left: left, top: top + 0.5 * height, width: width, height: 0.118 * height, fill: "rgba(212,175,55,0.16)", strokeTop: "var(--avs-gold)", strokeBottom: "var(--avs-gold)" });
-  var zoneLab = A.label(ann, "GOLDEN ZONE", { left: left + width - 210, top: top + 0.5 * height - 46, color: "var(--avs-gold)" });
+  // Golden zone band spans the real 0.50-0.618 prices of that same leg.
+  var zoneTop = yOf(fib.zone.top), zoneBot = yOf(fib.zone.bottom);
+  var zone = A.band(ann, { left: left, top: zoneTop, width: width, height: Math.abs(zoneBot - zoneTop), fill: "rgba(212,175,55,0.16)", strokeTop: "var(--avs-gold)", strokeBottom: "var(--avs-gold)" });
+  var zoneLab = A.label(ann, "GOLDEN ZONE", { left: left + width * 0.42, top: zoneTop - 42, color: "var(--avs-gold)" });
   zoneLab.style.font = "700 27px/1.3 'DejaVu Sans', sans-serif";
   zoneLab.style.letterSpacing = "0.06em";
-  var trend = A.segment(ann, { x1: left + 120, y1: top + 120, x2: left + 760, y2: top + 430, color: "var(--avs-graphite)", height: 4 });
-  var trendLab = A.label(ann, "TRENDLINE", { left: left + 760, top: top + 120, color: "var(--avs-graphite)" });
+  // Descending resistance trendline = the line through two successive LOWER
+  // HIGHS (fractal pivots), extended right. Derived from the same bars the
+  // candles are drawn from, never hand-placed pixels: a trendline that does not
+  // touch its pivots is misinformation on an educational chart.
+  var pivots = AV15Chart.swingHighs(bars);
+  // Two consecutive swing highs = the trendline's anchors (a descending pair
+  // when the retracement is a proper lower high, as the scripted leg is).
+  var p1 = pivots[0], p2 = pivots[1] || pivots[0];
+  // Extend to where price first closes back ABOVE the line (the break) - a
+  // resistance trendline is drawn to its break, not off the canvas.
+  var slope = (p2.hi - p1.hi) / Math.max(1, p2.i - p1.i);
+  var endK = bars.length - 1;
+  for (var bk = p2.i + 1; bk < bars.length; bk++) {
+    if (bars[bk].c > p1.hi + slope * (bk - p1.i)) { endK = bk; break; }
+  }
+  var trend = A.segment(ann, { x1: xOf(p1.i), y1: yOf(p1.hi), x2: xOf(endK), y2: yOf(p1.hi + slope * (endK - p1.i)), color: "var(--avs-graphite)", height: 3 });
+  // Label the line below its second anchor, clear of the golden-zone band.
+  // Sit under the line's midpoint, not on its end.
+  var trendLab = A.label(ann, "TRENDLINE", { left: xOf(p2.i) - 118, top: yOf(p2.hi) + 56, color: "var(--avs-graphite)" });
   trendLab.style.font = "700 30px/1.2 'DejaVu Sans', sans-serif";
-  var entryY = top + 0.5 * height + 0.05 * height;
+  // Trade levels are PRICES on the same leg: short entry at the zone's lower
+  // edge, stop above the swing high (invalidation beyond the leg), target the
+  // measured move - the impulse low itself. Everything stays on the chart.
+  // Entry at the 0.50 edge of the zone; stop just above the recent LOWER HIGH
+  // (structure invalidation - the point where the descending trendline breaks),
+  // not the far swing high: stopping at the swing high would make risk larger
+  // than the whole retracement and push any measured move off the chart.
+  // Target = 1:2 measured move, and every number on screen is the trade's own.
+  var entryPx = fib.zone.bottom;
+  var stopPx = p2.hi + fib.range * 0.02;
+  var risk = stopPx - entryPx;
+  var targetPx = Math.max(fib.low, entryPx - risk * 2); // never below the printed low
+  var entryY = yOf(entryPx), stopY = yOf(stopPx), targetY = yOf(targetPx);
+  var riskPx = entryY - stopY, rewardPx = targetY - entryY;
+  var tpPercent = ((entryPx - targetPx) / entryPx) * 100;
+  var rr = Math.abs(rewardPx / riskPx);
   var entryLine = A.hline(ann, { left: left, top: entryY, width: width, color: "var(--avs-gold)", dashed: true });
-  // Stop sits above the swing high: the invalidation is beyond the leg.
-  var stopLine = A.hline(ann, { left: left, top: top + 0.06 * height, width: width, color: "var(--avs-graphite)", dashed: true });
-  var targetLine = A.hline(ann, { left: left, top: top + 0.82 * height, width: width, color: "var(--avs-gold)", dashed: true });
-  var entryPill = A.pill(ann, "ENTRY", { left: 60, top: entryY - 54, bg: "var(--avs-gold)", color: "var(--avs-graphite)" });
-  var stopPill = A.pill(ann, "STOP", { left: 60, top: top + 0.06 * height - 54, bg: "var(--avs-graphite)", color: "var(--avs-gold)" });
-  var targetPill = A.pill(ann, "TARGET", { left: 60, top: top + 0.82 * height - 54, bg: "var(--avs-gold)", color: "var(--avs-graphite)" });
+  var stopLine = A.hline(ann, { left: left, top: stopY, width: width, color: "var(--avs-graphite)", dashed: true });
+  var targetLine = A.hline(ann, { left: left, top: targetY, width: width, color: "var(--avs-gold)", dashed: true });
+  // Pills sit on the right of each level line, clear of the fib tags on the left.
+  var pillX = left + 24;
+  var entryPill = A.pill(ann, "ENTRY", { left: pillX, top: entryY + 8, bg: "var(--avs-gold)", color: "var(--avs-graphite)" });
+  var stopPill = A.pill(ann, "STOP", { left: pillX, top: stopY + 8, bg: "var(--avs-graphite)", color: "var(--avs-gold)" });
+  var targetPill = A.pill(ann, "TARGET", { left: pillX, top: targetY - 50, bg: "var(--avs-gold)", color: "var(--avs-graphite)" });
   // Trade tool sits on the right third, clear of the fib tags on the left.
   var toolX = left + width - 260;
-  var riskBox = A.box(ann, "", { left: toolX, top: top + 0.06 * height, width: 230, height: entryY - (top + 0.06 * height), fill: "rgba(17,21,29,0.10)" });
+  var riskBox = A.box(ann, "", { left: toolX, top: stopY, width: 230, height: entryY - stopY, fill: "rgba(17,21,29,0.10)" });
   riskBox.style.border = "2px solid var(--avs-graphite)"; riskBox.style.opacity = "0";
-  var rewardBox = A.box(ann, "", { left: toolX, top: entryY, width: 230, height: top + 0.82 * height - entryY, fill: "rgba(212,175,55,0.16)" });
+  var rewardBox = A.box(ann, "", { left: toolX, top: entryY, width: 230, height: targetY - entryY, fill: "rgba(212,175,55,0.16)" });
   rewardBox.style.border = "2px solid var(--avs-gold)"; rewardBox.style.opacity = "0";
-  var tpLab = A.label(ann, "TAKE PROFIT", { left: toolX + 20, top: entryY + 40, color: "var(--avs-graphite)" });
-  tpLab.style.font = "700 24px/1.2 'DejaVu Sans', sans-serif";
-  tpLab.style.letterSpacing = "0.2em";
-  var tpChip = A.counter(ann, { left: toolX + 20, top: entryY + 74, color: "var(--avs-gold)", cls: "tp", decimals: 1, suffix: "%" });
-  tpChip.style.font = "400 76px/1.05 'DejaVu Sans', sans-serif";
+  // The trade readout is a panel BELOW the chart: on a full-leg axis the zone
+  // and the three trade levels are tens of pixels apart, so any in-chart readout
+  // collides. The panel is legible at a glance and never covers price.
+  var panelY = top + height + 46;
+  var panelW = 300, panelX = W - panelW - 70;
+  var panel = A.box(ann, "", { left: panelX, top: panelY, width: panelW, height: 160, fill: "rgba(212,175,55,0.12)" });
+  panel.style.border = "3px solid var(--avs-gold)"; panel.style.opacity = "0";
+  var tpLab = A.label(ann, "TAKE PROFIT", { left: panelX + 22, top: panelY + 16, color: "var(--avs-graphite)" });
+  tpLab.style.font = "700 22px/1.2 'DejaVu Sans', sans-serif";
+  tpLab.style.letterSpacing = "0.18em";
+  var tpChip = A.counter(ann, { left: panelX + 22, top: panelY + 44, color: "var(--avs-gold)", cls: "tp", decimals: 1, suffix: "%" });
+  tpChip.style.font = "400 68px/1.05 'DejaVu Sans', sans-serif";
+  var rrLab = A.label(ann, "R:R 1:" + rr.toFixed(1), { left: panelX + 22, top: panelY + 112, color: "var(--avs-graphite)" });
+  rrLab.style.font = "700 26px/1.2 'DejaVu Sans', sans-serif";
+  rrLab.style.opacity = "0";
   var card = document.getElementById("card");
 
   /* ---- the timeline: measured beat grid 0 / 0.6 / 3 / 8 / 11 / 15 / 17.8 / 23 / 26 / 28 / 29.2 / 30 ---- */
@@ -165,15 +215,17 @@
   // bare chart. The TP number is part of that flash, so it is revealed at 0 and
   // must be hidden again by the snap - it is not on screen during the build.
   tl.set(candles, { clipPath: "inset(0 0 0 0)" }, 0);
-  [entryPill, stopPill, targetPill, tpChip, tpLab].forEach(function (n) { tl.set(n, { opacity: 1 }, 0); });
+  [entryPill, stopPill, targetPill, tpChip, tpLab, rrLab, panel].forEach(function (n) { tl.set(n, { opacity: 1 }, 0); });
   tl.set([riskBox, rewardBox], { opacity: 1 }, 0);
   tl.set(candles, { clipPath: "inset(0 " + (W - xOf(20)) + "px 0 0)" }, 0.6);
-  [entryPill, stopPill, targetPill, tpChip, tpLab].forEach(function (n) { tl.set(n, { opacity: 0 }, 0.6); });
+  [entryPill, stopPill, targetPill, tpChip, tpLab, rrLab, panel].forEach(function (n) { tl.set(n, { opacity: 0 }, 0.6); });
   tl.set([riskBox, rewardBox], { opacity: 0 }, 0.6);
   tl.set("#title", { opacity: 0 }, 0.6);
 
   // beat 2 (0.6-3.0) meme window: chart only, bars reveal (meme is an FFmpeg layer)
-  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(24)) + "px 0 0)", duration: 2.4, ease: "none" }, 0.6);
+  // The retracement (both swing highs the trendline is drawn on) must be printed
+  // BEFORE the confluence beat draws on it: reveal through bar 44 by 8.0s.
+  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(44)) + "px 0 0)", duration: 7.4, ease: "none" }, 0.6);
 
   // beat 3 (3.0-8.0) fib build
   tl.to("#title", { opacity: 1, duration: 0.4 }, 3.0);
@@ -189,7 +241,8 @@
   A.reveal(tl, trendLab, { at: 8.9, frames: 11, fps: FPS });
 
   // beat 5 (11.0-15.0) trade plan
-  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(30)) + "px 0 0)", duration: 0.6, ease: "power1.inOut" }, 11.0);
+  // Price never un-prints: the trade-plan beat continues the reveal forward.
+  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(48)) + "px 0 0)", duration: 0.6, ease: "power1.inOut" }, 11.0);
   // Beat-5 tweens are explicit fromTo(0 -> 1): the hook used the same elements
   // at t=0 and snapped them away at 0.6, so a plain `to` would start from the
   // stale hook state instead of hidden.
@@ -203,18 +256,20 @@
   tl.fromTo(riskBox, { opacity: 0 }, { opacity: 1, duration: 15 / FPS }, 13.5);
   tl.fromTo(rewardBox, { opacity: 0 }, { opacity: 1, duration: 15 / FPS }, 13.5);
   show(tpLab, 13.8);
-  A.countUp(tl, tpChip, { at: 13.9, frames: 30, fps: FPS, to: 11.2, decimals: 1, suffix: "%" });
+  A.countUp(tl, tpChip, { at: 13.9, frames: 30, fps: FPS, to: tpPercent, decimals: 1, suffix: "%" });
+  show(rrLab, 14.2);
+  show(panel, 13.7);
 
   // beat 6 (15.0-17.8) notes card 1
   tl.to(card, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 15.0);
 
   // beat 7 (17.8-23.0) price play-out
   tl.to(card, { opacity: 0, x: 1000, duration: 0.4, ease: "power2.in" }, 17.8);
-  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(46)) + "px 0 0)", duration: 5.2, ease: "none" }, 17.8);
+  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(52)) + "px 0 0)", duration: 5.2, ease: "none" }, 17.8);
 
   // beat 8 (23.0-26.0) notes card 2
   tl.to(card, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 23.0);
-  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(50)) + "px 0 0)", duration: 2.2, ease: "none" }, 23.0);
+  tl.to(candles, { clipPath: "inset(0 " + (W - xOf(55)) + "px 0 0)", duration: 2.2, ease: "none" }, 23.0);
 
   // beat 9 (26.0-28.0) TP hit
   tl.to(card, { opacity: 0, x: 1000, duration: 0.4, ease: "power2.in" }, 26.0);

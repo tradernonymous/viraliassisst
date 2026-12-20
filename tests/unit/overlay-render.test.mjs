@@ -49,10 +49,36 @@ test("AV-15 overlay: seekable timeline animates the measured beats", { timeout: 
     const zoneTag = await page.locator("#ann > div").evaluateAll(els => els.some(e => /GOLDEN ZONE/.test(e.textContent)));
     assert.ok(zoneTag, "golden-zone band is labelled");
 
+    // Trendline validity: it must start on a real swing-high pivot and descend,
+    // i.e. it is derived from the bars, not hand-placed pixels.
+    const trend = await page.evaluate(() => {
+      const lines = [...document.querySelectorAll("#ann > div")].filter(e => e.style.background === "var(--avs-graphite)" && e.style.height === "3px");
+      const n = lines[0];
+      if (!n) return null;
+      const t = n.style.transform.match(/rotate\((-?[\d.]+)deg\)/);
+      return { left: parseFloat(n.style.left), top: parseFloat(n.style.top), width: parseFloat(n.style.width), angle: t ? Number(t[1]) : 0 };
+    });
+    assert.ok(trend, "trendline element exists");
+    assert.ok(trend.angle > 5 && trend.angle < 60, `trendline descends (angle ${trend.angle})`);
+    // Length is data-dependent (pivot -> breakout), so assert it spans a real
+    // stretch of price and stays inside the chart rather than a magic number.
+    assert.ok(trend.width > 200, `trendline spans a real stretch of price (width ${trend.width})`);
+    assert.ok(trend.left >= 0 && trend.left + trend.width <= 1080 + 1, "trendline stays on the canvas");
+
     // Trade plan (14.8s): the TP counter finished at the real number.
     await seek(14.8);
+    // The TP% is computed from the chart's own leg, so assert it matches the
+    // data rather than a hardcoded figure (the old 11.2% was invented).
     const tp = await page.locator("#ann .tp").first().textContent();
-    assert.equal(tp, "11.2%", `TP percent counted up (got ${tp})`);
+    const expected = await page.evaluate(() => {
+      const bars = AV15Chart.bars(7), fib = AV15Chart.fib(bars, 20);
+      const piv = AV15Chart.swingHighs(bars), p2 = piv[1] || piv[0];
+      const entry = fib.zone.bottom, stop = p2.hi + fib.range * 0.02;
+      const target = Math.max(fib.low, entry - (stop - entry) * 2);
+      return (((entry - target) / entry) * 100).toFixed(1) + "%";
+    });
+    assert.equal(tp, expected, `TP percent is computed from the leg (got ${tp}, expected ${expected})`);
+    assert.doesNotMatch(tp, /^11\.2%$/, "the invented 11.2% is gone");
 
     // Notes card (16.0s) visible, gone again at 19.0s.
     await seek(16.0);

@@ -36,6 +36,12 @@ AVS itself is MIT. It uses the following external software; their licenses apply
 
 Optional: MediaPipe (Apache-2.0) for tracking experiments, Playwright (Apache-2.0) for Studio tests.
 
+## Vendored skills
+
+| Project | License | Use |
+|---|---|---|
+| reelbench-skills (video-shots, video-sync, video-scrub) | Apache-2.0 | Vendored unmodified in `skills/vendor/reelbench-skills/` with the upstream LICENSE. Zero npm dependencies; run with `node` + `ffmpeg`/`ffprobe` (video-sync also needs a headless Chrome).
+
 ## Projects studied, not distributed
 
 See `docs/UPSTREAM-EVALUATION.md`. Notably OpenMontage is AGPL-3.0: it is an architectural reference only and no code from it was copied into this MIT repository. EzyMap Video System was read as inspiration only; it is not modified and its branding is not used.

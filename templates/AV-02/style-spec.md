@@ -10,6 +10,7 @@ tokens (design/<brand>/tokens/*.css  or  brands/<brand>/tokens.json + motion.jso
   -> theme (color, typography, spacing, radii, shadow, motion, captions)
   -> element generators (18 elements, elements/manifest.json)
   -> style presets (8 presets, styles/presets.json)
+  -> beat plan (planning/plan.mjs: hook formula, beat sheet, gates)
   -> template layouts (9x16, 16x9)
 ```
 
@@ -57,8 +58,9 @@ instead of pretending.
 | `elements/generate.mjs` | element generators -> seekable HyperFrames overlay HTML |
 | `styles/presets.json` | 8 viral editing style presets, token references only |
 | `styles/compose.mjs` | preset -> full composition (safe zones, caption look, CTA, effects) |
+| `planning/plan.mjs` | planning layer: hook formula vocabulary, preset -> beat plan, plan validation, plan -> markdown |
 | `layouts/9x16.html`, `layouts/16x9.html` | committed compositions (hook-first preset, demo-alpha tokens) |
-| `scripts/av02.mjs` | agent CLI: list / create / validate / tokens / export:png / export:clip |
+| `scripts/av02.mjs` | agent CLI: list / create / plan / plan:validate / validate / tokens / export:png / export:clip |
 
 ## Usage
 
@@ -80,13 +82,59 @@ node templates/AV-02/scripts/av02.mjs export:clip --brand demo-alpha --element c
 node templates/AV-02/scripts/av02.mjs validate
 ```
 
+## Planning a piece (preset -> beat plan)
+
+A preset says how the piece looks; the plan says how it is built beat by beat.
+Every preset carries `planning.hookFormula` (one of the ten short-form hook
+shapes, `HOOK_FORMULAS` in `planning/plan.mjs`) and `planning.pillar`
+(Teach / Story / Trend / Promotion).
+
+```bash
+# beat sheet + plan JSON for a preset
+node templates/AV-02/scripts/av02.mjs plan --style hook-first --duration 30 --out /tmp/opencode/av02-plan
+
+# re-validate an edited plan
+node templates/AV-02/scripts/av02.mjs plan:validate /tmp/opencode/av02-plan/plan-hook-first-9x16.json
+```
+
+The plan fixes the hook window, the pattern-interrupt frame, each body beat's
+frame range / element / effect / entry budget, the CTA, the end hold (30-45
+frames) and the gates it unlocks (runbook states: `confirmed` ->
+`treatment_locked` -> `brand_locked` -> `draft` -> `qa`). Cut lengths come from
+the preset's own `pacing.cutSec`, floored by `contract.json`
+`timingConstraints.fastCutSec`; nothing in a plan is a literal color, font or
+duration. Cuts are expected on beat onsets within +/-3 frames - check them
+against the audio map before the fine cut.
+
+## Reference and QA tooling (vendored skills)
+
+`skills/vendor/reelbench-skills/` holds three Apache-2.0 skills from
+[eternityspring/reelbench-skills](https://github.com/eternityspring/reelbench-skills),
+unmodified, with their LICENSE:
+
+| Skill | Use here |
+|---|---|
+| `video-shots` | shot breakdown of a produced piece or a reference: measured cuts/durations (ffmpeg) + judged shot size / category / camera / frame description, 15 deterministic quality gates |
+| `video-sync` | composite a video with its shot data alongside it; a portrait (9:16) source stacks side by side, footage left, panel right |
+| `video-scrub` | strip metadata before sharing media (whitelist rebuild; SEI / AAC DSE / compressorname handled, byte-level verification) |
+
+Each runs on `node` + `ffmpeg`/`ffprobe` with no npm dependencies; `video-sync`
+also needs a headless Chrome. They complement `analysis/avs_analysis/video_map.py`:
+video-map measures a whole video in one pass (scenes, OCR, ASR, beats, per-shot
+color/luma/motion), video-shots produces the reviewed, gate-checked shot table
+and report. Run their own selftests after touching anything there:
+`node skills/vendor/reelbench-skills/video-shots/scripts/selftest.mjs`.
+
 ## Adding a style (a new trend)
 
 1. Add an entry to `styles/presets.json` with the caption look, pacing,
    transitions and effects, referencing token roles only (for example
-   `"activeWord": "accent"`, never `"#FBBF24"`).
+   `"activeWord": "accent"`, never `"#FBBF24"`), plus `planning`:
+   `{ "hookFormula": "T3", "pillar": "Teach" }`.
 2. Run `node templates/AV-02/scripts/av02.mjs create --brand <b> --style <id>`.
-3. Validate tokens and render a preview. Nothing else changes: no component
+3. Run `node templates/AV-02/scripts/av02.mjs plan --style <id>` and read the
+   beat sheet before editing anything.
+4. Validate tokens and render a preview. Nothing else changes: no component
    knows the trend's name.
 
 ## Adding an element

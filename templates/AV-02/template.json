@@ -2,13 +2,29 @@
   "schemaVersion": 1,
   "id": "AV-02",
   "name": "Token-Driven Motion System (element + style presets)",
-  "revision": 1,
-  "modes": ["A", "B", "C"],
+  "revision": 2,
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
   "formats": [
-    { "id": "9x16", "tested": true },
-    { "id": "16x9", "tested": false },
-    { "id": "1x1", "tested": false },
-    { "id": "4x5", "tested": false }
+    {
+      "id": "9x16",
+      "tested": true
+    },
+    {
+      "id": "16x9",
+      "tested": false
+    },
+    {
+      "id": "1x1",
+      "tested": false
+    },
+    {
+      "id": "4x5",
+      "tested": false
+    }
   ],
   "capabilities": {
     "captions": true,
@@ -61,7 +77,9 @@
     "avs-caption-editor",
     "avs-transitions",
     "avs-beat-sync",
-    "avs-qa"
+    "avs-qa",
+    "avs-hook-editor",
+    "avs-narrative-editor"
   ],
   "conditionalSkills": [
     "avs-product-motion",
@@ -77,6 +95,7 @@
     "referenceResolution": null,
     "referenceLanguage": null,
     "elementSystem": "templates/AV-02/elements/manifest.json",
-    "styleSystem": "templates/AV-02/styles/presets.json"
+    "styleSystem": "templates/AV-02/styles/presets.json",
+    "planningSystem": "templates/AV-02/planning/plan.mjs"
   }
 }

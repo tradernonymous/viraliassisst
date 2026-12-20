@@ -6,6 +6,8 @@
  *   node templates/AV-02/scripts/av02.mjs tokens --brand b [--out dir]
  *   node templates/AV-02/scripts/av02.mjs create --brand b --element <id> --params '<json>' [--out dir] [--format 9x16]
  *   node templates/AV-02/scripts/av02.mjs create --brand b --style <preset> [--out dir]     (style preset composition)
+ *   node templates/AV-02/scripts/av02.mjs plan --style <preset> [--duration 30] [--format 9x16] [--out dir]
+ *   node templates/AV-02/scripts/av02.mjs plan:validate <plan.json>
  *   node templates/AV-02/scripts/av02.mjs validate [--brand b]                              (every element × brand, tokens only)
  *   node templates/AV-02/scripts/av02.mjs export:png  --brand b --element <id> --params '<json>' [--scale 2]
  *   node templates/AV-02/scripts/av02.mjs export:clip --brand b --element <id> --params '<json>' [--alpha]
@@ -22,6 +24,7 @@ import { tokensToTheme, validateThemeUsage, readCssTokenFiles } from "../_shared
 import { validateElementParams, PARAM_SCHEMAS } from "../elements/params.mjs";
 import { generateElement } from "../elements/generate.mjs";
 import { styleComposition } from "../styles/compose.mjs";
+import { beatPlan, planToMarkdown, validatePlan } from "../planning/plan.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TPL = path.resolve(HERE, "..");
@@ -104,6 +107,16 @@ function create(opts) {
   return { ok: true, kind: "element", element: opts.element, html: file, params: v.params };
 }
 
+function planFor(styleId, opts = {}) {
+  const presets = readJson(path.join(TPL, "styles", "presets.json"));
+  const preset = presets.presets.find(p => p.id === styleId);
+  if (!preset) fail(`unknown style preset "${styleId}" (known: ${presets.presets.map(p => p.id).join(", ")})`, 2);
+  const timing = readJson(path.join(TPL, "contract.json")).timingConstraints;
+  const plan = beatPlan(preset, { durationSec: opts.durationSec, fps: 30, format: opts.format, timing });
+  if (plan.checks.length) fail(`plan for "${styleId}" has ${plan.checks.length} blocking check(s): ${plan.checks.map(c => `${c.field} ${c.message}`).join("; ")}`, 3);
+  return plan;
+}
+
 function validateAll(brand) {
   const manifest = readJson(path.join(TPL, "elements", "manifest.json"));
   const { theme } = loadTheme(brand);
@@ -139,6 +152,22 @@ try {
     console.log(JSON.stringify(out, null, 2));
     if (!out.every(o => o.ok)) process.exitCode = 3;
   }
+  else if (sub === "plan") {
+    const styleId = arg("style");
+    if (!styleId) fail("plan needs --style <preset>", 2);
+    const plan = planFor(styleId, { durationSec: Number(arg("duration", 30)), format: arg("format", "9x16") });
+    const outDir = arg("out");
+    const md = outDir ? write(outDir, `plan-${styleId}-${plan.format}.md`, planToMarkdown(plan)) : null;
+    if (outDir) write(outDir, `plan-${styleId}-${plan.format}.json`, JSON.stringify(plan, null, 2) + "\n");
+    console.log(JSON.stringify({ ok: true, preset: styleId, beats: plan.beats.length, hook: plan.hook.formula, totalFrames: plan.totalFrames, markdown: md }, null, 2));
+  }
+  else if (sub === "plan:validate") {
+    const file = process.argv[3];
+    if (!file) fail("plan:validate needs a plan.json path", 2);
+    const errors = validatePlan(readJson(file));
+    console.log(JSON.stringify({ ok: errors.length === 0, checks: errors }, null, 2));
+    if (errors.length) process.exitCode = 3;
+  }
   else if (sub === "tokens") { const { theme, source } = loadTheme(arg("brand")); const file = arg("out") ? write(arg("out"), `theme-${theme.brand}.json`, JSON.stringify(theme, null, 2) + "\n") : null; console.log(JSON.stringify({ brand: theme.brand, source, file, gaps: theme.gaps.length }, null, 2)); }
   else if (sub === "export:png" || sub === "export:clip") {
     const made = create({ brand: arg("brand"), element: arg("element"), params: arg("params"), out: arg("out"), format: arg("format", "9x16") });
@@ -165,7 +194,7 @@ try {
       if (r.status !== 0) process.exitCode = 5;
     }
   }
-  else fail("usage: av02.mjs list|create|validate|tokens|export:png|export:clip [options] (see the file header)", 2);
+  else fail("usage: av02.mjs list|create|plan|plan:validate|validate|tokens|export:png|export:clip [options] (see the file header)", 2);
 } catch (e) {
   if (e.code && typeof e.code === "number" && ![0, 1].includes(e.code)) fail(e.message, e.code);
   throw e;

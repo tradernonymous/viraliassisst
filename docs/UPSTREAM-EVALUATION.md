@@ -23,6 +23,7 @@ Verdicts:
 | [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | MIT | 20.9k stars | **optional (external)** | Alternative diagram engine. |
 | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Apache-2.0 | 26.1k stars, active | **reference** | Shot-card and motion-recipe vocabulary. It is Remotion-based; we render with HyperFrames, so no code reuse. |
 | [OpenMotion](https://github.com/nexu-io/openmotion) | Apache-2.0 | 19.4k stars, active | **optional later** | Reference-video → motion-graph reconstruction. Out of MVP scope. |
+| [reelbench-skills](https://github.com/eternityspring/reelbench-skills) | Apache-2.0 | active, pushed 2026-11-09 | **adopt (vendored skills)** | Three zero-dependency video skills (node + ffmpeg). Vendored unmodified with their LICENSE in `skills/vendor/reelbench-skills/`: `video-shots` (shot breakdown + 15 deterministic gates), `video-sync` (shot-data panel composited beside footage; portrait sources go side by side), `video-scrub` (metadata strip with byte-level verification). Registered for AV-02; their selftests (449 / 122 / 117 assertions) run offline. |
 
 ## Transcription, detection and media analysis
 

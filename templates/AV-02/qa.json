@@ -11,7 +11,8 @@
     "brand assets used as provided (no recolor, stretch or redraw)",
     "style presets are data: presets.json entries only, no trend name inside a component",
     "alpha overlays render to ProRes 4444 with alpha (verified: yuva444p12le) when --alpha is requested; opaque renders are MP4",
-    "no AGPL code executed in-tree; external compilers (Concat) only when installed and explicitly requested"
+    "no AGPL code executed in-tree; external compilers (Concat) only when installed and explicitly requested",
+    "the piece follows a validated beat plan: av02.mjs plan --style <preset> reports zero blocking checks and the rendered cuts are within +/-3 frames of the planned beat boundaries"
   ],
   "forbiddenTreatments": [
     "hardcoded hex/rgb color, font name or duration outside the theme",
@@ -28,10 +29,17 @@
     "caption legibility and hierarchy",
     "hook immediacy and CTA placement",
     "motion feels motivated, not decorative",
-    "style fidelity to the preset's description"
+    "style fidelity to the preset's description",
+    "the hook matches its formula's promise (result shown, loop opened, number real) and the payoff actually arrives"
   ],
   "previews": {
-    "required": ["9x16"],
-    "optional": ["16x9", "1x1", "4x5"]
+    "required": [
+      "9x16"
+    ],
+    "optional": [
+      "16x9",
+      "1x1",
+      "4x5"
+    ]
   }
 }
